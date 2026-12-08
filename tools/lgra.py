@@ -131,6 +131,22 @@ def fetch() -> Path:
 
 # ------------------------------------------------------------------- parse
 
+FILENAME_DATE_RE = re.compile(r"gradingguide_(\d{1,2})-(\d{1,2})-(\d{2})(?!\d)", re.I)
+
+
+def filename_date(name: str | None) -> date | None:
+    """The date in a guide's file name (gradingguide_11-30-26.xls, or with
+    the "_0" the site adds to a re-upload), or None when it carries none."""
+    match = FILENAME_DATE_RE.search(name or "")
+    if not match:
+        return None
+    month, day, year = (int(part) for part in match.groups())
+    try:
+        return date(2000 + year, month, day)
+    except ValueError:
+        return None
+
+
 def find_header_row(rows: list[list]) -> int:
     for index, row in enumerate(rows[:12]):
         if cell_str(row[1]) == "NAME" and cell_str(row[2]) == "WAVE":
@@ -153,7 +169,18 @@ def parse_workbook(path: Path, source_url: str | None = None) -> dict:
     date_cell = rows[header_index - 1][3] if header_index else None
     if date_cell in (None, ""):
         raise RacingParseError("guide date cell (row above the headers, column D) is empty")
-    guide_date = excel_serial_to_date(date_cell)
+    sheet_date = excel_serial_to_date(date_cell)
+    # LGRA names each guide's file for its date, and the registrar does not
+    # always move the date typed in the sheet: gradingguide_11-30-26.xls,
+    # posted December 4, 2026 with eight more meets, still read November 22.
+    # A file named for a later day than the sheet's date is the guide of
+    # that day, as LGRA's page presents it; the sheet's date is kept beside it.
+    guide_date, source = sheet_date, "sheet"
+    named = filename_date(source_url or path.name)
+    if named and named > sheet_date:
+        print(f"The sheet's date cell reads {sheet_date.isoformat()} but LGRA posts the file as "
+              f"{Path((source_url or path.name).split('?')[0]).name}; dating the guide {named.isoformat()}")
+        guide_date, source = named, "filename"
 
     sections: list[dict] = []
     current: dict | None = None
@@ -227,7 +254,8 @@ def parse_workbook(path: Path, source_url: str | None = None) -> dict:
     return {
         "org": ORG,
         "guide_date": guide_date.isoformat(),
-        "guide_date_source": "sheet",
+        "guide_date_source": source,
+        "sheet_date": sheet_date.isoformat(),
         "season": guide_date.year,
         "source_url": source_url,
         "source_page": GUIDE_PAGE,
@@ -411,6 +439,8 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
         "program": "straight racing",
         "season": season,
         "guide_date": current["guide_date"],
+        # The date typed in the sheet, where LGRA's file name gave a later one.
+        "sheet_date": current.get("sheet_date"),
         "previous_guide_date": previous["guide_date"] if previous else None,
         "generated": today(),
         "source_url": current["source_url"],
@@ -436,6 +466,10 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
             "figure differs, and the published figure is the one shown.",
             "Breed comes from the registration prefix; the guide's breed "
             "headers are checked against it.",
+            *(["The guide is dated by the file name LGRA posts it under "
+               f"({Path((current['source_url'] or '').split('?')[0]).name}); the date typed in "
+               f"the sheet reads {current['sheet_date']}."]
+              if current.get("sheet_date") and current["sheet_date"] != current["guide_date"] else []),
         ],
     }
 

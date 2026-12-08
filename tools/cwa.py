@@ -174,6 +174,9 @@ def chart_frames(page_html: bytes) -> list[tuple[str, str]]:
     return frames
 
 
+MAX_CHART_FORWARDS = 8
+
+
 def newer_chart(chart_html: bytes | None, src: str) -> str | None:
     """The newest version of a chart, when the embedded one only forwards to
     it ('url=https://datawrapper.dwcdn.net/q52Ij/12/')."""
@@ -265,11 +268,17 @@ def fetch_all() -> dict[str, bytes]:
     _, _, page_url = standings_link(keep("index.html", INDEX_URL))
     page = keep("standings.html", page_url)
     for src, _title in chart_frames(page):
-        embedded = keep(f"chart-{chart_name(src)}.html", src)
-        newest = newer_chart(embedded, src)
-        if newest:
-            keep(f"chart-{chart_name(newest)}.html", newest)
-        keep(f"chart-{chart_name(newest or src)}.csv", (newest or src) + "dataset.csv")
+        # A forward can lead to a version that itself forwards on (December
+        # 2026: the page embedded High Combined 14, which forwarded to 16,
+        # which forwarded to 17), so it is followed to the end.
+        chart_html = keep(f"chart-{chart_name(src)}.html", src)
+        for _ in range(MAX_CHART_FORWARDS):
+            newest = newer_chart(chart_html, src)
+            if not newest:
+                break
+            src = newest
+            chart_html = keep(f"chart-{chart_name(src)}.html", src)
+        keep(f"chart-{chart_name(src)}.csv", src + "dataset.csv")
     titles = keep("titles.html", TITLES_URL)
     for code, sheet in title_sheets(titles).items():
         keep(f"title-{code.lower()}.csv", SHEET_CSV.format(id=sheet), browser=True)
@@ -529,8 +538,18 @@ def parse_all(files: dict[str, bytes]) -> dict:
     season, kind, page_url = standings_link(files["index.html"])
     standings = {}
     for src, title in chart_frames(files["standings.html"]):
-        src = newer_chart(files.get(f"chart-{chart_name(src)}.html"), src) or src
-        title = chart_title(files.get(f"chart-{chart_name(src)}.html")) or title
+        for _ in range(MAX_CHART_FORWARDS):
+            newest = newer_chart(files.get(f"chart-{chart_name(src)}.html"), src)
+            if not newest:
+                break
+            src = newest
+        chart_html = files.get(f"chart-{chart_name(src)}.html")
+        if newer_chart(chart_html, src):
+            raise RacingParseError(f"{src} still forwards after {MAX_CHART_FORWARDS} versions")
+        # The chart's own title dates it. The page's iframe title is only a
+        # fallback for a chart read straight from the page, never for one
+        # reached through a forward, whose title the page cannot know.
+        title = chart_title(chart_html) or title
         chart_kind, chart = parse_chart(files[f"chart-{chart_name(src)}.csv"], title)
         if chart_kind == "conformation":
             continue   # conformation alone is outside this site's scope
