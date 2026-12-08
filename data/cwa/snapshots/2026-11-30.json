@@ -5,14 +5,14 @@
  "season": 2026,
  "standings_kind": "Mid-Year",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
- "sha256": "2bb062a29c5d1715c32718d3f319aea5707873edfdea7298b883d5fe06a7759e",
- "fetched": "2026-11-23",
+ "sha256": "a9c315199377e87353f3f596b8d3619bf679657f7ef982b95789254ed6ea9f44",
+ "fetched": "2026-12-08",
  "standings": {
   "high_combined": {
-   "label": "2026 High Combined Standings as of 11/30/2026 (56 Race Meets)",
+   "label": "2026 High Combined Standings as of 11/30/2026 (58 Race Meets)",
    "season": 2026,
    "as_of": "2026-11-30",
-   "meets": 56,
+   "meets": 58,
    "rows": [
     {
      "place": 1,
@@ -31,109 +31,109 @@
     {
      "place": 3,
      "points": 4.0,
+     "call_name": "RenneR",
+     "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP NARX DPCX PRX HCX",
+     "owners": "Gaiser"
+    },
+    {
+     "place": 3,
+     "points": 4.0,
      "call_name": "River - K",
      "registered_name": "Wirtu's As Time Goes By PR ARX TRP DPCX HC",
      "owners": "Kelly"
     },
     {
-     "place": 4,
+     "place": 5,
      "points": 3.0,
      "call_name": "Dewey",
      "registered_name": "Williwaw Stirring It Up ARX NARX PR2 TRP",
      "owners": "Krouse / Koons"
     },
     {
-     "place": 4,
+     "place": 5,
      "points": 3.0,
      "call_name": "Frankie",
      "registered_name": "North Star Valley Girl TRP ARX PR3 DPCX",
      "owners": "Hearley"
     },
     {
-     "place": 4,
+     "place": 5,
      "points": 3.0,
      "call_name": "Margie",
      "registered_name": "Cherche' Disa Come Monday TRP ARX DPCX PRX HCX",
      "owners": "Durance - Watkins / Watkins"
     },
     {
-     "place": 4,
+     "place": 5,
      "points": 3.0,
      "call_name": "Pearl",
      "registered_name": "Krisdan's Minnie Pearl PR TRP ARX DPCX",
      "owners": "Couch"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Derek",
      "registered_name": "GCHB In Vogue's Sinphonic Sound TRP ARX DPCX",
      "owners": "LaFortune"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Eagle",
      "registered_name": "J&R The Eagle Has Landed At Hawksbury ARX TRP DPCX NARX4 PRX HCX",
      "owners": "Itter / Morgan"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Lucy",
      "registered_name": "Sailaway Into The Night",
      "owners": "Leinbach"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Moon Doggie",
      "registered_name": "Mystic Run Cloak & Dagger ARX",
      "owners": "Andrews"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Phantom",
      "registered_name": "Wesann-Kemar Rolls Royce Phantom PR ARX TRP",
      "owners": "Norkett / Jenkins / Davis-Jordan"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Remus",
      "registered_name": "Wheatland Remus of Van Oorschot ARX PR TRP",
      "owners": "Otero / Klaassenvanoorschot"
     },
     {
-     "place": 8,
-     "points": 2.0,
-     "call_name": "RenneR",
-     "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP NARX DPCX PRX HCX",
-     "owners": "Gaiser"
-    },
-    {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "Saquon",
      "registered_name": "CH Mariner Surrey Hill Brotherly Shove at Panache",
      "owners": "Spinazzola"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 2.0,
      "call_name": "The Fonz",
-     "registered_name": "All'aria Stormhold Mountain Air TRP DPC PR3",
+     "registered_name": "All'aria Stormhold Mountain Air TRP DPC PR3 ARX",
      "owners": "Becze / Mitchell / Baratta"
     }
    ],
-   "chart_url": "https://datawrapper.dwcdn.net/l06zO/16/"
+   "chart_url": "https://datawrapper.dwcdn.net/l06zO/17/"
   },
   "racing": {
-   "label": "2026 Racing Standings as of 11/30/2026 (56 Race Meets)",
+   "label": "2026 Racing Standings as of 11/30/2026 (58 Race Meets)",
    "season": 2026,
    "as_of": "2026-11-30",
-   "meets": 56,
+   "meets": 58,
    "rows": [
     {
      "place": 1,
@@ -206,7 +206,7 @@
      "owners": "Klaassenvanoorschot / Otero"
     }
    ],
-   "chart_url": "https://datawrapper.dwcdn.net/q52Ij/13/"
+   "chart_url": "https://datawrapper.dwcdn.net/q52Ij/14/"
   }
  },
  "all_time": {
@@ -11236,6 +11236,15 @@
     {
      "number": 134,
      "title": "DPCX",
+     "name": "Wesann-Kemar Rolls Royce Phantom PR ARX TRP DPCX",
+     "earned": "2026-10-24",
+     "year": 2026,
+     "owners": null,
+     "status": null
+    },
+    {
+     "number": 135,
+     "title": "DPCX",
      "name": "North Star Valley Girl TRP ARX PR3 DPCX",
      "earned": "2026-10-25",
      "year": 2026,
@@ -22063,6 +22072,29 @@
      "completed_meets": 8
     },
     {
+     "cwa_no": "3857",
+     "call_name": "Bergen",
+     "registered_name": "Wildbriar You Can't Afjord Me",
+     "owner_raw": "McNeill",
+     "grade": "FTE",
+     "avg": 0.0,
+     "dpc_points": null,
+     "dpc_status": null,
+     "hc": null,
+     "arx_points": null,
+     "arx_status": null,
+     "narx": null,
+     "trp_meets": null,
+     "trp_status": null,
+     "dq": null,
+     "dq_date": null,
+     "meets": [],
+     "pr_points": 0.0,
+     "year_last_run": null,
+     "never_raced": true,
+     "completed_meets": null
+    },
+    {
      "cwa_no": "3804",
      "call_name": "Berlin",
      "registered_name": "Cali n Anlan’s Moonage Potion at Clarwick",
@@ -26096,6 +26128,29 @@
      "completed_meets": null
     },
     {
+     "cwa_no": "3856",
+     "call_name": "JJ",
+     "registered_name": "Surrey Hill's Ya Got Trouble at Mariner",
+     "owner_raw": "Lee / Snyder",
+     "grade": "FTE",
+     "avg": 0.0,
+     "dpc_points": null,
+     "dpc_status": null,
+     "hc": null,
+     "arx_points": null,
+     "arx_status": null,
+     "narx": null,
+     "trp_meets": null,
+     "trp_status": null,
+     "dq": null,
+     "dq_date": null,
+     "meets": [],
+     "pr_points": 0.0,
+     "year_last_run": null,
+     "never_raced": true,
+     "completed_meets": null
+    },
+    {
      "cwa_no": "3821",
      "call_name": "Joanie",
      "registered_name": "Sailaway Joan Jett at Fireworks",
@@ -27728,7 +27783,7 @@
      "owner_raw": "Andrews",
      "grade": "B",
      "avg": 14.16666667,
-     "dpc_points": 8.0,
+     "dpc_points": 6.0,
      "dpc_status": null,
      "hc": 2.0,
      "arx_points": null,
@@ -28695,12 +28750,12 @@
     {
      "cwa_no": "3702",
      "call_name": "Phantom",
-     "registered_name": "Wesann-Kemar Rolls Royce Phantom PR ARX TRP",
+     "registered_name": "Wesann-Kemar Rolls Royce Phantom PR ARX TRP DPCX",
      "owner_raw": "Norkett / Jenkins / Davis-Jordan",
      "grade": "B",
      "avg": 12.0,
-     "dpc_points": 13.0,
-     "dpc_status": null,
+     "dpc_points": null,
+     "dpc_status": "DPCX",
      "hc": 4.0,
      "arx_points": null,
      "arx_status": "ARX",
@@ -30331,6 +30386,29 @@
      "year_last_run": 2026,
      "never_raced": false,
      "completed_meets": 11
+    },
+    {
+     "cwa_no": "3855",
+     "call_name": "Saffy",
+     "registered_name": "Surrey Hills Absolutely Fabulous at City View",
+     "owner_raw": "Aiello / Lee",
+     "grade": "FTE",
+     "avg": 0.0,
+     "dpc_points": null,
+     "dpc_status": null,
+     "hc": null,
+     "arx_points": null,
+     "arx_status": null,
+     "narx": null,
+     "trp_meets": null,
+     "trp_status": null,
+     "dq": null,
+     "dq_date": null,
+     "meets": [],
+     "pr_points": 0.0,
+     "year_last_run": null,
+     "never_raced": true,
+     "completed_meets": null
     },
     {
      "cwa_no": "3730",
