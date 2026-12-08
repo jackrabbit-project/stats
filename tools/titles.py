@@ -10,7 +10,10 @@ and the owners.
 
 Only rows earned in the requested season are kept. The page states its own
 coverage ("Earned January 1, 2016 through July 31, 2026"); that closing date
-becomes as_of, so the site can say exactly what the count covers.
+becomes as_of, so the site can say exactly what the count covers. The listing
+sometimes runs ahead of that line (December 2026: "through November 20, 2026"
+over five titles dated November 22). Those rows are kept as ASFA lists them,
+and after_coverage says how many there are and the latest date among them.
 
 Where a titled hound also appears in the season standings, the row links to
 its profile by reusing the same title-stripping match parse.py uses — a name
@@ -398,10 +401,15 @@ def main() -> int:
     rows.sort(key=lambda r: (r["date"], r["section"], r["call_name"]))
 
     matched = attach_dogs(rows)
+    later = [r["date"] for r in rows if r["date"] > as_of]
+    if later:
+        print(f"  ASFA's page says 'through {as_of}' but lists {len(later)} title(s) dated after it, "
+              f"up to {max(later)}; kept as listed")
 
     bundle = {
         "season": season,
         "as_of": as_of,
+        "after_coverage": {"count": len(later), "latest": max(later) if later else None},
         "generated": datetime.now(timezone.utc).date().isoformat(),
         "source_url": URL,
         "stats": {

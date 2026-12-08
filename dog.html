@@ -71,6 +71,13 @@
         ? ` Out of the Top 20 on ${out.map((u) => formatDate(u.date)).join(', ').replace(/, ([^,]+, \d{4})$/, ' and $1')}${changed ? ', where the line breaks' : ''}.`
         : '';
       const kept = formatDate(history.snapshots[0]);
+      // ASFA corrects results: where its running total came down, say so,
+      // so the dip reads as ASFA's revision and not as a mistake here.
+      const lowered = (history.revised && history.revised[dog.id]) || [];
+      const loweredNote = lowered.length
+        ? ` ASFA lowered this hound's season total ${lowered.map(([when, before, after]) =>
+            `from ${before} to ${after} in its standings of ${formatDate(when)}`).join(', and ')}; each figure is shown as ASFA published it.`
+        : '';
 
       card.innerHTML = `
         <h2 id="season-title" class="card-title">Points this season</h2>
@@ -88,7 +95,7 @@
         </details>
         <p class="text-xs text-asfa-text/70 mt-2">Each dot is a Top 20 standings update ASFA published; ASFA's
           figures are running season totals. This site has kept every update since ${kept}.${printed.some(Boolean)
-            ? ' ASFA corrected this hound\'s name during the season; the table gives the name as printed at each update.' : ''}</p>`;
+            ? ' ASFA corrected this hound\'s name during the season; the table gives the name as printed at each update.' : ''}${loweredNote}</p>`;
       card.classList.remove('hidden');
       if (!changed) return;
 

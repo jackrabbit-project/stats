@@ -411,6 +411,8 @@ def main() -> int:
         printed = history.get("printed", {})
         check.expect(set(printed) <= set(history["hounds"]),
                      "season-history.json: a printed name for a hound it does not list")
+        check.expect(set(history.get("revised", {})) <= set(history["hounds"]),
+                     "season-history.json: a lowered total for a hound it does not list")
         for d in dogs:
             series = history["hounds"].get(d["id"], [])
             names = printed.get(d["id"]) or [None] * len(parsed)
@@ -432,9 +434,21 @@ def main() -> int:
                     f"season-history.json: {d['id']} is joined to a name still listed beside it")
                 check.expect(all(names[i] is None for i in range(current_from, len(listed))),
                              f"season-history.json: {d['id']} has a printed name after its current one")
-            points = [entry[0] for entry in series if entry]
-            check.expect(points == sorted(points),
-                         f"season-history.json: {d['id']}'s season total drops ({points})")
+            # ASFA's totals run up through the season, but ASFA corrects
+            # results: a total lower than at the update before is ASFA's
+            # revision (the series above is already held to the archived
+            # pages) and must be on the record in "revised", date and both
+            # totals. Never across a re-spelling, where a drop would mean two
+            # different hounds were joined.
+            shown = [(history["snapshots"][i], entry[0], names[i]) for i, entry in enumerate(series) if entry]
+            drops = [[when, before, after]
+                     for (_, before, _), (when, after, _) in zip(shown, shown[1:]) if after < before]
+            check.expect(history.get("revised", {}).get(d["id"], []) == drops,
+                         f"season-history.json: {d['id']}'s lowered totals {drops} are not what "
+                         f"'revised' records ({history.get('revised', {}).get(d['id'])})")
+            check.expect(not any(after < before and (old_name is None) != (new_name is None)
+                                 for (_, before, old_name), (_, after, new_name) in zip(shown, shown[1:])),
+                         f"season-history.json: {d['id']}'s total drops where its name changes")
 
     check_trials(check)
     check_events(check)
@@ -547,6 +561,44 @@ def check_nlcc(check: Checker) -> None:
         check.expect(not re.search(pattern, body), f"nlcc: the feed carries an {name}")
 
 
+_TRIAL_HEADING_RE = re.compile(r"([A-Z][A-Za-z&.,' -]+?)\s+([A-Z][a-z]{2} \d{2}, \d{4})\s+[^:]*$")
+
+
+def copied_trial_blocks(raw_dir: Path, months: list[str]) -> dict[str, set[int]]:
+    """Results blocks that are a copy of a trial an earlier month's page
+    already gives, by month, as indexes into the page split at "Entry: N".
+
+    ASFA sometimes leaves a trial's results on a second page (the October
+    31, 2026 trials sit at the foot of November's page as well as on
+    October's). A trial counts once: on a later page, a block headed with
+    the club, date and Entry of a block on an earlier page is the copy.
+    """
+    copies: dict[str, set[int]] = {}
+    earlier: set[tuple[str, str, str]] = set()
+    for month in months:
+        page = raw_dir / f"{month}.html"
+        copies[month] = set()
+        if not page.exists():
+            continue
+        flat = page.read_bytes().decode("cp1252", errors="replace")
+        flat = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", flat).replace("&nbsp;", " "))
+        parts = re.split(r"Entry:\s*(\d+)", flat)
+        here: set[tuple[str, str, str]] = set()
+        for idx in range(1, len(parts) - 1, 2):
+            if "Judge" not in parts[idx + 1]:
+                continue
+            head = _TRIAL_HEADING_RE.search(parts[idx - 1][-160:])
+            if not head:
+                continue
+            key = (" ".join(head.group(1).upper().split()[-3:]), head.group(2), parts[idx])
+            if key in earlier:
+                copies[month].add(idx)
+            else:
+                here.add(key)
+        earlier |= here
+    return copies
+
+
 def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
     """The trials page's figures: each trial's link to its own results, its
     entries by stake, and the season by month, state, stake and club, all
@@ -573,10 +625,24 @@ def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
             page = raw_dir / f"{month}.html"
             month_pages[month] = page.read_bytes().decode("cp1252", errors="replace") if page.exists() else ""
         html = month_pages[month]
-        anchor = re.search(rf'<a\s+name="R{match.group(3)}"', html)
+        heading_after = lambda found: re.sub(
+            r"\s+", " ", re.sub(r"<[^>]+>", " ", html[found.end():found.end() + 1500]))
+        named = list(re.finditer(rf'<a\s+name="R{match.group(3)}"', html))
+        anchor = named[0] if named else None
+        # ASFA sometimes gives several results blocks one anchor name
+        # (October 2026: three named R28). A link reaches only the first;
+        # results_block says which block of that name is this trial's, and
+        # is there only where the page really repeats the name.
+        nth = row.get("results_block")
+        if nth is not None:
+            headed = [found for found in named if "Entry:" in heading_after(found)]
+            check.expect(isinstance(nth, int) and 2 <= nth <= len(headed),
+                         f"{row['date']} {row['club_raw']}: results_block {nth!r}, but the archived "
+                         f"page has {len(headed)} headed blocks named R{match.group(3)}")
+            anchor = headed[nth - 1] if isinstance(nth, int) and 2 <= nth <= len(headed) else None
         check.expect(anchor is not None, f"{row['results_url']}: no such anchor on the archived page")
         if anchor:
-            heading = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html[anchor.end():anchor.end() + 1500]))
+            heading = heading_after(anchor)
             when = date.fromisoformat(row["date"]).strftime("%b %d, %Y")
             entry = re.search(r"Entry:\s*(\d+)", heading)
             # A trial whose flights outnumber ASFA's printed Entry counts the
@@ -590,6 +656,11 @@ def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
                     row["entries"] > row["entry_printed"] and row["by_program"]["absent"] == 0,
                     f"{row['date']} {row['club_raw']}: entries {row['entries']} kept over printed "
                     f"{row['entry_printed']} without more hounds in the flights")
+
+    # No two trials claim the same results block.
+    blocks = Counter((row.get("results_url"), row.get("results_block", 1)) for row in rows)
+    for (link, nth), count in blocks.items():
+        check.expect(count == 1, f"{count} trials claim block {nth} at {link}")
 
     # Each trial's stakes add up to its program split.
     for row in rows:
@@ -612,6 +683,7 @@ def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
         r"|([A-Z][A-Z &().'-]{2,40}?)\s+Judges?:"
         r"|Flight [A-Z]\((\d+)")
     derived: dict[str, int] = {}
+    copies = copied_trial_blocks(raw_dir, trials["months"])
     for month in trials["months"]:
         page = raw_dir / f"{month}.html"
         if not page.exists():
@@ -621,7 +693,7 @@ def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
         parts = re.split(r"Entry:\s*(\d+)", flat)
         for idx in range(1, len(parts) - 1, 2):
             block = parts[idx + 1]
-            if "Judge" not in block:
+            if "Judge" not in block or idx in copies[month]:
                 continue
             stake = None
             tokens = list(token_re.finditer(block))
@@ -719,6 +791,9 @@ def check_trials(check: Checker) -> None:
     # (October 2026 opened with September's), and each page's trials are
     # the ones dated in its month.
     raw_dir = ROOT / "data" / "trials" / "raw"
+    # A trial ASFA also left on a later month's page counts once, where it
+    # first appears.
+    copies = copied_trial_blocks(raw_dir, trials["months"])
     counted = 0
     for month in trials["months"]:
         page = raw_dir / f"{month}.html"
@@ -734,7 +809,7 @@ def check_trials(check: Checker) -> None:
             if len(cells) == 2 and re.search(r"Entry:\s*\d+", cells[1]):
                 summary += 1
         flat = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html).replace("&nbsp;", " "))
-        blocks = len(re.findall(r"Entry:\s*\d+", flat)) - summary
+        blocks = len(re.findall(r"Entry:\s*\d+", flat)) - summary - len(copies[month])
         counted += blocks
         dated = sum(1 for r in rows if r["date"].startswith(month))
         check.expect(blocks == dated,
@@ -781,7 +856,7 @@ def check_trials(check: Checker) -> None:
         parts = re.split(r"Entry:\s*(\d+)", flat)
         for idx in range(1, len(parts) - 1, 2):
             block = parts[idx + 1]
-            if "Judge" not in block:
+            if "Judge" not in block or idx in copies[month]:
                 continue
             program = "breed"
             tokens = list(token_re.finditer(block))
@@ -1350,6 +1425,11 @@ def check_titles(check: Checker) -> None:
     from collections import Counter as _Counter
     stats = feed["stats"]
     check.expect(stats["total"] == len(rows), "titles stats.total mismatch")
+    # Titles ASFA lists with a date after its own "through" line.
+    later = [row["date"] for row in rows if row["date"] > feed["as_of"]]
+    check.expect(
+        feed.get("after_coverage") == {"count": len(later), "latest": max(later) if later else None},
+        f"titles after_coverage {feed.get('after_coverage')} is not the {len(later)} rows dated after {feed['as_of']}")
     for bucket, key in (("by_program", "program"), ("by_title", "title_abbr"),
                         ("by_section", "section")):
         check.expect(
@@ -1383,9 +1463,13 @@ def check_titles(check: Checker) -> None:
                 not row["section"].startswith("LCI")
                 and row["section"] != "Singles",
                 f"{tag}: breed title inside {row['section']}")
+        # ASFA's listing can run ahead of the "through" date it states for
+        # itself (December 2026: "through November 20" over five titles
+        # dated November 22). Such rows are kept as listed and counted in
+        # after_coverage; no title is dated after the day the page was read.
         check.expect(
-            row["date"].startswith(f"{season}-") and row["date"] <= feed["as_of"],
-            f"{tag}: date {row['date']} outside season/coverage")
+            row["date"].startswith(f"{season}-") and row["date"] <= feed["generated"],
+            f"{tag}: date {row['date']} outside the season or after the page was read")
         check.expect(bool(row["registered_name"]), f"{tag}: empty registered name")
 
     # No record parsed twice, and every profile link points at a real hound.

@@ -33,10 +33,10 @@ SOURCE_URL = "https://www.asfa.org/20/index.htm"
 # prints a name ASFA has been asked to fix, keyed by the name as published.
 # Applied only while the standings still read that way; once ASFA corrects it
 # the entry matches nothing and can go. A one-off exception, not a policy:
-# every other name stays exactly as ASFA publishes it.
-NAME_CORRECTIONS = {
-    "Surrano Archie Provisional TCP": "Surrano Archie TCP",
-}
+# every other name stays exactly as ASFA publishes it. Empty since ASFA's
+# standings of November 20, 2026 print "Surrano Archie TCP" themselves (they
+# had read "Surrano Archie Provisional TCP").
+NAME_CORRECTIONS: dict[str, str] = {}
 
 
 def load_snapshots() -> list[dict]:
@@ -570,13 +570,18 @@ def build_history(snapshots: list[dict], bundle: dict) -> dict:
     season, for the chart on its page: [points, rank] per update, null where
     the hound was not listed. A hound ASFA re-spelled mid-season is followed
     across the change, with the name as ASFA printed it at those updates in
-    "printed". Kept apart from season.json so only a hound's page loads it."""
+    "printed". ASFA's figures are running totals, but it corrects results:
+    where a hound's total is lower than at its update before, the update's
+    date and the two totals go in "revised", so a drop is on the record as
+    ASFA's and not mistaken for a misreading. Kept apart from season.json so
+    only a hound's page loads it."""
     season = [snap for snap in snapshots if snap["season"] == bundle["season"]]
     listed = [{dog["id"]: [dog["points"], dog["rank"], dog["registered_name"]]
                for section in snap["sections"] for dog in section["dogs"]}
               for snap in season]
     links = renamed(listed)
-    hounds, printed = {}, {}
+    dates = [snap["as_of"] for snap in season]
+    hounds, printed, revised = {}, {}, {}
     for dog in bundle["dogs"]:
         chain = [dog["id"]]
         while chain[-1] in links:
@@ -587,15 +592,23 @@ def build_history(snapshots: list[dict], bundle: dict) -> dict:
             series.append(by_id[hit][:2] if hit else None)
             names.append(by_id[hit][2] if hit and hit != dog["id"] else None)
         hounds[dog["id"]] = series
+        shown = [(when, entry[0]) for when, entry in zip(dates, series) if entry]
+        drops = [[when, before, after] for (_, before), (when, after) in zip(shown, shown[1:]) if after < before]
+        if drops:
+            revised[dog["id"]] = drops
+            for when, before, after in drops:
+                print(f"season history: ASFA lowered {dog['id']} from {before} to {after} "
+                      f"points in its standings of {when}")
         if len(chain) > 1:
             printed[dog["id"]] = names
             print(f"season history: {dog['id']} followed back through "
                   f"{', '.join(chain[1:])} (re-spelled by ASFA)")
     return {
         "season": bundle["season"],
-        "snapshots": [snap["as_of"] for snap in season],
+        "snapshots": dates,
         "hounds": hounds,
         "printed": printed,
+        "revised": revised,
     }
 
 

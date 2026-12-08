@@ -136,7 +136,9 @@
             <p class="text-sm text-asfa-text/70 mt-1">
               Every hound that finished an ASFA title in ${feed.season}, as posted on
               <a href="${esc(feed.source_url)}" class="lnk" target="_blank" rel="noopener noreferrer">ASFA's title listing</a>
-              through ${formatDate(feed.as_of)}.
+              through ${formatDate(feed.as_of)}.${feed.after_coverage && feed.after_coverage.count ? `
+              ASFA's listing also shows ${feed.after_coverage.count} title${feed.after_coverage.count === 1 ? '' : 's'} dated after that,
+              up to ${formatDate(feed.after_coverage.latest)}; ${feed.after_coverage.count === 1 ? 'it is' : 'they are'} included here.` : ''}
             </p>
           </div>
 

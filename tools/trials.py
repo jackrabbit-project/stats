@@ -205,26 +205,58 @@ def parse_summary_rows(html: str, month: int, season: int) -> list[dict]:
     return rows
 
 
-def detail_blocks(html: str) -> list[tuple[str, str]]:
-    """Each trial's detail block as (anchor number, flattened text).
+def _flat(html: str) -> str:
+    return collapse(re.sub(r"<[^>]+>", " ", html).replace("&nbsp;", " "))
 
-    Anchor names repeat: a stray duplicate "R1" often sits a few characters
-    after a real anchor. The genuine block starts are strictly increasing
-    (R1, R2, R3, ...), so anything out of sequence is markup debris.
+
+def _heads_a_trial(flat: str) -> bool:
+    """Whether flattened text opens the way a results block does: a club,
+    then the date, then the Entry figure."""
+    date_match = DATE_RE.search(flat)
+    entry_match = ENTRY_RE.search(flat)
+    return bool(date_match and entry_match and date_match.start() < entry_match.start()
+                and flat[: date_match.start()].strip())
+
+
+def split_ref(ref: str) -> tuple[str, int]:
+    """A block's reference as (anchor number, which block of that name):
+    "28" is the first block named R28, "28/2" the second."""
+    name, _, nth = ref.partition("/")
+    return name, int(nth) if nth else 1
+
+
+def detail_blocks(html: str) -> list[tuple[str, str]]:
+    """Each trial's detail block as (reference, flattened text).
+
+    Anchor names repeat in two ways. A stray duplicate "R1" often sits a few
+    characters after a real anchor, or at the end of a block, with no
+    results of its own: markup debris. And ASFA sometimes reuses the last
+    anchor's name for the trials it adds to a page later (October 2026:
+    three blocks named R28, the last two the October 31 trials). The
+    genuine block starts are strictly increasing (R1, R2, R3, ...); an
+    anchor repeating the latest name is a block of its own only when it
+    opens with its own trial heading and the block before it has one too.
+    Those take the references "28/2", "28/3".
     """
+    found = [(m.start(), m.group(1)) for m in re.finditer(r'<a\s+name="R(\d+)"', html)]
     anchors: list[tuple[int, str]] = []
     highest = 0
-    for match in re.finditer(r'<a\s+name="R(\d+)"', html):
-        number = int(match.group(1))
+    repeats = 1
+    for i, (start, name) in enumerate(found):
+        number = int(name)
         if number > highest:
-            anchors.append((match.start(), match.group(1)))
-            highest = number
+            anchors.append((start, name))
+            highest, repeats = number, 1
+        elif number == highest and anchors:
+            end = found[i + 1][0] if i + 1 < len(found) else len(html)
+            if (_heads_a_trial(_flat(html[start:end]))
+                    and _heads_a_trial(_flat(html[anchors[-1][0]:start]))):
+                repeats += 1
+                anchors.append((start, f"{name}/{repeats}"))
     blocks = []
     for i, (start, ref) in enumerate(anchors):
         end = anchors[i + 1][0] if i + 1 < len(anchors) else len(html)
-        flat = collapse(
-            re.sub(r"<[^>]+>", " ", html[start:end]).replace("&nbsp;", " "))
-        blocks.append((ref, flat))
+        blocks.append((ref, _flat(html[start:end])))
     return blocks
 
 
@@ -601,7 +633,14 @@ def main() -> int:
                     f"{sum(row['by_breed'].values())}, programs to {ran}")
             # Straight to the trial's own results on ASFA's page, by its
             # detail anchor (the right one even where ASFA's index link is not).
-            row["results_url"] = f"{url}#R{ref}"
+            # Where ASFA gave several blocks one anchor name, a link can only
+            # reach the first of them; results_block says which this trial is.
+            name, nth = split_ref(ref)
+            row["results_url"] = f"{url}#R{name}"
+            if nth > 1:
+                print(f"  {season}-{month:02d}: {row['club_raw']} {row['date']}: ASFA's page names "
+                      f"more than one block R{name}; this trial is block {nth} of that name")
+                row["results_block"] = nth
         trials.extend(month_rows)
 
     trials.sort(key=lambda t: (t["date"], t["club_raw"]))
