@@ -1,53 +1,58 @@
 {
   "season": 2026,
-  "as_of": "2026-10-30",
-  "generated": "2026-12-01",
+  "as_of": "2026-11-20",
+  "after_coverage": {
+    "count": 5,
+    "latest": "2026-11-22"
+  },
+  "generated": "2026-12-08",
   "source_url": "https://www.asfa.org/titles/index.htm",
   "stats": {
-    "total": 189,
+    "total": 217,
     "by_program": {
-      "singles": 15,
-      "breed": 113,
-      "lci": 61
+      "singles": 16,
+      "breed": 131,
+      "lci": 70
     },
     "by_title": {
-      "TCP": 14,
-      "FCh": 85,
-      "LCC": 19,
-      "LCM": 13,
+      "TCP": 15,
+      "FCh": 98,
+      "LCC": 22,
+      "LCM": 15,
       "LCE": 3,
-      "LCI": 27,
+      "LCI": 32,
       "LCM2": 4,
-      "VFCh": 4,
-      "LCA": 10,
+      "VFCh": 6,
+      "LCA": 11,
       "VLCM": 2,
       "VLCC": 2,
       "LCM3": 3,
-      "VLCM3": 1,
+      "VLCM3": 2,
       "CPX": 1,
       "LCM4": 1
     },
     "by_section": {
-      "Singles": 15,
-      "Whippet": 36,
-      "LCI Sighthound Mix": 15,
+      "Singles": 16,
+      "Whippet": 45,
+      "LCI Sighthound Mix": 18,
       "Greyhound": 5,
       "Ibizan Hound": 5,
-      "Saluki": 5,
+      "Saluki": 7,
       "Rhodesian Ridgeback": 11,
-      "Silken Windhound": 14,
+      "Silken Windhound": 15,
       "Basenji": 9,
-      "LCI Large": 28,
-      "Borzoi": 12,
-      "LCI Small": 18,
+      "LCI Large": 33,
+      "Borzoi": 17,
+      "LCI Small": 19,
       "Italian Greyhound": 5,
       "Scottish Deerhound": 3,
       "Pharaoh Hound": 3,
       "Azawakh": 3,
       "Afghan Hound": 1,
-      "Cirneco dell'Etna": 1
+      "Cirneco dell'Etna": 1,
+      "Irish Wolfhound": 1
     },
-    "matched_to_profiles": 121
+    "matched_to_profiles": 135
   },
   "titles": [
     {
@@ -564,7 +569,7 @@
       "date": "2026-05-09",
       "owners_raw": "Kelley Kinsser & Caryl Dumaine",
       "program": "breed",
-      "dog_id": "luxor-ravenna-bet-your-bottom-dollar--borzoi"
+      "dog_id": null
     },
     {
       "section": "Italian Greyhound",
@@ -1812,7 +1817,7 @@
       "date": "2026-09-27",
       "owners_raw": "Kaylie Peterson & Brianna Boswell",
       "program": "breed",
-      "dog_id": null
+      "dog_id": "greenwood-black-flame-candle--silken-windhound"
     },
     {
       "section": "Azawakh",
@@ -1848,7 +1853,7 @@
       "date": "2026-10-04",
       "owners_raw": "Suzanne La Croix & Brook Barker",
       "program": "breed",
-      "dog_id": "bon-mot-africxan-trufflefch--basenji"
+      "dog_id": "bon-mot-african-truffle--basenji"
     },
     {
       "section": "LCI Large",
@@ -1884,7 +1889,7 @@
       "date": "2026-10-10",
       "owners_raw": "Chad Bittmann & Nicholas Peterson",
       "program": "breed",
-      "dog_id": "phyremist-phantom-phil--whippet"
+      "dog_id": null
     },
     {
       "section": "LCI Large",
@@ -1992,7 +1997,7 @@
       "date": "2026-10-17",
       "owners_raw": "Kathy Francen & Sabine Salo",
       "program": "breed",
-      "dog_id": null
+      "dog_id": "cali-s-silver-jet-at-clarwick--whippet"
     },
     {
       "section": "Whippet",
@@ -2315,6 +2320,342 @@
       "registered_raw": "Krisdan's Ellie May Clampett, HP70110502, B, Jan 31 2024",
       "date": "2026-10-25",
       "owners_raw": "Kristal Couch",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Saluki",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Zen",
+      "registered_name": "DC Suez Essense Ofd Red Hot Zen, FCh,CGC,FITG,SC,CA,DCAT",
+      "registered_raw": "DC Suez Essense Ofd Red Hot Zen, FCh,CGC,FITG,SC,CA,DCAT, HP66225208, D, Oct 06 2022",
+      "date": "2026-10-31",
+      "owners_raw": "Dr Joan San-Claire",
+      "program": "breed",
+      "dog_id": "suez-essense-of-red-hot-zen--saluki"
+    },
+    {
+      "section": "Silken Windhound",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Sami",
+      "registered_name": "Starfyre InPhenite Legacy",
+      "registered_raw": "Starfyre InPhenite Legacy, B550565, D, Jul 12 2023",
+      "date": "2026-10-31",
+      "owners_raw": "Jolene & Keith Hicks, Jennifer Vookles",
+      "program": "breed",
+      "dog_id": "starfyre-inphenite-legacy--silken-windhound"
+    },
+    {
+      "section": "Borzoi",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Vinny",
+      "registered_name": "Brossok Runtuff Laelaps Vindaloo Curry",
+      "registered_raw": "Brossok Runtuff Laelaps Vindaloo Curry, HP70602701, D, Apr 23 2024",
+      "date": "2026-11-01",
+      "owners_raw": "Josie & Mike Haumont",
+      "program": "breed",
+      "dog_id": "brossok-runtuff-laelaps-vindaloo-curry--borzoi"
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "River",
+      "registered_name": "Wirtu's As Time Goes By",
+      "registered_raw": "Wirtu's As Time Goes By, HP70052901, B, Mar 2024",
+      "date": "2026-11-01",
+      "owners_raw": "Kathleen Kelly",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Zero",
+      "registered_name": "Westwind's Zefiro",
+      "registered_raw": "Westwind's Zefiro, HP7019550, D, Apr 01 2024",
+      "date": "2026-11-01",
+      "owners_raw": "Laura White",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Borzoi",
+      "title": "Veteran Lure Courser of Merit 3",
+      "title_abbr": "VLCM3",
+      "call_name": "Zip",
+      "registered_name": "Avalon Perlova Go Darkly LCM4, VLCM2",
+      "registered_raw": "Avalon Perlova Go Darkly LCM4, VLCM2, HP520785/03, B, Jun 26 2016",
+      "date": "2026-11-07",
+      "owners_raw": "Dr Susan Van de Water",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "LCI Large",
+      "title": "Lure Chasing Instinct",
+      "title_abbr": "LCI",
+      "call_name": "Aggie",
+      "registered_name": "AGGIEBWAGGY, RI CAX4 FCAT7 CGCA TKN",
+      "registered_raw": "AGGIEBWAGGY, RI CAX4 FCAT7 CGCA TKN, MB10371301, B, Jul 01 022",
+      "date": "2026-11-07",
+      "owners_raw": "Angela Youkers",
+      "program": "lci",
+      "dog_id": null
+    },
+    {
+      "section": "LCI Large",
+      "title": "Lure Chasing Champion",
+      "title_abbr": "LCC",
+      "call_name": "Elliot",
+      "registered_name": "Elliot The Handsome",
+      "registered_raw": "Elliot The Handsome, MB18409001, B, Jul 01 2022",
+      "date": "2026-11-07",
+      "owners_raw": "Alicia Baith",
+      "program": "lci",
+      "dog_id": "elliot-the-handsome--lci-large"
+    },
+    {
+      "section": "LCI Large",
+      "title": "Lure Chasing Instinct",
+      "title_abbr": "LCI",
+      "call_name": "Ember",
+      "registered_name": "Ember-Jo",
+      "registered_raw": "Ember-Jo, MA860377/01, B, Nov 22 2018",
+      "date": "2026-11-07",
+      "owners_raw": "Monique Fosco & Nick Lock",
+      "program": "lci",
+      "dog_id": null
+    },
+    {
+      "section": "LCI Large",
+      "title": "Lure Chasing Champion",
+      "title_abbr": "LCC",
+      "call_name": "Penny",
+      "registered_name": "Penny",
+      "registered_raw": "Penny, LG095, B, Jul 08 2025",
+      "date": "2026-11-07",
+      "owners_raw": "Katherine Wendy Moretz",
+      "program": "lci",
+      "dog_id": "penny--lci-large"
+    },
+    {
+      "section": "LCI Sighthound Mix",
+      "title": "Lure Chasing Instinct",
+      "title_abbr": "LCI",
+      "call_name": "Ak-Tosh",
+      "registered_name": "Ak-Tosh Of Wind Mesa, RI.RN26.00",
+      "registered_raw": "Ak-Tosh Of Wind Mesa, RI.RN26.00, D, Nov 20 2024",
+      "date": "2026-11-07",
+      "owners_raw": "Michele Bisbee",
+      "program": "lci",
+      "dog_id": "ak-tosh-of-wind-mesa--lci-sighthound-mix"
+    },
+    {
+      "section": "LCI Sighthound Mix",
+      "title": "Lure Chasing Champion",
+      "title_abbr": "LCC",
+      "call_name": "Hip Hop",
+      "registered_name": "PSFe Rhythm On The Beat, LCI",
+      "registered_raw": "PSFe Rhythm On The Beat, LCI, PL022-778, B, Jun 01 2022",
+      "date": "2026-11-07",
+      "owners_raw": "Eileen Vari",
+      "program": "lci",
+      "dog_id": "psf-rhythm-on-the-beat--lci-sighthound-mix"
+    },
+    {
+      "section": "LCI Sighthound Mix",
+      "title": "Lure Chasing Instinct",
+      "title_abbr": "LCI",
+      "call_name": "Payday",
+      "registered_name": "Hot Rods The Big Score",
+      "registered_raw": "Hot Rods The Big Score, PL024742, D, Apr 03 2024",
+      "date": "2026-11-07",
+      "owners_raw": "Hana Ritter-Held",
+      "program": "lci",
+      "dog_id": null
+    },
+    {
+      "section": "Whippet",
+      "title": "Veteran Field Champion",
+      "title_abbr": "VFCh",
+      "call_name": "Scorch",
+      "registered_name": "Hamrya's Desert Heat SC",
+      "registered_raw": "Hamrya's Desert Heat SC, HP57396103, D, Feb 12 2019",
+      "date": "2026-11-07",
+      "owners_raw": "Grace Chan & Donna Lynch",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Borzoi",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Grand",
+      "registered_name": "Del Sol Grand Canyon Howff Carbonel",
+      "registered_raw": "Del Sol Grand Canyon Howff Carbonel, HP62953801, D, Mar 12 2021",
+      "date": "2026-11-08",
+      "owners_raw": "Dr Susan Van de Water",
+      "program": "breed",
+      "dog_id": "del-sol-grand-canyon-howff-carbonel--borzoi"
+    },
+    {
+      "section": "Whippet",
+      "title": "Lure Courser Of Merit",
+      "title_abbr": "LCM",
+      "call_name": "Jet",
+      "registered_name": "UKC Ch,DC,GCh Cali's Silver Jet At Clarwick FCh,SC,DCAT,DJ,PR",
+      "registered_raw": "UKC Ch,DC,GCh Cali's Silver Jet At Clarwick FCh,SC,DCAT,DJ,PR, HP64390506, D, Feb 01 2022",
+      "date": "2026-11-08",
+      "owners_raw": "Clarence Gelwicks",
+      "program": "breed",
+      "dog_id": "cali-s-silver-jet-at-clarwick--whippet"
+    },
+    {
+      "section": "Whippet",
+      "title": "Veteran Field Champion",
+      "title_abbr": "VFCh",
+      "call_name": "Tatum",
+      "registered_name": "DC Hamrya's Desert Jewel MC",
+      "registered_raw": "DC Hamrya's Desert Jewel MC, HP57396101, B, Feb 12 2019",
+      "date": "2026-11-08",
+      "owners_raw": "Donna Lynch",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Irish Wolfhound",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Nealla",
+      "registered_name": "Bhalla Of Cudarath",
+      "registered_raw": "Bhalla Of Cudarath, HP70179301, B, Oct 28 2023",
+      "date": "2026-11-14",
+      "owners_raw": "Cynthia & Harry Wallace",
+      "program": "breed",
+      "dog_id": "bhalla-of-cudarath--irish-wolfhound"
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Shelby",
+      "registered_name": "TNT's N Velocity Shelby G.T.",
+      "registered_raw": "TNT's N Velocity Shelby G.T., HP73921812, B, Aug 07 2025",
+      "date": "2026-11-14",
+      "owners_raw": "Donna Richards",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Borzoi",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Apollo",
+      "registered_name": "Avalon Xxtravaganza",
+      "registered_raw": "Avalon Xxtravaganza, HP71054706,D, Jun 28 2024",
+      "date": "2026-11-15",
+      "owners_raw": "Thomas Dang Wu",
+      "program": "breed",
+      "dog_id": "avalon-xxtravaganza--borzoi"
+    },
+    {
+      "section": "Saluki",
+      "title": "Lure Courser Of Merit",
+      "title_abbr": "LCM",
+      "call_name": "Mirage",
+      "registered_name": "DC Aeolus Special Effects, FCh,SC",
+      "registered_raw": "DC Aeolus Special Effects, FCh,SC,HP65555506, B, Jul 17 2022",
+      "date": "2026-11-15",
+      "owners_raw": "Kevin & Dawn Carlson",
+      "program": "breed",
+      "dog_id": "aeolus-special-effects--saluki"
+    },
+    {
+      "section": "Singles",
+      "title": "Title of Coursing Proficiency (TCP)",
+      "title_abbr": "TCP",
+      "call_name": "Riggy",
+      "registered_name": "Karasar's Copestone Vision HP68455605",
+      "registered_raw": "Karasar's Copestone Vision HP68455605, D, Aug 19 2023",
+      "date": "2026-11-15",
+      "owners_raw": "Mary & Anthony Pruitt, Caroline Cope, Kerrie Kuper",
+      "program": "singles",
+      "dog_id": null
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Snake",
+      "registered_name": "TNT's N Velocity Super Snake",
+      "registered_raw": "TNT's N Velocity Super Snake, HP73921813, D, Aug 07 2025",
+      "date": "2026-11-15",
+      "owners_raw": "Donna Richards",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Borzoi",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Daisy",
+      "registered_name": "Del Sol Tetris",
+      "registered_raw": "Del Sol Tetris, HP70744802, B, Dec 03 2023",
+      "date": "2026-11-22",
+      "owners_raw": "Dr Susan Van de Water",
+      "program": "breed",
+      "dog_id": "del-sol-tetris--borzoi"
+    },
+    {
+      "section": "LCI Large",
+      "title": "Lure Chasing Advanced",
+      "title_abbr": "LCA",
+      "call_name": "Bandit",
+      "registered_name": "Van Horn's Thief In The Night LCI LCC, SS36579503, d",
+      "registered_raw": "Van Horn's Thief In The Night LCI LCC, SS36579503, d, Aug 25 2022",
+      "date": "2026-11-22",
+      "owners_raw": "Ciera Boyer",
+      "program": "lci",
+      "dog_id": "van-horn-s-thief-in-the-night--lci-large"
+    },
+    {
+      "section": "LCI Small",
+      "title": "Lure Chasing Instinct",
+      "title_abbr": "LCI",
+      "call_name": "Pacman",
+      "registered_name": "Cambridge's 8-Bit Hustler CAA,DCAT,ACT1J, FDCH,DSA,rn35182001, d",
+      "registered_raw": "Cambridge's 8-Bit Hustler CAA,DCAT,ACT1J, FDCH,DSA,rn35182001, d, Feb 25 2020",
+      "date": "2026-11-22",
+      "owners_raw": "Hana Ritter-Held",
+      "program": "lci",
+      "dog_id": null
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Obi Wan",
+      "registered_name": "Keen's Obi Wan 4U",
+      "registered_raw": "Keen's Obi Wan 4U, HP72474006, D, Feb 11 2025",
+      "date": "2026-11-22",
+      "owners_raw": "Maria Marshall",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Pearl",
+      "registered_name": "Krisdan's Minie Pearl",
+      "registered_raw": "Krisdan's Minie Pearl, HP70110504, B, Jan 31 2024",
+      "date": "2026-11-22",
+      "owners_raw": "Kristal Couch & Jessica Oakley",
       "program": "breed",
       "dog_id": null
     }

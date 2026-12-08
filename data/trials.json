@@ -1,7 +1,7 @@
 {
   "season": 2026,
-  "as_of": "2026-10-25",
-  "generated": "2026-12-01",
+  "as_of": "2026-11-15",
+  "generated": "2026-12-08",
   "source_url": "https://www.asfa.org/trial/index0111.html",
   "months": [
     "2026-01",
@@ -13,19 +13,20 @@
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
   ],
   "region_source": "ASFA Constitution & By-Laws, rev. 08/01/2026, Article V, Section 3",
   "stats": {
-    "trials": 158,
-    "entries": 5143,
-    "clubs": 44,
+    "trials": 169,
+    "entries": 5589,
+    "clubs": 45,
     "unassigned_trials": 2,
     "unassigned_entries": 236,
     "by_program": {
-      "breed": 3388,
-      "singles": 848,
-      "lci": 907,
+      "breed": 3685,
+      "singles": 923,
+      "lci": 981,
       "absent": 0
     }
   },
@@ -152,10 +153,10 @@
   "by_region": [
     {
       "region": 1,
-      "trials": 8,
-      "entries": 318,
+      "trials": 10,
+      "entries": 387,
       "clubs": 3,
-      "average_entry": 39.8
+      "average_entry": 38.7
     },
     {
       "region": 2,
@@ -166,10 +167,10 @@
     },
     {
       "region": 3,
-      "trials": 24,
-      "entries": 525,
+      "trials": 26,
+      "entries": 615,
       "clubs": 6,
-      "average_entry": 21.9
+      "average_entry": 23.7
     },
     {
       "region": 4,
@@ -180,10 +181,10 @@
     },
     {
       "region": 5,
-      "trials": 30,
-      "entries": 940,
+      "trials": 32,
+      "entries": 995,
       "clubs": 8,
-      "average_entry": 31.3
+      "average_entry": 31.1
     },
     {
       "region": 6,
@@ -194,17 +195,17 @@
     },
     {
       "region": 7,
-      "trials": 13,
-      "entries": 264,
+      "trials": 15,
+      "entries": 347,
       "clubs": 2,
-      "average_entry": 20.3
+      "average_entry": 23.1
     },
     {
       "region": 8,
-      "trials": 23,
-      "entries": 787,
-      "clubs": 7,
-      "average_entry": 34.2
+      "trials": 26,
+      "entries": 936,
+      "clubs": 8,
+      "average_entry": 36.0
     },
     {
       "region": 9,
@@ -295,6 +296,32 @@
       "rank": 5
     },
     {
+      "club": "Lure Enthusiasts of Georgia Sighthounds",
+      "slug": "lure-enthusiasts-of-georgia-sighthounds",
+      "initials": "LEGS",
+      "region": 7,
+      "trials": 10,
+      "entries": 277,
+      "largest": 43,
+      "venue": "Whitesburg, GA",
+      "venue_count": 2,
+      "average_entry": 27.7,
+      "rank": 6
+    },
+    {
+      "club": "Mason Dixon Ibizan Hound Club",
+      "slug": "mason-dixon-ibizan-hound-club",
+      "initials": "MDIHC",
+      "region": 8,
+      "trials": 6,
+      "entries": 261,
+      "largest": 53,
+      "venue": "Littlestown, PA",
+      "venue_count": 1,
+      "average_entry": 43.5,
+      "rank": 7
+    },
+    {
       "club": "Iowa Coursing Association",
       "slug": "iowa-coursing-association",
       "initials": "ICA",
@@ -305,7 +332,7 @@
       "venue": "Cedar Falls, IA",
       "venue_count": 2,
       "average_entry": 35.1,
-      "rank": 6
+      "rank": 8
     },
     {
       "club": "International Invitational",
@@ -318,7 +345,7 @@
       "venue": "Vinita, OK",
       "venue_count": 1,
       "average_entry": 118.0,
-      "rank": 7
+      "rank": 9
     },
     {
       "club": "Northern Azawakh Association",
@@ -331,7 +358,7 @@
       "venue": "Flamborough, ON CAN",
       "venue_count": 1,
       "average_entry": 56.0,
-      "rank": 8
+      "rank": 10
     },
     {
       "club": "Silken Windhounds for Endurance, Perf. & Training",
@@ -344,20 +371,7 @@
       "venue": "Roy, WA",
       "venue_count": 3,
       "average_entry": 43.8,
-      "rank": 9
-    },
-    {
-      "club": "Lure Enthusiasts of Georgia Sighthounds",
-      "slug": "lure-enthusiasts-of-georgia-sighthounds",
-      "initials": "LEGS",
-      "region": 7,
-      "trials": 8,
-      "entries": 194,
-      "largest": 27,
-      "venue": "Whitesburg, GA",
-      "venue_count": 2,
-      "average_entry": 24.2,
-      "rank": 10
+      "rank": 11
     },
     {
       "club": "St. Louis Area Sighthounds",
@@ -370,7 +384,7 @@
       "venue": "Sorento, IL",
       "venue_count": 2,
       "average_entry": 47.5,
-      "rank": 11
+      "rank": 12
     },
     {
       "club": "Greater Twin Cities Whippet Club",
@@ -383,7 +397,7 @@
       "venue": "Farmington, MN",
       "venue_count": 2,
       "average_entry": 29.7,
-      "rank": 12
+      "rank": 13
     },
     {
       "club": "Orange Coast Rhodesian Ridgeback Club",
@@ -396,20 +410,20 @@
       "venue": "Chino, CA",
       "venue_count": 1,
       "average_entry": 16.9,
-      "rank": 13
+      "rank": 14
     },
     {
-      "club": "Mason Dixon Ibizan Hound Club",
-      "slug": "mason-dixon-ibizan-hound-club",
-      "initials": "MDIHC",
-      "region": 8,
+      "club": "Lobo Lure Coursing Club",
+      "slug": "lobo-lure-coursing-club",
+      "initials": "LLCC",
+      "region": 3,
       "trials": 4,
-      "entries": 158,
-      "largest": 47,
-      "venue": "Littlestown, PA",
-      "venue_count": 1,
-      "average_entry": 39.5,
-      "rank": 14
+      "entries": 143,
+      "largest": 48,
+      "venue": "Santa Fe, NM",
+      "venue_count": 3,
+      "average_entry": 35.8,
+      "rank": 15
     },
     {
       "club": "Midwest Coursing Club",
@@ -422,7 +436,7 @@
       "venue": "Caledonia, WI",
       "venue_count": 2,
       "average_entry": 22.2,
-      "rank": 15
+      "rank": 16
     },
     {
       "club": "OKI Gazehound Organization",
@@ -435,7 +449,20 @@
       "venue": "Fairborn, OH",
       "venue_count": 1,
       "average_entry": 65.5,
-      "rank": 16
+      "rank": 17
+    },
+    {
+      "club": "Southern Idaho Sighthound Field Association",
+      "slug": "southern-idaho-sighthound-field-association",
+      "initials": "SISFA",
+      "region": 1,
+      "trials": 4,
+      "entries": 124,
+      "largest": 38,
+      "venue": "Emmett, ID",
+      "venue_count": 1,
+      "average_entry": 31.0,
+      "rank": 18
     },
     {
       "club": "Sighthound Organization of Tidewater",
@@ -448,7 +475,7 @@
       "venue": "Dendron, VA",
       "venue_count": 3,
       "average_entry": 28.0,
-      "rank": 17
+      "rank": 19
     },
     {
       "club": "Midwest Borzoi Club",
@@ -461,7 +488,20 @@
       "venue": "Lima, OH",
       "venue_count": 2,
       "average_entry": 36.0,
-      "rank": 18
+      "rank": 20
+    },
+    {
+      "club": "Nebraska Coursing Association",
+      "slug": "nebraska-coursing-association",
+      "initials": "NCA",
+      "region": 5,
+      "trials": 4,
+      "entries": 102,
+      "largest": 28,
+      "venue": "Omaha, NE",
+      "venue_count": 1,
+      "average_entry": 25.5,
+      "rank": 21
     },
     {
       "club": "Coursing Hounds of the Mid-Potomac",
@@ -474,7 +514,7 @@
       "venue": "Leesburg, VA",
       "venue_count": 1,
       "average_entry": 50.5,
-      "rank": 19
+      "rank": 22
     },
     {
       "club": "Heartland Coursing Association",
@@ -487,7 +527,7 @@
       "venue": "Lee's Summit, MO",
       "venue_count": 1,
       "average_entry": 38.5,
-      "rank": 20
+      "rank": 23
     },
     {
       "club": "Tortoise and Hare Lure Coursers",
@@ -500,7 +540,7 @@
       "venue": "Littlestown, PA",
       "venue_count": 1,
       "average_entry": 35.5,
-      "rank": 21
+      "rank": 24
     },
     {
       "club": "Gazehound Association of the Smoky Mountains",
@@ -513,7 +553,7 @@
       "venue": "Limestone, TN",
       "venue_count": 1,
       "average_entry": 14.0,
-      "rank": 22
+      "rank": 25
     },
     {
       "club": "Ibizan Hound Club of the United States",
@@ -526,7 +566,7 @@
       "venue": "Cedar Falls, IA",
       "venue_count": 2,
       "average_entry": 23.0,
-      "rank": 23
+      "rank": 26
     },
     {
       "club": "Utah Sighthounds Racing and Coursing Club",
@@ -539,20 +579,7 @@
       "venue": "Goshen, UT",
       "venue_count": 1,
       "average_entry": 15.5,
-      "rank": 24
-    },
-    {
-      "club": "Southern Idaho Sighthound Field Association",
-      "slug": "southern-idaho-sighthound-field-association",
-      "initials": "SISFA",
-      "region": 1,
-      "trials": 2,
-      "entries": 55,
-      "largest": 28,
-      "venue": "Emmett, ID",
-      "venue_count": 1,
-      "average_entry": 27.5,
-      "rank": 25
+      "rank": 27
     },
     {
       "club": "International Silken Windhound Society",
@@ -565,20 +592,7 @@
       "venue": "Falcon, CO",
       "venue_count": 1,
       "average_entry": 53.0,
-      "rank": 26
-    },
-    {
-      "club": "Lobo Lure Coursing Club",
-      "slug": "lobo-lure-coursing-club",
-      "initials": "LLCC",
-      "region": 3,
-      "trials": 2,
-      "entries": 53,
-      "largest": 28,
-      "venue": "Mountainaire, NM",
-      "venue_count": 2,
-      "average_entry": 26.5,
-      "rank": 26
+      "rank": 28
     },
     {
       "club": "California Coursing Association",
@@ -591,19 +605,6 @@
       "venue": "Chino, CA",
       "venue_count": 1,
       "average_entry": 24.0,
-      "rank": 28
-    },
-    {
-      "club": "Nebraska Coursing Association",
-      "slug": "nebraska-coursing-association",
-      "initials": "NCA",
-      "region": 5,
-      "trials": 2,
-      "entries": 47,
-      "largest": 27,
-      "venue": "Omaha, NE",
-      "venue_count": 1,
-      "average_entry": 23.5,
       "rank": 29
     },
     {
@@ -617,7 +618,20 @@
       "venue": "Slippery Rock, PA",
       "venue_count": 1,
       "average_entry": 23.5,
-      "rank": 29
+      "rank": 30
+    },
+    {
+      "club": "Italian Greyhound Club of America",
+      "slug": "italian-greyhound-club-of-america",
+      "initials": "IGCA",
+      "region": 8,
+      "trials": 1,
+      "entries": 46,
+      "largest": 46,
+      "venue": "Elverta, CA",
+      "venue_count": 1,
+      "average_entry": 46.0,
+      "rank": 31
     },
     {
       "club": "Western Washington Whippet Association",
@@ -630,7 +644,7 @@
       "venue": "Roy, WA",
       "venue_count": 1,
       "average_entry": 44.0,
-      "rank": 31
+      "rank": 32
     },
     {
       "club": "Oklahoma Racing and Coursing Association",
@@ -643,7 +657,7 @@
       "venue": "Vinita, OK",
       "venue_count": 1,
       "average_entry": 18.5,
-      "rank": 32
+      "rank": 33
     },
     {
       "club": "Central Coast Association of Sighthounds",
@@ -656,7 +670,7 @@
       "venue": "Arroyo Grande,CA",
       "venue_count": 1,
       "average_entry": 33.0,
-      "rank": 33
+      "rank": 34
     },
     {
       "club": "American Whippet Club, Inc.",
@@ -669,7 +683,7 @@
       "venue": "Pasco, WA",
       "venue_count": 1,
       "average_entry": 31.0,
-      "rank": 34
+      "rank": 35
     },
     {
       "club": "Northern California Irish Wolfhound Club",
@@ -682,7 +696,7 @@
       "venue": "Woodland, CA",
       "venue_count": 2,
       "average_entry": 12.5,
-      "rank": 35
+      "rank": 36
     },
     {
       "club": "Borzoi Club of America",
@@ -695,7 +709,7 @@
       "venue": "Weeping Water, NE",
       "venue_count": 1,
       "average_entry": 22.0,
-      "rank": 36
+      "rank": 37
     },
     {
       "club": "Silken Windhounds of California",
@@ -708,7 +722,7 @@
       "venue": "Elverta, CA",
       "venue_count": 1,
       "average_entry": 7.5,
-      "rank": 37
+      "rank": 38
     },
     {
       "club": "Desert Fun Bunch",
@@ -721,7 +735,7 @@
       "venue": "Toonopah, AZ",
       "venue_count": 3,
       "average_entry": 4.7,
-      "rank": 38
+      "rank": 39
     },
     {
       "club": "Afghan Hound Club of America",
@@ -734,7 +748,7 @@
       "venue": "Fairborn, OH",
       "venue_count": 1,
       "average_entry": 12.0,
-      "rank": 39
+      "rank": 40
     },
     {
       "club": "Rocky Mountain Coursing Club",
@@ -747,7 +761,7 @@
       "venue": "Peyton, CO",
       "venue_count": 1,
       "average_entry": 12.0,
-      "rank": 39
+      "rank": 40
     },
     {
       "club": "Scottish Deerhound Club of America",
@@ -760,7 +774,7 @@
       "venue": "Rockwood, PA",
       "venue_count": 1,
       "average_entry": 12.0,
-      "rank": 39
+      "rank": 40
     },
     {
       "club": "Basenji Club of America, Inc.",
@@ -773,7 +787,7 @@
       "venue": "Shelbyville, TN",
       "venue_count": 1,
       "average_entry": 9.0,
-      "rank": 42
+      "rank": 43
     },
     {
       "club": "Irish Wolfhound Club of America",
@@ -786,7 +800,7 @@
       "venue": "Gray Summit, MO",
       "venue_count": 1,
       "average_entry": 9.0,
-      "rank": 42
+      "rank": 43
     },
     {
       "club": "Rocky Mountain Irish Wolfhound Association",
@@ -799,7 +813,7 @@
       "venue": "Cheyenne, WY",
       "venue_count": 1,
       "average_entry": 3.0,
-      "rank": 44
+      "rank": 45
     }
   ],
   "by_month": [
@@ -905,23 +919,34 @@
     {
       "month": "2026-10",
       "label": "October",
-      "trials": 28,
-      "entries": 1053,
-      "breed": 722,
-      "singles": 167,
-      "lci": 164,
+      "trials": 30,
+      "entries": 1118,
+      "breed": 761,
+      "singles": 179,
+      "lci": 178,
       "absent": 0,
-      "average_entry": 37.6
+      "average_entry": 37.3
+    },
+    {
+      "month": "2026-11",
+      "label": "November",
+      "trials": 9,
+      "entries": 381,
+      "breed": 258,
+      "singles": 63,
+      "lci": 60,
+      "absent": 0,
+      "average_entry": 42.3
     }
   ],
   "by_state": [
     {
       "state": "PA",
-      "trials": 17,
-      "entries": 574,
+      "trials": 19,
+      "entries": 677,
       "largest": 55,
       "clubs": 5,
-      "average_entry": 33.8,
+      "average_entry": 35.6,
       "rank": 1
     },
     {
@@ -943,13 +968,22 @@
       "rank": 3
     },
     {
+      "state": "CA",
+      "trials": 18,
+      "entries": 336,
+      "largest": 46,
+      "clubs": 6,
+      "average_entry": 18.7,
+      "rank": 4
+    },
+    {
       "state": "IA",
       "trials": 9,
       "entries": 297,
       "largest": 45,
       "clubs": 2,
       "average_entry": 33.0,
-      "rank": 4
+      "rank": 5
     },
     {
       "state": "MI",
@@ -958,16 +992,16 @@
       "largest": 79,
       "clubs": 1,
       "average_entry": 73.0,
-      "rank": 5
+      "rank": 6
     },
     {
-      "state": "CA",
-      "trials": 17,
-      "entries": 290,
-      "largest": 37,
-      "clubs": 5,
-      "average_entry": 17.1,
-      "rank": 6
+      "state": "GA",
+      "trials": 10,
+      "entries": 277,
+      "largest": 43,
+      "clubs": 1,
+      "average_entry": 27.7,
+      "rank": 7
     },
     {
       "state": "OK",
@@ -976,7 +1010,7 @@
       "largest": 119,
       "clubs": 2,
       "average_entry": 68.2,
-      "rank": 7
+      "rank": 8
     },
     {
       "state": "IL",
@@ -985,7 +1019,7 @@
       "largest": 51,
       "clubs": 3,
       "average_entry": 39.8,
-      "rank": 8
+      "rank": 9
     },
     {
       "state": "WA",
@@ -994,7 +1028,7 @@
       "largest": 44,
       "clubs": 3,
       "average_entry": 39.5,
-      "rank": 9
+      "rank": 10
     },
     {
       "state": "CT",
@@ -1003,7 +1037,7 @@
       "largest": 72,
       "clubs": 1,
       "average_entry": 57.2,
-      "rank": 10
+      "rank": 11
     },
     {
       "state": "ON",
@@ -1012,7 +1046,7 @@
       "largest": 62,
       "clubs": 1,
       "average_entry": 56.0,
-      "rank": 11
+      "rank": 12
     },
     {
       "state": "OH",
@@ -1021,7 +1055,7 @@
       "largest": 69,
       "clubs": 3,
       "average_entry": 44.0,
-      "rank": 12
+      "rank": 13
     },
     {
       "state": "VA",
@@ -1030,7 +1064,7 @@
       "largest": 55,
       "clubs": 2,
       "average_entry": 35.5,
-      "rank": 13
+      "rank": 14
     },
     {
       "state": "MA",
@@ -1039,16 +1073,16 @@
       "largest": 57,
       "clubs": 1,
       "average_entry": 52.5,
-      "rank": 14
+      "rank": 15
     },
     {
-      "state": "GA",
-      "trials": 8,
-      "entries": 194,
-      "largest": 27,
+      "state": "NM",
+      "trials": 4,
+      "entries": 143,
+      "largest": 48,
       "clubs": 1,
-      "average_entry": 24.2,
-      "rank": 15
+      "average_entry": 35.8,
+      "rank": 16
     },
     {
       "state": "WI",
@@ -1057,7 +1091,7 @@
       "largest": 36,
       "clubs": 1,
       "average_entry": 22.2,
-      "rank": 16
+      "rank": 17
     },
     {
       "state": "NY",
@@ -1066,7 +1100,25 @@
       "largest": 66,
       "clubs": 1,
       "average_entry": 65.5,
-      "rank": 17
+      "rank": 18
+    },
+    {
+      "state": "NE",
+      "trials": 5,
+      "entries": 124,
+      "largest": 28,
+      "clubs": 2,
+      "average_entry": 24.8,
+      "rank": 19
+    },
+    {
+      "state": "ID",
+      "trials": 4,
+      "entries": 124,
+      "largest": 38,
+      "clubs": 1,
+      "average_entry": 31.0,
+      "rank": 19
     },
     {
       "state": "MO",
@@ -1075,7 +1127,7 @@
       "largest": 51,
       "clubs": 2,
       "average_entry": 28.7,
-      "rank": 18
+      "rank": 21
     },
     {
       "state": "TN",
@@ -1084,16 +1136,7 @@
       "largest": 27,
       "clubs": 2,
       "average_entry": 13.2,
-      "rank": 19
-    },
-    {
-      "state": "NE",
-      "trials": 3,
-      "entries": 69,
-      "largest": 27,
-      "clubs": 2,
-      "average_entry": 23.0,
-      "rank": 20
+      "rank": 22
     },
     {
       "state": "UT",
@@ -1102,7 +1145,7 @@
       "largest": 24,
       "clubs": 1,
       "average_entry": 15.5,
-      "rank": 21
+      "rank": 23
     },
     {
       "state": "OR",
@@ -1111,24 +1154,6 @@
       "largest": 57,
       "clubs": 1,
       "average_entry": 57.0,
-      "rank": 22
-    },
-    {
-      "state": "ID",
-      "trials": 2,
-      "entries": 55,
-      "largest": 28,
-      "clubs": 1,
-      "average_entry": 27.5,
-      "rank": 23
-    },
-    {
-      "state": "NM",
-      "trials": 2,
-      "entries": 53,
-      "largest": 28,
-      "clubs": 1,
-      "average_entry": 26.5,
       "rank": 24
     },
     {
@@ -1155,71 +1180,81 @@
       "breed": "Whippet",
       "program": "breed",
       "known": true,
-      "trials": 116,
-      "entries": 1001,
+      "trials": 125,
+      "entries": 1085,
       "largest": 31,
-      "average_entry": 8.6,
+      "average_entry": 8.7,
       "rank": 1
     },
     {
       "breed": "Singles",
       "program": "singles",
       "known": true,
-      "trials": 145,
-      "entries": 848,
+      "trials": 156,
+      "entries": 923,
       "largest": 23,
-      "average_entry": 5.8,
+      "average_entry": 5.9,
       "rank": 2
     },
     {
       "breed": "Silken Windhound",
       "program": "breed",
       "known": true,
-      "trials": 80,
-      "entries": 473,
+      "trials": 83,
+      "entries": 498,
       "largest": 34,
-      "average_entry": 5.9,
+      "average_entry": 6.0,
       "rank": 3
     },
     {
       "breed": "LCI Large",
       "program": "lci",
       "known": true,
-      "trials": 109,
-      "entries": 427,
+      "trials": 118,
+      "entries": 467,
       "largest": 13,
-      "average_entry": 3.9,
+      "average_entry": 4.0,
       "rank": 4
-    },
-    {
-      "breed": "Rhodesian Ridgeback",
-      "program": "breed",
-      "known": true,
-      "trials": 86,
-      "entries": 317,
-      "largest": 24,
-      "average_entry": 3.7,
-      "rank": 5
-    },
-    {
-      "breed": "LCI Small",
-      "program": "lci",
-      "known": true,
-      "trials": 83,
-      "entries": 300,
-      "largest": 11,
-      "average_entry": 3.6,
-      "rank": 6
     },
     {
       "breed": "Borzoi",
       "program": "breed",
       "known": true,
-      "trials": 69,
-      "entries": 294,
+      "trials": 79,
+      "entries": 344,
       "largest": 21,
-      "average_entry": 4.3,
+      "average_entry": 4.4,
+      "rank": 5
+    },
+    {
+      "breed": "Rhodesian Ridgeback",
+      "program": "breed",
+      "known": true,
+      "trials": 90,
+      "entries": 325,
+      "largest": 24,
+      "average_entry": 3.6,
+      "rank": 6
+    },
+    {
+      "breed": "LCI Small",
+      "program": "lci",
+      "known": true,
+      "trials": 89,
+      "entries": 318,
+      "largest": 11,
+      "average_entry": 3.6,
       "rank": 7
+    },
+    {
+      "breed": "Saluki",
+      "program": "breed",
+      "known": true,
+      "trials": 90,
+      "entries": 253,
+      "largest": 12,
+      "average_entry": 2.8,
+      "rank": 8
     },
     {
       "breed": "Basenji",
@@ -1229,55 +1264,45 @@
       "entries": 230,
       "largest": 18,
       "average_entry": 3.7,
-      "rank": 8
+      "rank": 9
     },
     {
       "breed": "Greyhound",
       "program": "breed",
       "known": true,
-      "trials": 75,
-      "entries": 212,
+      "trials": 79,
+      "entries": 221,
       "largest": 9,
       "average_entry": 2.8,
-      "rank": 9
-    },
-    {
-      "breed": "Saluki",
-      "program": "breed",
-      "known": true,
-      "trials": 82,
-      "entries": 205,
-      "largest": 7,
-      "average_entry": 2.5,
       "rank": 10
     },
     {
       "breed": "Ibizan Hound",
       "program": "breed",
       "known": true,
-      "trials": 46,
-      "entries": 199,
+      "trials": 52,
+      "entries": 220,
       "largest": 17,
-      "average_entry": 4.3,
+      "average_entry": 4.2,
       "rank": 11
     },
     {
       "breed": "LCI Sighthound Mix",
       "program": "lci",
       "known": true,
-      "trials": 74,
-      "entries": 180,
+      "trials": 80,
+      "entries": 196,
       "largest": 9,
-      "average_entry": 2.4,
+      "average_entry": 2.5,
       "rank": 12
     },
     {
       "breed": "Pharaoh Hound",
       "program": "breed",
       "known": true,
-      "trials": 61,
-      "entries": 144,
-      "largest": 5,
+      "trials": 68,
+      "entries": 162,
+      "largest": 6,
       "average_entry": 2.4,
       "rank": 13
     },
@@ -1285,8 +1310,8 @@
       "breed": "Italian Greyhound",
       "program": "breed",
       "known": true,
-      "trials": 22,
-      "entries": 92,
+      "trials": 25,
+      "entries": 106,
       "largest": 15,
       "average_entry": 4.2,
       "rank": 14
@@ -1295,8 +1320,8 @@
       "breed": "Afghan Hound",
       "program": "breed",
       "known": true,
-      "trials": 44,
-      "entries": 84,
+      "trials": 46,
+      "entries": 87,
       "largest": 10,
       "average_entry": 1.9,
       "rank": 15
@@ -1305,8 +1330,8 @@
       "breed": "Azawakh",
       "program": "breed",
       "known": true,
-      "trials": 31,
-      "entries": 45,
+      "trials": 33,
+      "entries": 49,
       "largest": 5,
       "average_entry": 1.5,
       "rank": 16
@@ -1325,21 +1350,31 @@
       "breed": "Irish Wolfhound",
       "program": "breed",
       "known": true,
-      "trials": 10,
-      "entries": 24,
+      "trials": 13,
+      "entries": 27,
       "largest": 9,
-      "average_entry": 2.4,
+      "average_entry": 2.1,
       "rank": 18
     },
     {
       "breed": "Cirneco dell'Etna",
       "program": "breed",
       "known": true,
-      "trials": 8,
-      "entries": 19,
+      "trials": 10,
+      "entries": 24,
       "largest": 3,
       "average_entry": 2.4,
       "rank": 19
+    },
+    {
+      "breed": "Magyar Agar",
+      "program": "breed",
+      "known": true,
+      "trials": 6,
+      "entries": 8,
+      "largest": 3,
+      "average_entry": 1.3,
+      "rank": 20
     },
     {
       "breed": "Sloughi",
@@ -1347,16 +1382,6 @@
       "known": true,
       "trials": 4,
       "entries": 4,
-      "largest": 1,
-      "average_entry": 1.0,
-      "rank": 20
-    },
-    {
-      "breed": "Magyar Agar",
-      "program": "breed",
-      "known": true,
-      "trials": 3,
-      "entries": 3,
       "largest": 1,
       "average_entry": 1.0,
       "rank": 21
@@ -5930,6 +5955,337 @@
       "club_slug": "sighthound-organization-of-tidewater",
       "region": 8,
       "initials": "SHOT"
+    },
+    {
+      "club_raw": "NEBRASKA COURSING ASSOCIATION",
+      "date": "2026-10-31",
+      "location": "Omaha, NE",
+      "state": "NE",
+      "entries": 27,
+      "note": "",
+      "by_program": {
+        "breed": 20,
+        "singles": 3,
+        "lci": 4,
+        "absent": 0
+      },
+      "by_breed": {
+        "Whippet": 9,
+        "Ibizan Hound": 5,
+        "Borzoi": 3,
+        "Singles": 3,
+        "LCI Large": 2,
+        "LCI Sighthound Mix": 2,
+        "Rhodesian Ridgeback": 2,
+        "Irish Wolfhound": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1026.html#R28",
+      "results_block": 2,
+      "club": "Nebraska Coursing Association",
+      "club_slug": "nebraska-coursing-association",
+      "region": 5,
+      "initials": "NCA"
+    },
+    {
+      "club_raw": "SOUTHERN IDAHO SIGHTHOUND FIELD ASSOCIATION",
+      "date": "2026-10-31",
+      "location": "Emmett, ID",
+      "state": "ID",
+      "entries": 38,
+      "note": "",
+      "by_program": {
+        "breed": 19,
+        "singles": 9,
+        "lci": 10,
+        "absent": 0
+      },
+      "by_breed": {
+        "Silken Windhound": 12,
+        "Singles": 9,
+        "LCI Small": 5,
+        "Saluki": 5,
+        "LCI Large": 3,
+        "Borzoi": 2,
+        "LCI Sighthound Mix": 2
+      },
+      "results_url": "https://www.asfa.org/trial/index1026.html#R28",
+      "results_block": 3,
+      "club": "Southern Idaho Sighthound Field Association",
+      "club_slug": "southern-idaho-sighthound-field-association",
+      "region": 1,
+      "initials": "SISFA"
+    },
+    {
+      "club_raw": "ITALIAN GREYHOUND CLUB OF AMERICA",
+      "date": "2026-11-01",
+      "location": "Elverta, CA",
+      "state": "CA",
+      "entries": 46,
+      "note": "",
+      "by_program": {
+        "breed": 42,
+        "singles": 4,
+        "lci": 0,
+        "absent": 0
+      },
+      "by_breed": {
+        "Whippet": 16,
+        "Italian Greyhound": 12,
+        "Pharaoh Hound": 6,
+        "Singles": 4,
+        "Magyar Agar": 3,
+        "Cirneco dell'Etna": 2,
+        "Ibizan Hound": 2,
+        "Silken Windhound": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R1",
+      "club": "Italian Greyhound Club of America",
+      "club_slug": "italian-greyhound-club-of-america",
+      "region": 8,
+      "initials": "IGCA"
+    },
+    {
+      "club_raw": "NEBRASKA COURSING ASSOCIATION",
+      "date": "2026-11-01",
+      "location": "Omaha, NE",
+      "state": "NE",
+      "entries": 28,
+      "note": "",
+      "by_program": {
+        "breed": 19,
+        "singles": 4,
+        "lci": 5,
+        "absent": 0
+      },
+      "by_breed": {
+        "Whippet": 7,
+        "Ibizan Hound": 6,
+        "Singles": 4,
+        "Borzoi": 3,
+        "LCI Large": 3,
+        "LCI Sighthound Mix": 2,
+        "Rhodesian Ridgeback": 2,
+        "Irish Wolfhound": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R2",
+      "club": "Nebraska Coursing Association",
+      "club_slug": "nebraska-coursing-association",
+      "region": 5,
+      "initials": "NCA"
+    },
+    {
+      "club_raw": "SOUTHERN IDAHO SIGHTHOUND FIELD ASSOCIATION",
+      "date": "2026-11-01",
+      "location": "Emmett, ID",
+      "state": "ID",
+      "entries": 31,
+      "note": "",
+      "by_program": {
+        "breed": 18,
+        "singles": 8,
+        "lci": 5,
+        "absent": 0
+      },
+      "by_breed": {
+        "Silken Windhound": 12,
+        "Singles": 8,
+        "Saluki": 5,
+        "LCI Large": 4,
+        "Borzoi": 1,
+        "LCI Small": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R3",
+      "club": "Southern Idaho Sighthound Field Association",
+      "club_slug": "southern-idaho-sighthound-field-association",
+      "region": 1,
+      "initials": "SISFA"
+    },
+    {
+      "club_raw": "LOBO LURE COURSING CLUB",
+      "date": "2026-11-07",
+      "location": "Santa Fe, NM",
+      "state": "NM",
+      "entries": 42,
+      "note": "Region 3 Invitational",
+      "by_program": {
+        "breed": 27,
+        "singles": 5,
+        "lci": 10,
+        "absent": 0
+      },
+      "by_breed": {
+        "Saluki": 10,
+        "Borzoi": 7,
+        "LCI Large": 5,
+        "Singles": 5,
+        "Greyhound": 3,
+        "LCI Sighthound Mix": 3,
+        "Afghan Hound": 2,
+        "Azawakh": 2,
+        "LCI Small": 2,
+        "Magyar Agar": 1,
+        "Pharaoh Hound": 1,
+        "Whippet": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R4",
+      "club": "Lobo Lure Coursing Club",
+      "club_slug": "lobo-lure-coursing-club",
+      "region": 3,
+      "initials": "LLCC"
+    },
+    {
+      "club_raw": "MASON DIXON IBIZAN HOUND CLUB",
+      "date": "2026-11-07",
+      "location": "Littlestown, PA",
+      "state": "PA",
+      "entries": 53,
+      "note": "Region 8 2-Day Regional Invitational",
+      "by_program": {
+        "breed": 34,
+        "singles": 7,
+        "lci": 12,
+        "absent": 0
+      },
+      "by_breed": {
+        "Whippet": 16,
+        "Borzoi": 9,
+        "Singles": 7,
+        "LCI Large": 5,
+        "LCI Sighthound Mix": 4,
+        "Ibizan Hound": 3,
+        "LCI Small": 3,
+        "Greyhound": 2,
+        "Italian Greyhound": 1,
+        "Pharaoh Hound": 1,
+        "Rhodesian Ridgeback": 1,
+        "Saluki": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R5",
+      "club": "Mason Dixon Ibizan Hound Club",
+      "club_slug": "mason-dixon-ibizan-hound-club",
+      "region": 8,
+      "initials": "MDIHC"
+    },
+    {
+      "club_raw": "LOBO LURE COURSING CLUB",
+      "date": "2026-11-08",
+      "location": "Santa Fe, NM",
+      "state": "NM",
+      "entries": 48,
+      "note": "",
+      "by_program": {
+        "breed": 27,
+        "singles": 5,
+        "lci": 16,
+        "absent": 0
+      },
+      "by_breed": {
+        "Saluki": 12,
+        "LCI Large": 10,
+        "Borzoi": 7,
+        "Singles": 5,
+        "LCI Sighthound Mix": 3,
+        "LCI Small": 3,
+        "Azawakh": 2,
+        "Greyhound": 2,
+        "Afghan Hound": 1,
+        "Magyar Agar": 1,
+        "Pharaoh Hound": 1,
+        "Whippet": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R6",
+      "club": "Lobo Lure Coursing Club",
+      "club_slug": "lobo-lure-coursing-club",
+      "region": 3,
+      "initials": "LLCC"
+    },
+    {
+      "club_raw": "MASON DIXON IBIZAN HOUND CLUB",
+      "date": "2026-11-08",
+      "location": "Littlestown, PA",
+      "state": "PA",
+      "entries": 50,
+      "note": "Region 8 2-Day Regional Invitational",
+      "by_program": {
+        "breed": 32,
+        "singles": 7,
+        "lci": 11,
+        "absent": 0
+      },
+      "by_breed": {
+        "Whippet": 15,
+        "Borzoi": 8,
+        "LCI Large": 7,
+        "Singles": 7,
+        "LCI Small": 4,
+        "Ibizan Hound": 3,
+        "Rhodesian Ridgeback": 3,
+        "Italian Greyhound": 1,
+        "Pharaoh Hound": 1,
+        "Saluki": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R7",
+      "club": "Mason Dixon Ibizan Hound Club",
+      "club_slug": "mason-dixon-ibizan-hound-club",
+      "region": 8,
+      "initials": "MDIHC"
+    },
+    {
+      "club_raw": "LURE ENTHUSIASTS OF GEORGIA COURSING CLUB",
+      "date": "2026-11-14",
+      "location": "Whitesburg, GA",
+      "state": "GA",
+      "entries": 43,
+      "note": "",
+      "by_program": {
+        "breed": 31,
+        "singles": 12,
+        "lci": 0,
+        "absent": 0
+      },
+      "by_breed": {
+        "Singles": 12,
+        "Whippet": 9,
+        "Saluki": 7,
+        "Borzoi": 5,
+        "Pharaoh Hound": 4,
+        "Cirneco dell'Etna": 3,
+        "Ibizan Hound": 2,
+        "Irish Wolfhound": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R8",
+      "club": "Lure Enthusiasts of Georgia Sighthounds",
+      "club_slug": "lure-enthusiasts-of-georgia-sighthounds",
+      "region": 7,
+      "initials": "LEGS"
+    },
+    {
+      "club_raw": "LURE ENTHUSIASTS OF GEORGIA COURSING CLUB",
+      "date": "2026-11-15",
+      "location": "Whitesburg, GA",
+      "state": "GA",
+      "entries": 40,
+      "note": "",
+      "by_program": {
+        "breed": 28,
+        "singles": 11,
+        "lci": 1,
+        "absent": 0
+      },
+      "by_breed": {
+        "Singles": 11,
+        "Whippet": 10,
+        "Saluki": 7,
+        "Borzoi": 5,
+        "Pharaoh Hound": 4,
+        "Greyhound": 2,
+        "LCI Large": 1
+      },
+      "results_url": "https://www.asfa.org/trial/index1126.html#R9",
+      "club": "Lure Enthusiasts of Georgia Sighthounds",
+      "club_slug": "lure-enthusiasts-of-georgia-sighthounds",
+      "region": 7,
+      "initials": "LEGS"
     }
   ]
 }
