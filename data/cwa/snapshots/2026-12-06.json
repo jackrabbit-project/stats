@@ -6,7 +6,7 @@
  "standings_kind": "Mid-Year",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
  "sha256": "6028cb6201d63168d8704d950af5e7b59c46f495c83a0c37d155de95b3764cbf",
- "fetched": "2026-12-15",
+ "fetched": "2026-12-14",
  "standings": {
   "high_combined": {
    "label": "2026 High Combined Standings as of 11/30/2026 (58 Race Meets)",
@@ -70598,13 +70598,13 @@
      "dq_date": null,
      "meets": [
       [
-       null,
-       "20220306-ORCA",
+       "2022-03-06",
+       "ORCA",
        16.5
       ],
       [
-       null,
-       "20220305-ORCA",
+       "2022-03-05",
+       "ORCA",
        23.0
       ],
       [
