@@ -375,6 +375,14 @@ def workbook_sheets(path: Path) -> list[tuple[str, list[list]]]:
     return sheets
 
 
+def points(value) -> float | None:
+    """A points cell, with the decimal comma the registrar types now and
+    then read as the point it stands for ("1,25" beside a lifetime 1.25)."""
+    if isinstance(value, str) and re.fullmatch(r"\s*\d+,\d{1,2}\s*", value):
+        value = value.replace(",", ".")
+    return cell_num(value)
+
+
 def parse_workbook(path: Path, guide_date: date, date_source: str,
                    source_url: str | None = None) -> dict:
     return parse_sheets(workbook_sheets(path), guide_date, date_source, source_url,
@@ -478,12 +486,12 @@ def parse_sheets(sheets: list[tuple[str, list[list]]], guide_date: date, date_so
                 "faults_raw": cell_str(row[3]),
                 "registered_raw": registered_raw,
                 "owner_raw": cell_str(row[5]),
-                "jor": cell_num(row[6]),
-                "sor": cell_num(row[7]),
-                "orc": cell_num(row[8]),
-                "ytd": cell_num(row[9]),
-                "prior": cell_num(row[10]),
-                "lftm": cell_num(row[11]),
+                "jor": points(row[6]),
+                "sor": points(row[7]),
+                "orc": points(row[8]),
+                "ytd": points(row[9]),
+                "prior": points(row[10]),
+                "lftm": points(row[11]),
                 "meets": meets,
             }
             if raw_id != dog_id:

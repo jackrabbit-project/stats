@@ -122,7 +122,8 @@ WHIPPET_COLUMNS = ["id", "cwa_no", "call_name", "registered_name", "name", "owne
                    "arx_status", "narx", "trp_meets", "trp_status", "dq", "dq_date", "meets",
                    "pr_points", "year_last_run", "never_raced", "completed_meets", "last_raced",
                    "on", "duplicate_of"]
-LOC_RE = re.compile(r"^(\d{8})\s+([A-Z]{2})$")
+# "20261024 MN"; the archive also has "20220306-ORCA", a club for the state.
+LOC_RE = re.compile(r"^(\d{8})[\s-]+([A-Z]{2,5})$")
 
 STANDINGS_LINK_RE = re.compile(r"^(\d{4}) (Mid-Year|Year-End) Standings$")
 CHART_TITLE_RE = re.compile(
