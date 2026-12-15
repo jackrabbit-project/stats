@@ -2,9 +2,9 @@
   "seasons": [
     2026
   ],
-  "fetched": "2026-12-01",
+  "fetched": "2026-12-15",
   "source_url": "https://www.asfa.org/event/index.htm",
-  "calendar_pdf_url": "https://www.asfa.org/event/ASFA%20Calendar%2011-04-2026%20Updates.pdf",
+  "calendar_pdf_url": null,
   "region_source": "ASFA Constitution & By-Laws, rev. 08/01/2026, Article V, Section 3",
   "regions": [
     {
@@ -123,9 +123,9 @@
     }
   ],
   "stats": {
-    "events": 125,
+    "events": 126,
     "cancelled": 8,
-    "with_premium": 113
+    "with_premium": 116
   },
   "unmatched_initials": [
     "IWALE"
@@ -1972,7 +1972,7 @@
       "venue": "Chino Hills",
       "state": "CA",
       "region": 10,
-      "premium_url": null,
+      "premium_url": "https://www.asfa.org/event/Premium/OCRRC%20ASFA%20%20PL%20Silkens%20%20Dec%2026-27%202026%20Rev%20(1).pdf",
       "premium_inferred": false,
       "club": "Orange Coast Rhodesian Ridgeback Club"
     },
@@ -2002,9 +2002,24 @@
       "venue": "Hanover",
       "state": "PA",
       "region": 8,
-      "premium_url": null,
+      "premium_url": "https://www.asfa.org/event/Premium/UCBSC%20-%20EOY%202026%20-%20Rev%201%20(1).pdf",
       "premium_inferred": false,
       "club": "Upper Chesapeake Bay Saluki Club"
+    },
+    {
+      "start": "2026-12-29",
+      "end": "2026-12-31",
+      "type": "SW",
+      "initials": "GASM",
+      "specialty": true,
+      "national": false,
+      "cancelled": false,
+      "venue": "Kominek Farm, Limestone",
+      "state": "TN",
+      "region": 7,
+      "premium_url": "https://www.asfa.org/event/Premium/2026-12-gasm-asfa-premium-list%20(1).pdf",
+      "premium_inferred": false,
+      "club": "Gazehound Association of the Smoky Mountains"
     }
   ]
 }
