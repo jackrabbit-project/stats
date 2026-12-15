@@ -78,6 +78,16 @@ class EventParseError(RuntimeError):
     """Raised when a row does not match the shape this parser relies on."""
 
 
+def missing(url: str) -> bool:
+    """Whether ASFA's server says a linked file is not there. Any other
+    trouble reaching it proves nothing, so the link is kept."""
+    try:
+        with requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=60, stream=True) as response:
+            return response.status_code in (404, 410)
+    except requests.RequestException:
+        return False
+
+
 def get(url: str) -> str:
     response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=60)
     response.raise_for_status()
@@ -297,6 +307,12 @@ def main() -> int:
         calendar_pdf = pdf_m.group(1).replace(" ", "%20")
         if not calendar_pdf.startswith("http"):
             calendar_pdf = "https://www.asfa.org/event/" + calendar_pdf
+        # ASFA's page can link a PDF it has not posted (December 2026: the
+        # December 7 calendar, "404 Not Found"). The site does not repeat a
+        # dead link; the schedule page itself is always linked.
+        if missing(calendar_pdf):
+            print(f"  ASFA links {pdf_m.group(1)!r} but the file is not there; leaving the calendar PDF link off")
+            calendar_pdf = None
 
     bundle = {
         "seasons": seasons,
