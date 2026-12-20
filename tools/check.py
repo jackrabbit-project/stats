@@ -453,6 +453,8 @@ def main() -> int:
     check_trials(check)
     check_events(check)
     check_akc(check)
+    check_places(check)
+    check_same_clubs(check)
     check_titles(check)
     for org in RACING:
         if org not in skip:
@@ -1055,6 +1057,69 @@ def _akc_rank(rows: list[dict], field: str) -> None:
         row["_rank"] = rank
     for row in rows:
         row.setdefault("_rank", None)
+
+
+def check_places(check: Checker) -> None:
+    """data/places.json, the maps' town positions: every town on the AKC and
+    ASFA trials pages placed or listed as unplaced, every position inside
+    its own state's or province's outline, the aliases and state middles
+    the ones tools/places.py holds."""
+    import re as _re
+
+    from places import TOWN_ALIASES, in_region, load_regions, towns_in_data
+
+    path = ROOT / "data" / "places.json"
+    if not path.exists():
+        check.expect(False, "data/places.json missing - run tools/places.py")
+        return
+    places = json.loads(path.read_text(encoding="utf-8"))
+    regions = load_regions()
+    check.expect(places.get("aliases") == dict(sorted(TOWN_ALIASES.items())),
+                 "places: the aliases are not tools/places.py's TOWN_ALIASES")
+    check.expect(all(a.rsplit(", ", 1)[1] == b.rsplit(", ", 1)[1] for a, b in TOWN_ALIASES.items()),
+                 "places: an alias moves a venue to another state")
+    check.expect(places.get("middles") == {code: regions[code]["middle"] for code in sorted(regions)},
+                 "places: the state middles are not Natural Earth's")
+    for town, position in places.get("towns", {}).items():
+        state = town.rsplit(", ", 1)[-1]
+        ok = (_re.match(r"^[^,]+, [A-Z]{2}$", town) and state in regions and isinstance(position, list)
+              and len(position) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in position))
+        check.expect(bool(ok), f"places: unreadable town {town!r}: {position!r}")
+        if ok:
+            check.expect(in_region(position, regions[state]), f"places: {town} at {position} is outside {state}")
+    used = towns_in_data()
+    missing = sorted(used - set(places.get("towns", {})))
+    check.expect(sorted(places.get("unplaced", {})) == missing,
+                 f"places: towns not placed {missing}, listed as unplaced {sorted(places.get('unplaced', {}))}"
+                 " - run tools/places.py")
+
+
+def check_same_clubs(check: Checker) -> None:
+    """data/asfa-akc-clubs.json, the AKC tags beside ASFA clubs: rebuilt from
+    ASFA's club listing and the AKC feed, and each AKC ID the one AKC's
+    events carry for that club."""
+    from same_clubs import SAME_CLUBS, build, same_name
+
+    path = ROOT / "data" / "asfa-akc-clubs.json"
+    if not path.exists():
+        check.expect(False, "data/asfa-akc-clubs.json missing - run tools/same_clubs.py")
+        return
+    same = json.loads(path.read_text(encoding="utf-8"))
+    check.expect(same == build(), "asfa-akc-clubs.json is not what tools/same_clubs.py builds from the current data")
+    akc = json.loads((ROOT / "data" / "akc.json").read_text(encoding="utf-8"))
+    ids = {c["club"]: c.get("club_id") for c in akc["rankings"]["clubs"]}
+    listing = {c["slug"]: c["name"] for c in json.loads((ROOT / "data" / "clubs.json").read_text(encoding="utf-8"))["clubs"]}
+    check.expect(same.get("club_url") == akc["source"].get("club_url") and same.get("akc_collected") == akc["collected"],
+                 "asfa-akc-clubs.json: its club page address or AKC date is not the AKC feed's")
+    linked = [c["akc"] for c in same.get("clubs", {}).values()]
+    check.expect(len(linked) == len(set(linked)), "asfa-akc-clubs.json: an AKC club is linked to two ASFA clubs")
+    for slug, club in same.get("clubs", {}).items():
+        check.expect(listing.get(slug) == club["asfa"], f"asfa-akc-clubs.json: {slug} is not {club['asfa']} in ASFA's listing")
+        check.expect(ids.get(club["akc"]) == club["akc_club_id"] and isinstance(club["akc_club_id"], int),
+                     f"asfa-akc-clubs.json: {club['asfa']}: AKC ID {club['akc_club_id']}, AKC's events {ids.get(club['akc'])}")
+        check.expect((club["how"] == "same name" and same_name(club["asfa"]) == same_name(club["akc"]))
+                     or (club["how"] == "listed" and SAME_CLUBS.get(club["asfa"]) == club["akc"]),
+                     f"asfa-akc-clubs.json: {club['asfa']} -> {club['akc']} is neither the same name nor listed")
 
 
 def check_akc(check: Checker) -> None:

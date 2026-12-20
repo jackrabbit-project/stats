@@ -127,6 +127,11 @@ jobs:
             git checkout -- data/trials.json data/trials/raw/
             git clean -fdq -- data/trials/raw/
           fi
+          # The maps' town positions (only towns not seen before are looked up,
+          # with OpenStreetMap's Nominatim) and the ASFA clubs that are also
+          # AKC clubs, from this run's AKC and ASFA data.
+          python tools/places.py
+          python tools/same_clubs.py
           python tools/events.py
           python tools/build.py
           python tools/titles.py

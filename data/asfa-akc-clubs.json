@@ -1,0 +1,205 @@
+{
+ "note": "ASFA clubs that are also AKC clubs: the same name in ASFA's club listing and AKC's events, or a pair listed in tools/same_clubs.py. Built by tools/same_clubs.py.",
+ "akc_collected": "2026-12-20",
+ "club_url": "https://www.apps.akc.org/club-search/#/details?id={id}",
+ "clubs": {
+  "afghan-hound-club-of-america": {
+   "asfa": "Afghan Hound Club of America",
+   "akc": "Afghan Hound Club of America, Inc.",
+   "akc_club_id": 12770198,
+   "how": "same name"
+  },
+  "american-whippet-club-inc": {
+   "asfa": "American Whippet Club, Inc.",
+   "akc": "American Whippet Club, Inc.",
+   "akc_club_id": 12769822,
+   "how": "same name"
+  },
+  "basenji-club-of-america-inc": {
+   "asfa": "Basenji Club of America, Inc.",
+   "akc": "Basenji Club of America, Inc.",
+   "akc_club_id": 12769377,
+   "how": "same name"
+  },
+  "borzoi-club-of-america": {
+   "asfa": "Borzoi Club of America",
+   "akc": "Borzoi Club of America, Inc.",
+   "akc_club_id": 12770039,
+   "how": "same name"
+  },
+  "california-coursing-association": {
+   "asfa": "California Coursing Association",
+   "akc": "California Coursing Association",
+   "akc_club_id": 12770471,
+   "how": "same name"
+  },
+  "coursing-hounds-of-the-mid-potomac": {
+   "asfa": "Coursing Hounds of the Mid-Potomac",
+   "akc": "Coursing Hounds Association of Mid-Potomac",
+   "akc_club_id": 12770501,
+   "how": "listed"
+  },
+  "desert-fun-bunch": {
+   "asfa": "Desert Fun Bunch",
+   "akc": "Desert Fun Bunch Sighthound Club",
+   "akc_club_id": 23766417,
+   "how": "listed"
+  },
+  "evergreen-basenji-club-inc": {
+   "asfa": "Evergreen Basenji Club, Inc",
+   "akc": "Evergreen Basenji Club",
+   "akc_club_id": 12773125,
+   "how": "same name"
+  },
+  "gazehound-association-of-the-smoky-mountains": {
+   "asfa": "Gazehound Association of the Smoky Mountains",
+   "akc": "Gazehound Association of the Smoky Mountains",
+   "akc_club_id": 131275214,
+   "how": "same name"
+  },
+  "gazehounds-of-new-england": {
+   "asfa": "Gazehounds of New England",
+   "akc": "Gazehounds of New England Lure Coursing Club",
+   "akc_club_id": 23026412,
+   "how": "listed"
+  },
+  "ibizan-hound-club-of-the-united-states": {
+   "asfa": "Ibizan Hound Club of the United States",
+   "akc": "Ibizan Hound Club of the United States",
+   "akc_club_id": 12770656,
+   "how": "same name"
+  },
+  "iowa-coursing-association": {
+   "asfa": "Iowa Coursing Association",
+   "akc": "Iowa Coursing Association",
+   "akc_club_id": 12770514,
+   "how": "same name"
+  },
+  "italian-greyhound-club-of-america": {
+   "asfa": "Italian Greyhound Club of America",
+   "akc": "Italian Greyhound Club of America, Inc.",
+   "akc_club_id": 12770248,
+   "how": "same name"
+  },
+  "lehigh-valley-coursing-club": {
+   "asfa": "Lehigh Valley Coursing Club",
+   "akc": "Lehigh Valley Coursing Club",
+   "akc_club_id": 107759642,
+   "how": "same name"
+  },
+  "lobo-lure-coursing-club": {
+   "asfa": "Lobo Lure Coursing Club",
+   "akc": "Lobo Lure Coursing Club",
+   "akc_club_id": 12770465,
+   "how": "same name"
+  },
+  "mason-dixon-ibizan-hound-club": {
+   "asfa": "Mason Dixon Ibizan Hound Club",
+   "akc": "Mason Dixon Ibizan Hound Club",
+   "akc_club_id": 12770521,
+   "how": "same name"
+  },
+  "michigan-gazehound-association": {
+   "asfa": "Michigan Gazehound Association",
+   "akc": "Michigan Gazehound Association",
+   "akc_club_id": 12770522,
+   "how": "same name"
+  },
+  "midwest-borzoi-club": {
+   "asfa": "Midwest Borzoi Club",
+   "akc": "Midwest Borzoi Club",
+   "akc_club_id": 12776374,
+   "how": "same name"
+  },
+  "minnesota-coursing-association": {
+   "asfa": "Minnesota Coursing Association",
+   "akc": "Minnesota Coursing Association",
+   "akc_club_id": 12770533,
+   "how": "same name"
+  },
+  "northern-california-irish-wolfhound-club": {
+   "asfa": "Northern California Irish Wolfhound Club",
+   "akc": "Northern California Irish Wolfhound Club",
+   "akc_club_id": 12778344,
+   "how": "same name"
+  },
+  "oki-gazehound-organization": {
+   "asfa": "OKI Gazehound Organization",
+   "akc": "OKI Gazehound Association of Ohio",
+   "akc_club_id": 12770547,
+   "how": "listed"
+  },
+  "oklahoma-racing-and-coursing-association": {
+   "asfa": "Oklahoma Racing and Coursing Association",
+   "akc": "Oklahoma Racing and Coursing Association",
+   "akc_club_id": 122799019,
+   "how": "same name"
+  },
+  "orange-coast-rhodesian-ridgeback-club": {
+   "asfa": "Orange Coast Rhodesian Ridgeback Club",
+   "akc": "Orange Coast Rhodesian Ridgeback Club",
+   "akc_club_id": 12778408,
+   "how": "same name"
+  },
+  "pharaoh-hound-club-of-america": {
+   "asfa": "Pharaoh Hound Club of America",
+   "akc": "Pharaoh Hound Club of America",
+   "akc_club_id": 12770628,
+   "how": "same name"
+  },
+  "rhodesian-ridgeback-club-of-the-united-states": {
+   "asfa": "Rhodesian Ridgeback Club of the United States",
+   "akc": "Rhodesian Ridgeback Club of the United States, Inc.",
+   "akc_club_id": 12770283,
+   "how": "same name"
+  },
+  "scottish-deerhound-club-of-america": {
+   "asfa": "Scottish Deerhound Club of America",
+   "akc": "Scottish Deerhound Club of America, Inc.",
+   "akc_club_id": 12770103,
+   "how": "same name"
+  },
+  "sierra-slopes-ibizan-hounds": {
+   "asfa": "Sierra Slopes Ibizan Hounds",
+   "akc": "Sierra Slopes Ibizan Hounds",
+   "akc_club_id": 12770557,
+   "how": "same name"
+  },
+  "sighthound-organization-of-tidewater": {
+   "asfa": "Sighthound Organization of Tidewater",
+   "akc": "Sighthound Organization of Tidewater",
+   "akc_club_id": 12770558,
+   "how": "same name"
+  },
+  "st-louis-area-sighthounds": {
+   "asfa": "St. Louis Area Sighthounds",
+   "akc": "St. Louis Area Sighthound Club",
+   "akc_club_id": 129669235,
+   "how": "listed"
+  },
+  "tortoise-and-hare-lure-coursers": {
+   "asfa": "Tortoise and Hare Lure Coursers",
+   "akc": "Tortoise and Hare Lurecoursers Club",
+   "akc_club_id": 12772809,
+   "how": "listed"
+  },
+  "upper-chesapeake-bay-saluki-club": {
+   "asfa": "Upper Chesapeake Bay Saluki Club",
+   "akc": "Upper Chesapeake Bay Saluki Club",
+   "akc_club_id": 12770570,
+   "how": "same name"
+  },
+  "utah-sighthounds-racing-and-coursing-club": {
+   "asfa": "Utah Sighthounds Racing and Coursing Club",
+   "akc": "Utah Sighthound Racing and Coursing Club",
+   "akc_club_id": 12770571,
+   "how": "listed"
+  },
+  "western-washington-whippet-association": {
+   "asfa": "Western Washington Whippet Association",
+   "akc": "Western Washington Whippet Association",
+   "akc_club_id": 12771489,
+   "how": "same name"
+  }
+ }
+}
