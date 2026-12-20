@@ -37,7 +37,7 @@ from pathlib import Path
 
 import requests
 
-from akc_collect import EVENT_NUMBER_RE, RAW_DIR, SOURCE_NAME, SOURCE_URL, collect
+from akc_collect import CLUB_URL, EVENT_NUMBER_RE, RAW_DIR, SOURCE_NAME, SOURCE_URL, collect
 from akc_singles import RECORD as SINGLES_RECORD
 from akc_singles import load_record as load_singles
 from akc_singles import update as update_singles
@@ -143,6 +143,17 @@ def read_collection(path: Path) -> dict:
                         f"{number}: the stakes' starters do not add up to {event['trial_competitors']} competitors")
     if len({"trial_stakes" in event for event in events}) > 1:
         raise RacingParseError(f"{path.name}: some rows carry trial stakes and some do not")
+    # Club IDs, kept since December 2026: a positive whole number or None,
+    # and one club name never under two IDs.
+    ids: dict[str, int] = {}
+    for event in events:
+        club_id = event.get("club_id")
+        if club_id is None:
+            continue
+        if isinstance(club_id, bool) or not isinstance(club_id, int) or club_id <= 0:
+            raise RacingParseError(f"{event['event_number']}: club ID {club_id!r}")
+        if ids.setdefault(event["club"], club_id) != club_id:
+            raise RacingParseError(f"{event['club']}: two club IDs, {ids[event['club']]} and {club_id}")
     events.sort(key=lambda e: (e["date"], e["event_number"]))
     return data
 
@@ -268,7 +279,7 @@ def build(collection: dict, source_file: str, digest: str, singles: dict | None 
             year, month = year + 1, 1
 
     trials = [{
-        "event_number": e["event_number"], "date": e["date"], "club": e["club"], "city": e["city"],
+        "event_number": e["event_number"], "date": e["date"], "club": e["club"], "club_id": e.get("club_id"), "city": e["city"],
         "state": e["state"], "scope": e["scope"], "trial_entries": e["trial_entries"],
         "singles": singles_of(e), "entries": entries_of(e),
         "trial_competitors": e["trial_competitors"], "test_entries": e["test_entries"],
@@ -312,8 +323,10 @@ def build(collection: dict, source_file: str, digest: str, singles: dict | None 
         return rows
 
     clubs = aggregate("club")
+    club_ids = {e["club"]: e.get("club_id") for e in events}
     for club in clubs:
         del club["events"], club["with_results"]
+        club["club_id"] = club_ids[club["club"]]
     states = aggregate("state")
     for state in states:
         del state["states"]
@@ -353,7 +366,8 @@ def build(collection: dict, source_file: str, digest: str, singles: dict | None 
         "collected": collection["collected"],
         "period": period,
         "generated": today(),
-        "source": {"name": SOURCE_NAME, "url": SOURCE_URL, "file": source_file, "sha256": digest},
+        "source": {"name": SOURCE_NAME, "url": SOURCE_URL, "file": source_file, "sha256": digest,
+                   "club_url": CLUB_URL},
         "singles_source": {
             "name": singles["source"]["name"], "url": singles["source"]["url"],
             "read": singles["read"], "sheets": len(singles["sheets"]),
@@ -369,6 +383,7 @@ def build(collection: dict, source_file: str, digest: str, singles: dict | None 
         # trial entries and Singles) and a total that counts both and tests.
         "events": [{
             **{key: value for key, value in e.items() if key != "trial_stakes"},
+            "club_id": e.get("club_id"),
             "singles": singles_of(e),
             "entries": entries_of(e),
             "total_entries": ((e["trial_entries"] or 0) + (singles_of(e) or 0) + (e["test_entries"] or 0)

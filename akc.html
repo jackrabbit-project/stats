@@ -64,6 +64,15 @@
       const breeds = [...new Set(events.filter((e) => e.specialty).map((e) => e.scope))].sort();
       const stateList = [...new Set(events.map((e) => e.state))].sort();
       const clubList = [...new Set(events.map((e) => e.club))].sort((a, b) => a.localeCompare(b));
+      // Each club's name links to its own page in AKC's Club Search, in a new
+      // tab; the arrow stays with the name's last word.
+      const clubLink = (name, id) => {
+        if (!id || !feed.source.club_url) return esc(name);
+        const words = esc(name).split(' ');
+        const last = words.pop();
+        return `<a href="${esc(feed.source.club_url.replace('{id}', id))}" class="lnk" target="_blank" rel="noopener noreferrer">${
+          words.length ? `${words.join(' ')} ` : ''}<span class="whitespace-nowrap">${last}${icon('external', 'ml-1')}</span><span class="sr-only"> (AKC club page, opens in a new tab)</span></a>`;
+      };
 
       // Every section has its own address (akc#clubs) to share: the jump bar
       // lists them, and each heading's button copies its section's link.
@@ -194,7 +203,7 @@
             <tbody>
               ${clubs.map((c) => `
                 <tr>
-                  ${rankCell(c.rank)}<td class="font-semibold">${esc(c.club)}</td>
+                  ${rankCell(c.rank)}<td class="font-semibold">${clubLink(c.club, c.club_id)}</td>
                   <td class="text-xs text-asfa-text/70">${c.states.join(', ')}</td>
                   <td class="num">${c.trials || '—'}</td><td class="num font-semibold text-asfa-akc">${c.trials ? n(c.trial_entries) : '—'}</td>
                   <td class="num">${c.singles ? n(c.singles) : '—'}</td>
@@ -349,7 +358,7 @@
               ${rows.map((t) => `
                 <tr>
                   ${rankCell(t.rank)}<td class="whitespace-nowrap">${shortDate(t.date)}</td>
-                  <td class="font-semibold">${esc(t.club)}${t.scope && t.scope.toLowerCase() !== 'all-breed'
+                  <td class="font-semibold">${clubLink(t.club, t.club_id)}${t.scope && t.scope.toLowerCase() !== 'all-breed'
                     ? ` <span class="text-xs text-asfa-text/55 font-normal">${esc(t.scope)}</span>` : ''}</td>
                   <td class="text-xs text-asfa-text/70 whitespace-nowrap">${esc(t.city)}, ${t.state}</td>
                   <td class="num font-semibold text-asfa-akc">${n(t.entries)}</td>
@@ -455,7 +464,7 @@
               ${rows.map((e) => `
                 <tr>
                   <td class="whitespace-nowrap">${shortDate(e.date)}<span class="block text-[11px] text-asfa-text/55 uppercase tracking-wide">${e.day}</span></td>
-                  <td class="font-semibold">${esc(e.club)}${e.specialty
+                  <td class="font-semibold">${clubLink(e.club, e.club_id)}${e.specialty
                     ? ` <span class="text-xs text-asfa-text/55 font-normal whitespace-nowrap">${esc(e.scope)}</span>` : ''}</td>
                   <td class="text-xs text-asfa-text/70 whitespace-nowrap">${esc(e.city)}, ${e.state}</td>
                   <td class="whitespace-nowrap">${external(e.url, e.event_number, 'lnk font-mono text-xs')}</td>

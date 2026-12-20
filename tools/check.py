@@ -1142,7 +1142,7 @@ def check_akc(check: Checker) -> None:
 
     rows = [{
         "date": r["date"], "day": r["day"], "club": r["club"], "city": r["city"], "state": r["state"],
-        "number": r["event_number"], "scope": r["scope"],
+        "number": r["event_number"], "scope": r["scope"], "club_id": r.get("club_id"),
         "trial": r["trial_entries"], "trial_c": r["trial_competitors"], "test": r["test_entries"],
         "test_c": r["test_competitors"], "total": r["total_entries"], "posted": r["results_posted"],
         "link": r["url"], "single": singles_by_event.get(r["event_number"]),
@@ -1180,6 +1180,10 @@ def check_akc(check: Checker) -> None:
             == (row["date"], row["day"], row["club"], row["city"], row["state"], row["scope"], row["posted"], row["link"]),
             f"akc {row['number']}: identity fields differ from the collection",
         )
+        # The club's AKC ID: the collection's, a positive whole number or none.
+        check.expect(e.get("club_id") == row["club_id"]
+                     and (row["club_id"] is None or (type(row["club_id"]) is int and row["club_id"] > 0)),
+                     f"akc {row['number']}: club ID {e.get('club_id')!r}, collection {row['club_id']!r}")
         for key, field in (("trial_entries", "trial"), ("trial_competitors", "trial_c"),
                            ("test_entries", "test"), ("test_competitors", "test_c"),
                            ("singles", "single"), ("entries", "entries")):
@@ -1288,6 +1292,21 @@ def check_akc(check: Checker) -> None:
         out = [{key: k, **g, "_on": g["entries"] if g["trials"] else None} for k, g in groups.items()]
         _akc_rank(out, "_on")
         return {o[key]: o for o in out}
+
+    # One AKC ID per club, the same in the events, the trials and the clubs,
+    # and its page in AKC's Club Search by that ID.
+    ids_by_club: dict = {}
+    for r in rows:
+        ids_by_club.setdefault(r["club"], set()).add(r["club_id"])
+    check.expect(all(len(v) == 1 for v in ids_by_club.values()),
+                 f"akc: clubs under more than one ID: {[k for k, v in ids_by_club.items() if len(v) > 1][:3]}")
+    for c in feed["rankings"]["clubs"]:
+        check.expect({c.get("club_id")} == ids_by_club.get(c["club"]), f"akc club {c['club']}: ID {c.get('club_id')}")
+    for t in feed["rankings"]["trials"]:
+        check.expect({t.get("club_id")} == ids_by_club.get(t["club"]), f"akc trial {t['event_number']}: club ID {t.get('club_id')}")
+    if any(r["club_id"] for r in rows):
+        check.expect(feed["source"].get("club_url") == "https://www.apps.akc.org/club-search/#/details?id={id}",
+                     f"akc: club page address {feed['source'].get('club_url')!r}")
 
     for label, key in (("clubs", "club"), ("states", "state")):
         want_groups = grouped(key)

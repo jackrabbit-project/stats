@@ -44,6 +44,8 @@ from racing import DATA, USER_AGENT, RacingParseError, today
 SOURCE_NAME = "AKC Event Search"
 SOURCE_URL = "https://webapps.akc.org/event-search/#/results"
 SEARCH_API = "https://webapps.akc.org/event-search/api/search/events"
+# A club's own page in AKC's Club Search and Directory, by its AKC ID.
+CLUB_URL = "https://www.apps.akc.org/club-search/#/details?id={id}"
 EVENT_URL = (
     "https://www.apps.akc.org/apps/events/search/index_results.cfm"
     "?action=plan&event_number={number}"
@@ -167,8 +169,14 @@ def search_events(session: requests.Session, start: str, end: str) -> list[dict]
         city = " ".join(str(item.get("city") or "").split())
         if not club or not city:
             raise RacingParseError(f"{number}: club or city missing from the listing")
+        # The club's AKC ID (the search's keyStakeholderClub), which opens
+        # its page in AKC's Club Search (CLUB_URL). None when not given.
+        club_id = item.get("keyStakeholderClub")
+        if club_id is not None and (isinstance(club_id, bool) or not str(club_id).isdigit()):
+            raise RacingParseError(f"{number}: unexpected club ID {club_id!r}")
+        club_id = int(club_id) if club_id is not None else None
         events.append({
-            "event_number": number, "date": when, "club": club, "city": city, "state": state,
+            "event_number": number, "date": when, "club": club, "club_id": club_id, "city": city, "state": state,
             "event_type": "/".join(sorted(types)), "status": " ".join(str(item.get("eventStatus") or "").split()),
         })
     events.sort(key=lambda e: (e["date"], e["event_number"]))
@@ -283,6 +291,7 @@ def row_from(event: dict, sections: list[dict], stakes: list[list] | None = None
         "date": when,
         "day": date.fromisoformat(when).strftime("%a"),
         "club": event["club"],
+        "club_id": event.get("club_id"),
         "city": event["city"],
         "state": event["state"],
         "event_number": event["event_number"],
@@ -322,7 +331,8 @@ def collect(start: str, end: str, delay: float = 0.5, limit: int | None = None, 
     collection = {
         "collected": today(),
         "period": {"start": start, "end": end},
-        "source": {"name": SOURCE_NAME, "url": SOURCE_URL, "search": SEARCH_API, "event_url": EVENT_URL},
+        "source": {"name": SOURCE_NAME, "url": SOURCE_URL, "search": SEARCH_API, "event_url": EVENT_URL,
+                   "club_url": CLUB_URL},
         "events": rows,
     }
     assert_no_personal_data(json.dumps(collection, ensure_ascii=False))
