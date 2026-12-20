@@ -157,6 +157,7 @@ const ICONS = {
   timer: ["M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z"], // timer
   trophy: ["M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"], // trophy
   clubs: ["M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"], // users-three
+  mapPin: ["M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"], // map-pin
   list: ["M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"], // list-bullets
   sparkle: ["M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"], // sparkle
 };
@@ -181,7 +182,7 @@ const navIcon = (label) => (NAV_ICONS[label] ? icon(NAV_ICONS[label], 'mr-1') : 
 /* The by-the-numbers pages (AKC and ASFA trials) mark each section, in its
    heading and in the jump bar, with the same icon. */
 const SECTION_ICONS = {
-  months: 'calendar', states: 'map', breeds: 'dog', clubs: 'clubs', largest: 'ranking',
+  months: 'calendar', states: 'map', map: 'mapPin', breeds: 'dog', clubs: 'clubs', largest: 'ranking',
   events: 'list', 'all-trials': 'list', about: 'info',
 };
 const sectionIcon = (id, cls = '') => (SECTION_ICONS[id] ? icon(SECTION_ICONS[id], cls) : '');
@@ -196,6 +197,172 @@ function calendarButton(href, label, sectionKey) {
   return `<a href="${esc(href)}" class="btn btn-calendar program-${CALENDAR_PROGRAMS[sectionKey]} no-print"${
     external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon('calendar')}${esc(label)}${
     external ? `${icon('external')}<span class="sr-only"> (opens in a new tab)</span>` : ''}</a>`;
+}
+
+/* ------------------------------------------------------------------- maps */
+
+/** ASFA clubs that are also AKC clubs (data/asfa-akc-clubs.json, built by
+    tools/same_clubs.py), or null when the file cannot be loaded: the pages
+    then simply show no AKC tags. */
+let sameClubsPromise = null;
+function loadSameClubs() {
+  if (!sameClubsPromise) sameClubsPromise = loadJson('data/asfa-akc-clubs.json').catch(() => null);
+  return sameClubsPromise;
+}
+
+/** The small AKC tag beside an ASFA club that is also an AKC club: its page
+    in AKC's club directory, in a new tab. The ASFA name stays as printed. */
+function akcClubTag(same, slug, name) {
+  const club = same && same.club_url && same.clubs ? same.clubs[slug] : null;
+  if (!club) return '';
+  return ` <a href="${esc(same.club_url.replace('{id}', club.akc_club_id))}" class="akc-tag no-print" target="_blank" rel="noopener noreferrer"
+    title="Also an AKC club (${esc(club.akc)}): its page in AKC's club directory">AKC${icon('external')}<span class="sr-only"> club page for ${
+    esc(name)}, opens in a new tab</span></a>`;
+}
+
+/** The map's name for a venue: the text before its first comma with its
+    spaces tidied, and the state, through the aliases in data/places.json.
+    The same rule as place_key() in tools/places.py. */
+function placeKey(town, state, aliases = {}) {
+  const name = String(town || '').split(',')[0].trim().replace(/\s+/g, ' ');
+  if (!name || !state) return null;
+  const key = `${name}, ${state}`;
+  return aliases[key] || key;
+}
+
+/** Leaflet (vendor/leaflet, fetched only when a map comes near the screen)
+    and the town positions, once; forgotten on failure so a reload can retry. */
+let mapKit = null;
+function loadMapKit() {
+  if (!mapKit) {
+    mapKit = Promise.all([
+      new Promise((resolve, reject) => {
+        if (window.L) { resolve(); return; }
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'vendor/leaflet/leaflet.css?v=1.9.4';
+        document.head.appendChild(css);
+        const script = document.createElement('script');
+        script.src = 'vendor/leaflet/leaflet.js?v=1.9.4';
+        script.onload = () => (window.L ? resolve() : reject(new Error('Leaflet did not load')));
+        script.onerror = () => reject(new Error('Leaflet did not load'));
+        document.head.appendChild(script);
+      }),
+      loadJson('data/places.json'),
+    ]).then(([, places]) => places).catch((error) => { mapKit = null; throw error; });
+  }
+  return mapKit;
+}
+
+/** A map of where a body's events were held, as on the AOK9 site's
+    calendar: one dot a town, sized by the entries there, its popup the clubs
+    that held events there and their dates. Each event is { town, state,
+    club, clubHtml, date, href, entries, note }: entries null with a note
+    ("not posted") when there is no count. The buttons under the map zoom to
+    a state, the way in for keyboard users; the tables carry the same
+    events as text. Drawn when the map comes near the screen. */
+function townMap(box, statesBox, events, { color, noun }) {
+  const plural = (k, word, words = `${word}s`) => `${Number(k).toLocaleString('en-US')} ${k === 1 ? word : words}`;
+  const day = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const draw = (places) => {
+    const towns = new Map();
+    events.forEach((e) => {
+      const key = placeKey(e.town, e.state, places.aliases);
+      const pos = key && (places.towns[key] || places.middles[e.state]);
+      if (!pos) return;
+      const town = towns.get(key) || { key, pos, rough: !places.towns[key], state: e.state, events: [], entries: 0 };
+      town.events.push(e);
+      town.entries += e.entries || 0;
+      towns.set(key, town);
+    });
+    const map = L.map(box, { scrollWheelZoom: false, zoomSnap: 0.25 });
+    // Leaflet's own credit carries a flag and a link; ours is its plain name,
+    // as on the AOK9 site. Its licence travels in vendor/leaflet.
+    map.attributionControl.setPrefix('Leaflet');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    map.on('focus', () => map.scrollWheelZoom.enable());
+    map.on('blur', () => map.scrollWheelZoom.disable());
+    const popup = (town) => {
+      const clubs = new Map();
+      town.events.forEach((e) => {
+        const club = clubs.get(e.club) || { html: e.clubHtml, events: [] };
+        club.events.push(e);
+        clubs.set(e.club, club);
+      });
+      const list = [...clubs.values()].sort((a, b) => b.events.length - a.events.length);
+      const shown = list.slice(0, 6);
+      const when = (e) => `<a href="${esc(e.href)}" target="_blank" rel="noopener noreferrer">${day(e.date)}</a> (${
+        e.entries == null ? esc(e.note || 'no count') : Number(e.entries).toLocaleString('en-US')})`;
+      return `<div class="mpop"><p class="mpop-title"><strong>${esc(town.key)}</strong><span>${plural(town.events.length, noun)} · ${
+        plural(town.entries, 'entry', 'entries')}</span></p>
+        <ul>${shown.map((c) => `<li><span class="mpop-club">${c.html}</span><span class="mpop-dates">${
+          c.events.slice(0, 8).map(when).join(', ')}${c.events.length > 8 ? `, and ${c.events.length - 8} more` : ''}</span></li>`).join('')}</ul>
+        ${list.length > shown.length ? `<p class="mpop-more">and ${plural(list.length - shown.length, 'more club')}</p>` : ''}
+        ${town.rough ? '<p class="mpop-more">Shown at the middle of its state: the map cannot place this town yet.</p>' : ''}</div>`;
+    };
+    // Smaller dots on a phone-width map, so a crowded region stays readable.
+    const scale = box.clientWidth < 560 ? 0.65 : 1;
+    const all = [];
+    towns.forEach((town) => {
+      const size = Math.round(Math.min(40, 12 + 1.25 * Math.sqrt(town.entries)) * scale);
+      const label = `${town.key}: ${plural(town.events.length, noun)}, ${plural(town.entries, 'entry', 'entries')}`;
+      town.marker = L.marker(town.pos, {
+        title: label, alt: label, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - size * 20,
+        icon: L.divIcon({ className: 'mpin-wrap', iconSize: [size, size],
+          html: `<span class="mpin${town.rough ? ' rough' : ''}${town.entries ? '' : ' empty'}"></span>` }),
+      }).bindPopup(() => popup(town), { maxWidth: 300, minWidth: 210, autoPanPadding: [24, 24], className: 'mpop-wrap' }).addTo(map);
+      all.push(town.pos);
+    });
+    // The first view is the lower 48 (and Canada): an event in Alaska or
+    // Hawaii would shrink it to a corner, so those wait on their buttons.
+    const home = [...towns.values()].filter((t) => t.state !== 'AK' && t.state !== 'HI').map((t) => t.pos);
+    const fitAll = () => map.fitBounds(home.length ? home : (all.length ? all : [[25, -125], [50, -66]]), { padding: [24, 24], maxZoom: 7 });
+    fitAll();
+    setTimeout(() => map.invalidateSize(), 0);
+    const states = new Map();
+    towns.forEach((town) => {
+      const state = states.get(town.state) || { state: town.state, towns: [], events: 0, entries: 0 };
+      state.towns.push(town);
+      state.events += town.events.length;
+      state.entries += town.entries;
+      states.set(town.state, state);
+    });
+    statesBox.innerHTML = `<span class="font-mono text-[11px] uppercase tracking-[0.1em] text-asfa-text/55 mr-1">Zoom to</span>
+      <button type="button" class="map-state" data-state="">All</button>${[...states.values()]
+        .sort((a, b) => b.entries - a.entries || a.state.localeCompare(b.state))
+        .map((s) => `<button type="button" class="map-state" data-state="${esc(s.state)}"
+          aria-label="${esc(s.state)}: ${plural(s.events, noun)}, ${plural(s.entries, 'entry', 'entries')}">${esc(s.state)}</button>`).join('')}`;
+    statesBox.addEventListener('click', (ev) => {
+      const button = ev.target.closest('[data-state]');
+      if (!button) return;
+      const state = states.get(button.dataset.state);
+      map.closePopup();
+      if (!state) fitAll();
+      else if (state.towns.length === 1) { map.setView(state.towns[0].pos, 8); state.towns[0].marker.openPopup(); }
+      else map.fitBounds(state.towns.map((t) => t.pos), { padding: [40, 40], maxZoom: 8 });
+    });
+  };
+  box.style.setProperty('--pin', color);
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    loadMapKit().then(draw).catch((error) => {
+      console.error(error);
+      box.innerHTML = '<p class="p-4 text-sm text-asfa-text/70">The map could not be loaded just now. Check your connection, or reload the page.</p>';
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { watch.disconnect(); start(); }
+    }, { rootMargin: '300px' });
+    watch.observe(box);
+  } else {
+    start();
+  }
 }
 
 /* ---------------------------------------------------------------- utilities */

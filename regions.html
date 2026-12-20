@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme.js?v=20260823"></script>
-  <link rel="stylesheet" href="css/app.css?v=20261123n">
+  <link rel="stylesheet" href="css/app.css?v=20261220d">
   <link rel="icon" href="assets/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
@@ -30,7 +30,7 @@
   <main id="main" class="flex-1 max-w-6xl mx-auto w-full px-4 py-6 space-y-6"></main>
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261123n"></script>
+  <script src="js/app.js?v=20261220c"></script>
   <script>
     page('regions.html', (season) => {
       const main = document.getElementById('main');
@@ -94,7 +94,7 @@
       main.innerHTML = header + standings()
         + '<section id="trials"><div class="card"><p class="text-sm text-asfa-text/60">Loading trial results…</p></div></section>';
 
-      loadTrials().then((trials) => {
+      Promise.all([loadTrials(), loadSameClubs()]).then(([trials, same]) => {
         const byRegion = new Map(trials.regions.map((r) => [r.region, r]));
         const bp = trials.stats.by_program;
         const share = (n) => `${(100 * n / trials.stats.entries).toFixed(1)}%`;
@@ -219,7 +219,7 @@
                   <tr>
                     <td class="num text-asfa-text/50">${i + 1}</td>
                     <td class="font-semibold">${esc(c.club)}${
-                      c.initials ? ` <span class="text-xs text-asfa-text/55">${esc(c.initials)}</span>` : ''}</td>
+                      c.initials ? ` <span class="text-xs text-asfa-text/55">${esc(c.initials)}</span>` : ''}${akcClubTag(same, c.slug, c.club)}</td>
                     <td class="num">${c.region ?? '—'}</td>
                     <td class="num">${c.trials}</td>
                     <td class="num font-semibold text-asfa-accent">${c.entries}</td>

@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme.js?v=20260823"></script>
-  <link rel="stylesheet" href="css/app.css?v=20261123n">
+  <link rel="stylesheet" href="css/app.css?v=20261220d">
   <link rel="icon" href="assets/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
@@ -30,7 +30,7 @@
   <main id="main" class="flex-1 max-w-6xl mx-auto w-full px-4 py-6 space-y-6"></main>
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261123n"></script>
+  <script src="js/app.js?v=20261220c"></script>
   <script>
     /* One page of event-level counts, apart from the programs: every AKC
        lure coursing event this year with the entries it drew, from a
@@ -77,7 +77,7 @@
       // Every section has its own address (akc#clubs) to share: the jump bar
       // lists them, and each heading's button copies its section's link.
       const SECTIONS_ON_PAGE = [
-        ['months', 'By month'], ['states', 'States'], ...(breedTable ? [['breeds', 'Breeds']] : []),
+        ['months', 'By month'], ['states', 'States'], ['map', 'Map'], ...(breedTable ? [['breeds', 'Breeds']] : []),
         ['clubs', 'Clubs'], ['largest', 'Largest trials'], ['events', 'All events'], ['about', 'About'],
       ];
       // The button sits beside the heading rather than inside it, so a
@@ -160,6 +160,15 @@
             <div id="states-table"></div>
           </section>
         </div>
+
+        <section class="card no-print" id="map">
+          ${heading('map', 'Map')}
+          <p class="text-xs text-asfa-text/55 mb-2">Where AKC's lure coursing events were held this year. Each dot is a town,
+            sized by its entries (LC trial entries and Singles starters); select one for the clubs that held events there and
+            their dates. Each club opens its AKC club page; each date, AKC's page for that event.</p>
+          <div id="town-map" class="town-map" role="region" aria-label="Map of the towns where AKC lure coursing events were held"></div>
+          <div id="town-map-states" class="map-states"></div>
+        </section>
 
         ${breedTable ? `
         <section class="card" id="breeds">
@@ -311,6 +320,13 @@
       /* ----- states: the top dozen beside the by-month table, the rest on request */
       const STATES_SHOWN = 12;
       let statesExpanded = states.length <= STATES_SHOWN;
+      // The map: each event at its town, its club linked to its AKC club page.
+      townMap(document.getElementById('town-map'), document.getElementById('town-map-states'), events.map((e) => ({
+        town: e.city, state: e.state, club: e.club, clubHtml: clubLink(e.club, e.club_id), date: e.date, href: e.url,
+        entries: e.results_posted ? e.entries : null,
+        note: !e.results_posted ? 'results not posted' : (e.entries == null ? 'tests only' : null),
+      })), { color: 'rgb(var(--akc))', noun: 'event' });
+
       const statesEl = document.getElementById('states-table');
       function paintStates() {
         const rows = statesExpanded ? states : states.slice(0, STATES_SHOWN);
