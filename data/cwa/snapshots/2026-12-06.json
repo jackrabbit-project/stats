@@ -5,8 +5,8 @@
  "season": 2026,
  "standings_kind": "Mid-Year",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
- "sha256": "d8d9b37fd4880d270f934ad5fd1c0be6d098907368a5693569aa0fd8b6e451b4",
- "fetched": "2026-12-17",
+ "sha256": "a247f2249a591deeed7a90e2579d230b0ccaecfe49f7b40b84be6b2e02a64024",
+ "fetched": "2026-12-21",
  "standings": {
   "high_combined": {
    "label": "2026 High Combined Standings as of 11/30/2026 (58 Race Meets)",
@@ -21718,7 +21718,7 @@
      "registered_name": "CH Mystic Run Concealed Bug TRP DPC",
      "owner_raw": "Andrews",
      "grade": "C",
-     "avg": 7.5,
+     "avg": 8.166666667,
      "dpc_points": null,
      "dpc_status": "CH",
      "hc": null,
@@ -21726,10 +21726,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP11",
+     "trp_status": "TRP12",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       8.0
+      ],
       [
        "2026-12-06",
        "VA",
@@ -21739,11 +21744,6 @@
        "2026-12-05",
        "VA",
        8.0
-      ],
-      [
-       "2026-11-08",
-       "VA",
-       6.0
       ]
      ],
      "pr_points": 0.0,
@@ -21866,10 +21866,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP24",
+     "trp_status": "TRP25",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       5.0
+      ],
       [
        "2026-10-25",
        "GA",
@@ -21877,11 +21882,6 @@
       ],
       [
        "2026-10-24",
-       "GA",
-       5.0
-      ],
-      [
-       "2026-09-13",
        "GA",
        5.0
       ]
@@ -21936,7 +21936,7 @@
      "registered_name": "Lucky Penny's Speedo Bandito At North Star ARX TRP PRX",
      "owner_raw": "Morgan",
      "grade": "C",
-     "avg": 5.333333333,
+     "avg": 5.0,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -21944,10 +21944,15 @@
      "arx_status": "ARX",
      "narx": 1.0,
      "trp_meets": null,
-     "trp_status": "TRP157",
+     "trp_status": "TRP158",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       3.0
+      ],
       [
        "2026-12-06",
        "VA",
@@ -21957,11 +21962,6 @@
        "2026-12-05",
        "VA",
        7.0
-      ],
-      [
-       "2026-11-07",
-       "VA",
-       4.0
       ]
      ],
      "pr_points": 1330.21,
@@ -22014,7 +22014,7 @@
      "registered_name": "Wheatland On A Bender TRP ARX",
      "owner_raw": "Couch / Otero",
      "grade": "A",
-     "avg": 16.0,
+     "avg": 15.16666667,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -22022,24 +22022,24 @@
      "arx_status": "ARX",
      "narx": 10.0,
      "trp_meets": null,
-     "trp_status": "TRP13",
+     "trp_status": "TRP15",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       15.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       16.5
+      ],
+      [
        "2026-10-18",
        "OK",
        14.0
-      ],
-      [
-       "2026-10-17",
-       "OK",
-       13.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       21.0
       ]
      ],
      "pr_points": 40.5,
@@ -22222,7 +22222,7 @@
      "registered_name": "Wesann Queen Bexley TRP",
      "owner_raw": "Rollins",
      "grade": "D",
-     "avg": 4.333333333,
+     "avg": 3.333333333,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -22230,10 +22230,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP13",
+     "trp_status": "TRP14",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       3.0
+      ],
       [
        "2026-10-25",
        "GA",
@@ -22243,11 +22248,6 @@
        "2026-05-16",
        "GA",
        5.0
-      ],
-      [
-       "2025-12-13",
-       "GA",
-       6.0
       ]
      ],
      "pr_points": 41.0,
@@ -22955,18 +22955,23 @@
      "registered_name": "Wheatland Lovey 2.0 ARX PR TRP",
      "owner_raw": "Otero",
      "grade": "A",
-     "avg": 23.33333333,
+     "avg": 26.0,
      "dpc_points": 8.0,
      "dpc_status": null,
      "hc": 2.0,
      "arx_points": null,
      "arx_status": "ARX",
-     "narx": 28.0,
+     "narx": 32.0,
      "trp_meets": null,
-     "trp_status": "TRP14",
+     "trp_status": "TRP15",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       25.0
+      ],
       [
        "2026-10-25",
        "MN",
@@ -22976,11 +22981,6 @@
        "2026-10-24",
        "MN",
        27.0
-      ],
-      [
-       "2026-10-18",
-       "OK",
-       17.0
       ]
      ],
      "pr_points": 106.5,
@@ -23173,7 +23173,7 @@
      "registered_name": "GCH DC Mystic Run Nine To Five TRP DPC PRX",
      "owner_raw": "Andrews",
      "grade": "D",
-     "avg": 1.333333333,
+     "avg": 2.0,
      "dpc_points": null,
      "dpc_status": "CH",
      "hc": null,
@@ -23181,10 +23181,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP68",
+     "trp_status": "TRP69",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       2.0
+      ],
       [
        "2026-12-06",
        "VA",
@@ -23194,11 +23199,6 @@
        "2026-12-05",
        "VA",
        2.0
-      ],
-      [
-       "2026-11-08",
-       "VA",
-       0.0
       ]
      ],
      "pr_points": 400.15999999999997,
@@ -23897,31 +23897,31 @@
      "registered_name": "Williwaw Stirring It Up ARX NARX PR2 TRP",
      "owner_raw": "Krouse / Koons",
      "grade": "A",
-     "avg": 29.0,
+     "avg": 27.66666667,
      "dpc_points": 8.0,
      "dpc_status": null,
      "hc": 4.0,
      "arx_points": null,
      "arx_status": "ARX",
-     "narx": 77.0,
+     "narx": 87.0,
      "trp_meets": null,
-     "trp_status": "TRP18",
+     "trp_status": "TRP20",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-12",
+       "GA",
+       25.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       29.0
+      ],
+      [
        "2026-10-18",
        "OK",
-       29.0
-      ],
-      [
-       "2026-10-17",
-       "OK",
-       29.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
        29.0
       ]
      ],
@@ -24325,32 +24325,32 @@
      "registered_name": "Krisdan's Ellie Mae Clampett PR TRP",
      "owner_raw": "Couch",
      "grade": "B",
-     "avg": 10.0,
+     "avg": 11.0,
      "dpc_points": 7.0,
      "dpc_status": null,
      "hc": null,
-     "arx_points": 11.5,
-     "arx_status": null,
+     "arx_points": null,
+     "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP16",
+     "trp_status": "TRP18",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       9.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       14.0
+      ],
+      [
        "2026-10-18",
        "OK",
        10.0
-      ],
-      [
-       "2026-10-17",
-       "OK",
-       7.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       13.0
       ]
      ],
      "pr_points": 81.0,
@@ -24441,19 +24441,24 @@
      "call_name": "Emma",
      "registered_name": "Skyline Cherche’ Drink Wine Spill Tea",
      "owner_raw": "Kempey / Durance-Watkins",
-     "grade": "D",
-     "avg": 3.666666667,
+     "grade": "C",
+     "avg": 7.0,
      "dpc_points": 3.0,
      "dpc_status": null,
      "hc": null,
-     "arx_points": null,
+     "arx_points": 3.0,
      "arx_status": null,
      "narx": null,
-     "trp_meets": 4.0,
+     "trp_meets": 5.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       10.0
+      ],
       [
        "2026-09-13",
        "GA",
@@ -24463,11 +24468,6 @@
        "2025-10-25",
        "GA",
        5.0
-      ],
-      [
-       "2025-03-02",
-       "GA",
-       0.0
       ]
      ],
      "pr_points": 5.0,
@@ -25303,27 +25303,32 @@
      "registered_name": "Nomadic The Shooting Star",
      "owner_raw": "Armbruster",
      "grade": "C",
-     "avg": 6.0,
+     "avg": 7.666666667,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
-     "arx_points": null,
+     "arx_points": 4.0,
      "arx_status": null,
      "narx": null,
-     "trp_meets": 1.0,
+     "trp_meets": 4.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       11.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       5.0
+      ],
+      [
        "2026-09-13",
        "GA",
        7.0
-      ],
-      [
-       "2026-09-12",
-       "GA",
-       5.0
       ]
      ],
      "pr_points": 0.0,
@@ -25434,7 +25439,7 @@
      "owner_raw": "Thomas / Whitaker",
      "grade": "FTE",
      "avg": 0.0,
-     "dpc_points": null,
+     "dpc_points": 6.0,
      "dpc_status": null,
      "hc": null,
      "arx_points": null,
@@ -25750,10 +25755,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP15",
+     "trp_status": "TRP16",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       8.0
+      ],
       [
        "2026-11-08",
        "VA",
@@ -25763,11 +25773,6 @@
        "2026-11-07",
        "VA",
        7.0
-      ],
-      [
-       "2026-10-04",
-       "WI",
-       8.0
       ]
      ],
      "pr_points": 8.0,
@@ -26045,14 +26050,20 @@
      "arx_points": null,
      "arx_status": null,
      "narx": null,
-     "trp_meets": null,
+     "trp_meets": 1.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
-     "meets": [],
+     "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       0.0
+      ]
+     ],
      "pr_points": 0.0,
-     "year_last_run": null,
-     "never_raced": true,
+     "year_last_run": 2026,
+     "never_raced": false,
      "completed_meets": null
     },
     {
@@ -26061,7 +26072,7 @@
      "registered_name": "Nonstopp Les Charmes ARX TRP NARX PRX",
      "owner_raw": "Miller",
      "grade": "A",
-     "avg": 17.5,
+     "avg": 15.0,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -26069,10 +26080,15 @@
      "arx_status": "ARX",
      "narx": 27.0,
      "trp_meets": null,
-     "trp_status": "TRP38",
+     "trp_status": "TRP39",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-13",
+       "GA",
+       11.0
+      ],
       [
        "2026-06-07",
        "MN",
@@ -26082,11 +26098,6 @@
        "2026-06-06",
        "MN",
        16.5
-      ],
-      [
-       "2026-03-01",
-       "GA",
-       18.5
       ]
      ],
      "pr_points": 512.1700000000001,
@@ -26185,32 +26196,32 @@
      "registered_name": "Krisdan's Jethro Bodine PR TRP",
      "owner_raw": "Couch",
      "grade": "C",
-     "avg": 9.0,
+     "avg": 9.666666667,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
-     "arx_points": 0.5,
+     "arx_points": 7.5,
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP18",
+     "trp_status": "TRP20",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       11.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       10.0
+      ],
+      [
        "2026-10-18",
        "OK",
        8.0
-      ],
-      [
-       "2026-10-17",
-       "OK",
-       7.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       12.0
       ]
      ],
      "pr_points": 88.5,
@@ -27403,22 +27414,28 @@
      "call_name": "Lzzy",
      "registered_name": "Nomadic Love Bites",
      "owner_raw": "Armbruster",
-     "grade": "FTE",
-     "avg": 0.0,
+     "grade": "B",
+     "avg": 10.0,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
-     "arx_points": null,
+     "arx_points": 1.0,
      "arx_status": null,
      "narx": null,
-     "trp_meets": null,
+     "trp_meets": 1.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
-     "meets": [],
+     "meets": [
+      [
+       "2026-12-13",
+       "GA",
+       10.0
+      ]
+     ],
      "pr_points": 0.0,
-     "year_last_run": null,
-     "never_raced": true,
+     "year_last_run": 2026,
+     "never_raced": false,
      "completed_meets": null
     },
     {
@@ -27580,12 +27597,12 @@
     {
      "cwa_no": "3764",
      "call_name": "Marlo",
-     "registered_name": "Cherchè Deerpath That Girl",
+     "registered_name": "CH Cherchè Deerpath That Girl",
      "owner_raw": "Norkett / Durance -Watkins",
      "grade": "FTE",
      "avg": 0.0,
      "dpc_points": null,
-     "dpc_status": null,
+     "dpc_status": "CH",
      "hc": null,
      "arx_points": null,
      "arx_status": null,
@@ -27605,8 +27622,8 @@
      "call_name": "Maverick",
      "registered_name": "J&R Mariner Dam-the Torpedoes At Cali TRP ARX NARX2 PRX HCX DPCX",
      "owner_raw": "Fredericks / McNamer / Morgan",
-     "grade": "A",
-     "avg": 16.5,
+     "grade": "B",
+     "avg": 14.33333333,
      "dpc_points": null,
      "dpc_status": "DPCX",
      "hc": 16.0,
@@ -27614,10 +27631,15 @@
      "arx_status": "ARX",
      "narx": 53.0,
      "trp_meets": null,
-     "trp_status": "TRP52",
+     "trp_status": "TRP53",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       12.0
+      ],
       [
        "2026-12-06",
        "VA",
@@ -27627,11 +27649,6 @@
        "2026-12-05",
        "VA",
        16.0
-      ],
-      [
-       "2026-11-08",
-       "VA",
-       18.5
       ]
      ],
      "pr_points": 577.0,
@@ -27691,11 +27708,16 @@
      "arx_points": null,
      "arx_status": null,
      "narx": null,
-     "trp_meets": 6.0,
+     "trp_meets": 7.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       6.0
+      ],
       [
        "2026-10-18",
        "OK",
@@ -27705,11 +27727,6 @@
        "2026-10-17",
        "OK",
        5.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       6.0
       ]
      ],
      "pr_points": 0.0,
@@ -27940,33 +27957,33 @@
      "call_name": "Moon Doggie",
      "registered_name": "Mystic Run Cloak & Dagger ARX TRP",
      "owner_raw": "Andrews",
-     "grade": "A",
-     "avg": 15.0,
-     "dpc_points": 9.0,
+     "grade": "B",
+     "avg": 13.33333333,
+     "dpc_points": 13.0,
      "dpc_status": null,
      "hc": 2.0,
      "arx_points": null,
      "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP11",
+     "trp_status": "TRP13",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       13.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       12.0
+      ],
+      [
        "2026-12-06",
        "VA",
        15.0
-      ],
-      [
-       "2026-12-05",
-       "VA",
-       16.0
-      ],
-      [
-       "2026-11-08",
-       "VA",
-       14.0
       ]
      ],
      "pr_points": 0.0,
@@ -28055,21 +28072,26 @@
     {
      "cwa_no": "3780",
      "call_name": "Naomi",
-     "registered_name": "Cherché Deerpath She’s Born With IT at Skyline",
+     "registered_name": "CH Cherché Deerpath She’s Born With IT at Skyline",
      "owner_raw": "Kempey / Durance -Watkins",
-     "grade": "B",
-     "avg": 10.0,
+     "grade": "C",
+     "avg": 9.0,
      "dpc_points": null,
-     "dpc_status": null,
+     "dpc_status": "CH",
      "hc": null,
      "arx_points": null,
      "arx_status": null,
      "narx": null,
-     "trp_meets": 2.0,
+     "trp_meets": 3.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       7.0
+      ],
       [
        "2026-10-25",
        "GA",
@@ -28717,7 +28739,7 @@
      "registered_name": "Krisdan's Minnie Pearl PR TRP ARX DPCX",
      "owner_raw": "Couch",
      "grade": "B",
-     "avg": 11.5,
+     "avg": 13.0,
      "dpc_points": null,
      "dpc_status": "DPCX",
      "hc": 3.0,
@@ -28725,24 +28747,24 @@
      "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP21",
+     "trp_status": "TRP23",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       13.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       15.0
+      ],
+      [
        "2026-10-18",
        "OK",
        11.0
-      ],
-      [
-       "2026-10-17",
-       "OK",
-       9.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       14.5
       ]
      ],
      "pr_points": 116.0,
@@ -28920,7 +28942,7 @@
      "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP16",
+     "trp_status": "TRP18",
      "dq": 1.0,
      "dq_date": [
       "2025-10-25",
@@ -28928,19 +28950,19 @@
      ],
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       10.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       12.0
+      ],
+      [
        "2026-10-25",
        "GA",
        14.0
-      ],
-      [
-       "2026-10-24",
-       "GA",
-       14.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       8.0
       ]
      ],
      "pr_points": 116.5,
@@ -29149,7 +29171,7 @@
      "registered_name": "J&R Hot Diggity-Dam TRP PRX",
      "owner_raw": "Morgan",
      "grade": "C",
-     "avg": 8.333333333,
+     "avg": 6.0,
      "dpc_points": 7.0,
      "dpc_status": null,
      "hc": null,
@@ -29157,10 +29179,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP72",
+     "trp_status": "TRP73",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       3.0
+      ],
       [
        "2026-11-07",
        "VA",
@@ -29168,11 +29195,6 @@
       ],
       [
        "2026-10-25",
-       "GA",
-       10.0
-      ],
-      [
-       "2026-10-24",
        "GA",
        10.0
       ]
@@ -29718,32 +29740,32 @@
      "registered_name": "Krisdan's Ain't Nobody Got Past Red ARX",
      "owner_raw": "Beck",
      "grade": "B",
-     "avg": 13.66666667,
-     "dpc_points": 4.0,
+     "avg": 14.16666667,
+     "dpc_points": 8.0,
      "dpc_status": null,
-     "hc": 1.0,
+     "hc": 2.0,
      "arx_points": null,
      "arx_status": "ARX",
      "narx": null,
-     "trp_meets": 8.0,
-     "trp_status": null,
+     "trp_meets": null,
+     "trp_status": "TRP10",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
-       "2026-10-18",
-       "OK",
+       "2026-12-13",
+       "GA",
+       14.5
+      ],
+      [
+       "2026-12-12",
+       "GA",
        14.0
       ],
       [
-       "2026-10-17",
+       "2026-10-18",
        "OK",
-       12.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       15.0
+       14.0
       ]
      ],
      "pr_points": 24.0,
@@ -29858,32 +29880,32 @@
      "registered_name": "Krisdan's Unapologetically Country PR",
      "owner_raw": "Beck",
      "grade": "C",
-     "avg": 8.333333333,
+     "avg": 9.333333333,
      "dpc_points": 4.0,
      "dpc_status": null,
      "hc": null,
      "arx_points": null,
      "arx_status": null,
      "narx": null,
-     "trp_meets": 9.0,
-     "trp_status": null,
+     "trp_meets": null,
+     "trp_status": "TRP11",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       9.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       9.0
+      ],
+      [
        "2026-10-17",
        "OK",
        10.0
-      ],
-      [
-       "2026-05-24",
-       "WI",
-       7.0
-      ],
-      [
-       "2026-05-23",
-       "WI",
-       8.0
       ]
      ],
      "pr_points": 63.0,
@@ -30282,7 +30304,7 @@
      "registered_name": "J&R Sally Ride Into The Wild Blue TRP DPCX ARX PRX",
      "owner_raw": "Morgan",
      "grade": "C",
-     "avg": 7.666666667,
+     "avg": 6.666666667,
      "dpc_points": null,
      "dpc_status": "DPC",
      "hc": 3.0,
@@ -30290,10 +30312,15 @@
      "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP77",
+     "trp_status": "TRP78",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       4.0
+      ],
       [
        "2026-12-06",
        "VA",
@@ -30301,11 +30328,6 @@
       ],
       [
        "2026-12-05",
-       "VA",
-       7.0
-      ],
-      [
-       "2026-11-08",
        "VA",
        7.0
       ]
@@ -30477,7 +30499,7 @@
      "registered_name": "J&R Laurel Clark Zoom To The Moon ARX TRP PR3",
      "owner_raw": "Morgan",
      "grade": "C",
-     "avg": 9.5,
+     "avg": 8.833333333,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -30485,24 +30507,24 @@
      "arx_status": "ARX",
      "narx": 3.0,
      "trp_meets": null,
-     "trp_status": "TRP37",
+     "trp_status": "TRP39",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       8.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       10.0
+      ],
+      [
        "2026-12-06",
        "VA",
        8.5
-      ],
-      [
-       "2026-12-05",
-       "VA",
-       12.0
-      ],
-      [
-       "2026-11-08",
-       "VA",
-       8.0
       ]
      ],
      "pr_points": 260.0,
@@ -30764,7 +30786,7 @@
      "registered_name": "CH Round House Ableaim It's Elemintary Watson PR TRP DPC",
      "owner_raw": "Turner",
      "grade": "D",
-     "avg": 2.666666667,
+     "avg": 4.333333333,
      "dpc_points": null,
      "dpc_status": "CH",
      "hc": null,
@@ -30772,10 +30794,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP21",
+     "trp_status": "TRP22",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       5.0
+      ],
       [
        "2026-10-25",
        "GA",
@@ -30785,11 +30812,6 @@
        "2026-10-24",
        "GA",
        2.0
-      ],
-      [
-       "2026-09-12",
-       "GA",
-       0.0
       ]
      ],
      "pr_points": 92.0,
@@ -31910,30 +31932,30 @@
      "registered_name": "Wheatland You've Got Another Thing Comin' ARX TRP DPCX NARX PR2 HC",
      "owner_raw": "Weigel",
      "grade": "A",
-     "avg": 29.0,
+     "avg": 22.83333333,
      "dpc_points": null,
      "dpc_status": "DPC",
      "hc": 9.0,
      "arx_points": null,
      "arx_status": "ARX",
-     "narx": 83.0,
+     "narx": 88.0,
      "trp_meets": null,
-     "trp_status": "TRP33",
+     "trp_status": "TRP35",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       17.5
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       22.0
+      ],
+      [
        "2026-12-06",
-       "VA",
-       29.0
-      ],
-      [
-       "2026-12-05",
-       "VA",
-       29.0
-      ],
-      [
-       "2026-11-08",
        "VA",
        29.0
       ]
@@ -31949,7 +31971,7 @@
      "registered_name": "Deerpath Funny Cide at Cherché DPC TRP PRX",
      "owner_raw": "Durance-Watkins / Watkins",
      "grade": "C",
-     "avg": 5.666666667,
+     "avg": 6.333333333,
      "dpc_points": null,
      "dpc_status": "DPC",
      "hc": 4.0,
@@ -31957,10 +31979,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP49",
+     "trp_status": "TRP50",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       5.0
+      ],
       [
        "2026-10-25",
        "GA",
@@ -31970,11 +31997,6 @@
        "2026-10-24",
        "GA",
        9.0
-      ],
-      [
-       "2026-09-13",
-       "GA",
-       3.0
       ]
      ],
      "pr_points": 385.0,
@@ -32267,8 +32289,8 @@
      "call_name": "Tissy",
      "registered_name": "Daisy's Thistle Fling TRP DPC PR3 ARX",
      "owner_raw": "Thomas",
-     "grade": "C",
-     "avg": 9.333333333,
+     "grade": "B",
+     "avg": 10.33333333,
      "dpc_points": null,
      "dpc_status": "DPC",
      "hc": 1.0,
@@ -32276,10 +32298,15 @@
      "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP54",
+     "trp_status": "TRP55",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       11.0
+      ],
       [
        "2026-11-08",
        "VA",
@@ -32289,11 +32316,6 @@
        "2026-11-07",
        "VA",
        10.0
-      ],
-      [
-       "2026-10-18",
-       "OK",
-       8.0
       ]
      ],
      "pr_points": 317.02,
@@ -32502,7 +32524,7 @@
      "registered_name": "North Star Nomadic Symphony Of Destruction TRP PR2",
      "owner_raw": "Armbruster / Hearley",
      "grade": "D",
-     "avg": 2.0,
+     "avg": 0.0,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -32510,10 +32532,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP29",
+     "trp_status": "TRP30",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       0.0
+      ],
       [
        "2026-09-13",
        "GA",
@@ -32523,11 +32550,6 @@
        "2026-09-12",
        "GA",
        0.0
-      ],
-      [
-       "2026-05-17",
-       "GA",
-       6.0
       ]
      ],
      "pr_points": 158.0,
@@ -32541,7 +32563,7 @@
      "registered_name": "Wylie's Wah Watusi TRP PR3",
      "owner_raw": "Borton",
      "grade": "C",
-     "avg": 7.5,
+     "avg": 8.5,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
@@ -32549,10 +32571,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP42",
+     "trp_status": "TRP43",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       8.0
+      ],
       [
        "2026-11-08",
        "VA",
@@ -32561,11 +32588,6 @@
       [
        "2026-11-07",
        "VA",
-       5.0
-      ],
-      [
-       "2026-10-18",
-       "OK",
        5.0
       ]
      ],
@@ -32894,11 +32916,16 @@
      "arx_points": null,
      "arx_status": null,
      "narx": null,
-     "trp_meets": 9.0,
-     "trp_status": null,
+     "trp_meets": null,
+     "trp_status": "TRP10",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-12",
+       "GA",
+       8.0
+      ],
       [
        "2026-12-06",
        "VA",
@@ -32908,11 +32935,6 @@
        "2026-12-05",
        "VA",
        5.0
-      ],
-      [
-       "2026-11-08",
-       "VA",
-       8.0
       ]
      ],
      "pr_points": 0.0,
@@ -33049,8 +33071,8 @@
      "call_name": "Wallie",
      "registered_name": "Daisy's Wild Thyme Lioness TRP ARX PRX DPCX",
      "owner_raw": "Lee",
-     "grade": "B",
-     "avg": 12.16666667,
+     "grade": "C",
+     "avg": 9.5,
      "dpc_points": null,
      "dpc_status": "DPCX",
      "hc": 2.0,
@@ -33058,24 +33080,24 @@
      "arx_status": "ARX",
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP50",
+     "trp_status": "TRP52",
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       7.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       7.0
+      ],
+      [
        "2026-11-08",
        "VA",
        14.5
-      ],
-      [
-       "2026-11-07",
-       "VA",
-       15.0
-      ],
-      [
-       "2026-10-25",
-       "MN",
-       7.0
       ]
      ],
      "pr_points": 351.93,
@@ -33331,7 +33353,7 @@
      "registered_name": "CH Cherché Deerpath M'm M'm Good TRP DPC",
      "owner_raw": "Durance-Watkins / Jorczak",
      "grade": "C",
-     "avg": 9.666666667,
+     "avg": 8.333333333,
      "dpc_points": null,
      "dpc_status": "CH",
      "hc": null,
@@ -33339,10 +33361,15 @@
      "arx_status": null,
      "narx": null,
      "trp_meets": null,
-     "trp_status": "TRP11",
+     "trp_status": "TRP12",
      "dq": null,
      "dq_date": null,
      "meets": [
+      [
+       "2026-12-13",
+       "GA",
+       7.0
+      ],
       [
        "2026-10-25",
        "GA",
@@ -33350,11 +33377,6 @@
       ],
       [
        "2026-10-24",
-       "GA",
-       11.0
-      ],
-      [
-       "2026-09-13",
        "GA",
        11.0
       ]
@@ -33525,31 +33547,31 @@
      "call_name": "Zip",
      "registered_name": "Wheatland Cuts Like A Knife ARX",
      "owner_raw": "Krouse / Koons",
-     "grade": "B",
-     "avg": 14.66666667,
+     "grade": "A",
+     "avg": 18.0,
      "dpc_points": null,
      "dpc_status": null,
      "hc": null,
      "arx_points": null,
      "arx_status": "ARX",
-     "narx": null,
-     "trp_meets": 7.0,
+     "narx": 2.0,
+     "trp_meets": 9.0,
      "trp_status": null,
      "dq": null,
      "dq_date": null,
      "meets": [
       [
+       "2026-12-13",
+       "GA",
+       17.0
+      ],
+      [
+       "2026-12-12",
+       "GA",
+       21.0
+      ],
+      [
        "2026-10-18",
-       "OK",
-       16.0
-      ],
-      [
-       "2026-10-17",
-       "OK",
-       12.0
-      ],
-      [
-       "2026-05-03",
        "OK",
        16.0
       ]
