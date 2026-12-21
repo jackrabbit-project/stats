@@ -1224,6 +1224,15 @@ ol.rb-l { list-style: decimal; }
 /* Leaflet's stylesheet loads after the site's: the doubled class wins over its font. */
 .town-map.leaflet-container { font: inherit; }
 
+/* Between Leaflet's whole zoom levels (zoomSnap 0.25) the scaled tiles leave
+   hairline seams where they meet; tiles a pixel larger overlap them away.
+   Leaflet's plus-lighter blend would brighten that overlap, so it is off. */
+.town-map.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+  width: 257px !important;
+  height: 257px !important;
+}
+
 .mpin-wrap { background: none; border: 0; }
 .mpin {
   display: block;
