@@ -1499,6 +1499,16 @@ def check_titles(check: Checker) -> None:
     counted -= len(re.findall(rf"{season}\s*ASFA\s*II\b", text))
     counted -= len(re.findall(
         rf"through\s+[A-Za-z]{{3,9}}\.?\s*\d{{1,2}},?\s+{season}", text))
+    # A date ASFA printed incompletely and the site reads by a correction
+    # (titles.DATE_CORRECTIONS) hides from the counts above: each such row
+    # must carry the printed text, that text must be on the page and must
+    # not read as a date of its own.
+    from titles import parse_date as _title_date
+    for row in rows:
+        if "date_printed" in row:
+            counted += 1
+            check.expect(row["date_printed"] in text and _title_date(row["date_printed"]) is None,
+                         f"{row['call_name']}: date_printed {row['date_printed']!r} is not an unreadable date on the page")
     check.expect(
         counted == len(rows),
         f"title count: raw page has {counted} season dates, titles.json has "

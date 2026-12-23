@@ -131,6 +131,18 @@ def display_name(registered_raw: str) -> str:
             break
     return collapse(",".join(parts[:keep])).rstrip(",")
 
+# Title dates ASFA printed incompletely, read as the date they stand for at
+# the owner of the site's explicit request (December 23, 2026), keyed by
+# section, call name and the date as printed. Dawn's VLCM2 reads "Nov 1 202":
+# it first appeared on the listing between October 30 and November 20, 2026,
+# and Nebraska Coursing ran Ibizan Hounds on November 1, 2026. Applied only
+# while the page still prints it that way; the row keeps the printed text in
+# date_printed, and a correction the page no longer needs is reported.
+DATE_CORRECTIONS = {
+    ("Ibizan Hound", "Dawn", "Nov 1 202"): "Nov 1 2026",
+}
+CORRECTED: set[tuple[str, str, str]] = set()
+
 # The coverage statement the page makes about itself.
 COVERAGE = re.compile(
     r"through\s+([A-Za-z]{3,9})\.?\s*(\d{1,2}),?\s+(\d{4})"
@@ -265,6 +277,13 @@ def parse_rows(html: str) -> list[dict]:
         # date-shaped cell (with at least a registered name before it) starts
         # a record of its own. A few rows omit the call-name cell entirely,
         # which is why a date at index 1 still counts.
+        printed: dict[int, str] = {}
+        for i, cell in enumerate(filled):
+            fix = DATE_CORRECTIONS.get((section, filled[i - 2] if i >= 2 else "", cell))
+            if fix:
+                printed[i] = cell
+                filled[i] = fix
+                CORRECTED.add((section, filled[i - 2], cell))
         date_indices = [i for i, cell in enumerate(filled)
                         if i >= 1 and parse_date(cell)]
         for j, di in enumerate(date_indices):
@@ -288,6 +307,7 @@ def parse_rows(html: str) -> list[dict]:
                 "registered_raw": registered_raw,
                 "date": parse_date(filled[di]).isoformat(),
                 "owners_raw": owners_raw,
+                **({"date_printed": printed[di]} if di in printed else {}),
             })
     return rows
 
@@ -384,6 +404,8 @@ def main() -> int:
         archived = True
 
     everything = parse_rows(html)
+    for key in DATE_CORRECTIONS.keys() - CORRECTED:
+        print(f"  DATE_CORRECTIONS {key}: no longer on ASFA's page as printed; the entry can go")
     if not everything:
         raise TitleParseError("no title rows parsed — the page layout changed")
 

@@ -138,7 +138,9 @@
               <a href="${esc(feed.source_url)}" class="lnk" target="_blank" rel="noopener noreferrer">ASFA's title listing</a>
               through ${formatDate(feed.as_of)}.${feed.after_coverage && feed.after_coverage.count ? `
               ASFA's listing also shows ${feed.after_coverage.count} title${feed.after_coverage.count === 1 ? '' : 's'} dated after that,
-              up to ${formatDate(feed.after_coverage.latest)}; ${feed.after_coverage.count === 1 ? 'it is' : 'they are'} included here.` : ''}
+              up to ${formatDate(feed.after_coverage.latest)}; ${feed.after_coverage.count === 1 ? 'it is' : 'they are'} included here.` : ''}${
+              feed.titles.filter((t) => t.date_printed).map((t) => `
+              ${esc(t.call_name)}'s (${esc(t.section)}) date reads “${esc(t.date_printed)}” on ASFA's listing; it is shown as ${formatDate(t.date)}.`).join('')}
             </p>
           </div>
 
