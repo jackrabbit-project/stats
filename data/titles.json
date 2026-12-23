@@ -2,47 +2,48 @@
   "season": 2026,
   "as_of": "2026-11-20",
   "after_coverage": {
-    "count": 5,
-    "latest": "2026-11-22"
+    "count": 14,
+    "latest": "2026-12-06"
   },
-  "generated": "2026-12-21",
+  "generated": "2026-12-23",
   "source_url": "https://www.asfa.org/titles/index.htm",
   "stats": {
-    "total": 217,
+    "total": 226,
     "by_program": {
       "singles": 16,
-      "breed": 131,
-      "lci": 70
+      "breed": 139,
+      "lci": 71
     },
     "by_title": {
       "TCP": 15,
-      "FCh": 98,
+      "FCh": 102,
       "LCC": 22,
-      "LCM": 15,
+      "LCM": 16,
       "LCE": 3,
-      "LCI": 32,
+      "LCI": 33,
       "LCM2": 4,
-      "VFCh": 6,
+      "VFCh": 8,
       "LCA": 11,
       "VLCM": 2,
       "VLCC": 2,
       "LCM3": 3,
       "VLCM3": 2,
       "CPX": 1,
-      "LCM4": 1
+      "LCM4": 1,
+      "VLCM2": 1
     },
     "by_section": {
       "Singles": 16,
-      "Whippet": 45,
+      "Whippet": 46,
       "LCI Sighthound Mix": 18,
       "Greyhound": 5,
-      "Ibizan Hound": 5,
+      "Ibizan Hound": 6,
       "Saluki": 7,
       "Rhodesian Ridgeback": 11,
-      "Silken Windhound": 15,
-      "Basenji": 9,
-      "LCI Large": 33,
-      "Borzoi": 17,
+      "Silken Windhound": 17,
+      "Basenji": 12,
+      "LCI Large": 34,
+      "Borzoi": 18,
       "LCI Small": 19,
       "Italian Greyhound": 5,
       "Scottish Deerhound": 3,
@@ -52,7 +53,7 @@
       "Cirneco dell'Etna": 1,
       "Irish Wolfhound": 1
     },
-    "matched_to_profiles": 135
+    "matched_to_profiles": 143
   },
   "titles": [
     {
@@ -461,7 +462,7 @@
       "date": "2026-05-02",
       "owners_raw": "Erin & Patrick McNeill",
       "program": "breed",
-      "dog_id": null
+      "dog_id": "wildbriar-sweden-the-deal-at-cold-harbor--whippet"
     },
     {
       "section": "LCI Large",
@@ -593,7 +594,7 @@
       "date": "2026-05-09",
       "owners_raw": "Jessica Charbonneau",
       "program": "lci",
-      "dog_id": "dolly-charbonneau--lci-large"
+      "dog_id": null
     },
     {
       "section": "Singles",
@@ -773,7 +774,7 @@
       "date": "2026-05-23",
       "owners_raw": "Monica Li & Joyce Sham",
       "program": "lci",
-      "dog_id": "kona--lci-large"
+      "dog_id": null
     },
     {
       "section": "Basenji",
@@ -1193,7 +1194,7 @@
       "date": "2026-08-02",
       "owners_raw": "Sheri Ploughman & Ivy Rebelo",
       "program": "lci",
-      "dog_id": "constellation-dancer-v-tierkreis--lci-large"
+      "dog_id": null
     },
     {
       "section": "Whippet",
@@ -1901,7 +1902,7 @@
       "date": "2026-10-11",
       "owners_raw": "Jessica Charbonneau",
       "program": "lci",
-      "dog_id": "dolly-charbonneau--lci-large"
+      "dog_id": null
     },
     {
       "section": "LCI Small",
@@ -2261,7 +2262,7 @@
       "date": "2026-10-25",
       "owners_raw": "Heather Santella & Kristine Maser",
       "program": "lci",
-      "dog_id": null
+      "dog_id": "rust-belt-i-ve-seen-the-darkness-in-mythos--lci-large"
     },
     {
       "section": "LCI Small",
@@ -2273,7 +2274,7 @@
       "date": "2026-10-25",
       "owners_raw": "Mercedes Osolin",
       "program": "lci",
-      "dog_id": null
+      "dog_id": "mythos-single-malt-whiskey-from-rust-belt--lci-small"
     },
     {
       "section": "LCI Small",
@@ -2477,7 +2478,7 @@
       "date": "2026-11-07",
       "owners_raw": "Hana Ritter-Held",
       "program": "lci",
-      "dog_id": null
+      "dog_id": "hot-rods-the-big-score--lci-sighthound-mix"
     },
     {
       "section": "Whippet",
@@ -2658,6 +2659,114 @@
       "owners_raw": "Kristal Couch & Jessica Oakley",
       "program": "breed",
       "dog_id": null
+    },
+    {
+      "section": "Ibizan Hound",
+      "title": "Veteran Lure Courser Of Merit 2",
+      "title_abbr": "VLCM2",
+      "call_name": "Karma",
+      "registered_name": "Karmas Double Rainbow Nova FCh,VLCM",
+      "registered_raw": "Karmas Double Rainbow Nova FCh,VLCM, HP507921/05, B, Feb 12 2016",
+      "date": "2026-11-28",
+      "owners_raw": "Cindy & John Antonik",
+      "program": "breed",
+      "dog_id": "kamars-double-rainbow-nova--ibizan-hound"
+    },
+    {
+      "section": "LCI Large",
+      "title": "Lure Chasing Instinct",
+      "title_abbr": "LCI",
+      "call_name": "Penny",
+      "registered_name": "Penny",
+      "registered_raw": "Penny, LG095, B, Jul 08 2025",
+      "date": "2026-11-28",
+      "owners_raw": "Katherine Wendy Moretz",
+      "program": "lci",
+      "dog_id": "penny--lci-large"
+    },
+    {
+      "section": "Silken Windhound",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Simba",
+      "registered_name": "Elessar's Heart's Desire",
+      "registered_raw": "Elessar's Heart's Desire, B530327, D, Jan 28 2023",
+      "date": "2026-11-28",
+      "owners_raw": "Lori & Michael Silvestri",
+      "program": "breed",
+      "dog_id": "elessar-s-heart-s-desire--silken-windhound"
+    },
+    {
+      "section": "Borzoi",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Deo",
+      "registered_name": "FC Tatezi Ode To Enchanted Light Sce CGC TKN",
+      "registered_raw": "FC Tatezi Ode To Enchanted Light Sce CGC TKN, HP69803903, D, Dec 26 2023",
+      "date": "2026-11-29",
+      "owners_raw": "Sheryl Amburgey & Harry Van Vliet",
+      "program": "breed",
+      "dog_id": "tatezi-ode-to-enchanted-light--borzoi"
+    },
+    {
+      "section": "Whippet",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Berlin",
+      "registered_name": "Cali N Anlan's Moonage Potion At Clarwick",
+      "registered_raw": "Cali N Anlan's Moonage Potion At Clarwick, HP71671705, B, Oct 23 2024",
+      "date": "2026-11-29",
+      "owners_raw": "Clarence Gelwicks",
+      "program": "breed",
+      "dog_id": null
+    },
+    {
+      "section": "Basenji",
+      "title": "Field Champion",
+      "title_abbr": "FCh",
+      "call_name": "Minuet",
+      "registered_name": "FC Pandora N Lia Faille In A Minute SC",
+      "registered_raw": "FC Pandora N Lia Faille In A Minute SC , HP69534902, B, Dec 17 2023",
+      "date": "2026-12-05",
+      "owners_raw": "Michelle Hogan, Sue Joyner, Sharron Schmidgall & Lianna Frazer",
+      "program": "breed",
+      "dog_id": "pandora-n-lia-faille-in-a-minute--basenji"
+    },
+    {
+      "section": "Silken Windhound",
+      "title": "Lure Courser Of Merit",
+      "title_abbr": "LCM",
+      "call_name": "Reaper",
+      "registered_name": "Regalant Point Of Inquiry, FCh",
+      "registered_raw": "Regalant Point Of Inquiry, FCh, D, Jan 17 2023",
+      "date": "2026-12-05",
+      "owners_raw": "Kathryn Houghton & Ashlynn Hill",
+      "program": "breed",
+      "dog_id": "regalant-point-of-inquiry--silken-windhound"
+    },
+    {
+      "section": "Basenji",
+      "title": "Veteran Field Champion",
+      "title_abbr": "VFCh",
+      "call_name": "Axion",
+      "registered_name": "MBIF GCh DC Annandael & Lia Faille's Dark Matter FCh,MC,LCX,CA",
+      "registered_raw": "MBIF GCh DC Annandael & Lia Faille's Dark Matter FCh,MC,LCX,CA, HP581887/01,D, Aug 072019",
+      "date": "2026-12-06",
+      "owners_raw": "Lianna Frazer, Michelle Hogan & Danielle Johnston",
+      "program": "breed",
+      "dog_id": "annandael-lia-faille-s-dark-matter--basenji"
+    },
+    {
+      "section": "Basenji",
+      "title": "Veteran Field Champion",
+      "title_abbr": "VFCh",
+      "call_name": "Dreamer",
+      "registered_name": "MBIF DC Lia Faille's Take It To The Limit FCh,MC,CAA,SCNE,RN,ATT",
+      "registered_raw": "MBIF DC Lia Faille's Take It To The Limit FCh,MC,CAA,SCNE,RN,ATT, HP526037/03, D, Aug 16 2016",
+      "date": "2026-12-06",
+      "owners_raw": "Lianna Frazer, M.Hogan,J.Eason,A.Tilton & E.Kidd",
+      "program": "breed",
+      "dog_id": "lia-faille-s-take-it-to-the-limit--basenji"
     }
   ]
 }
