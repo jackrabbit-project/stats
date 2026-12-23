@@ -23,7 +23,10 @@ import re
 import unicodedata
 
 # Championship-style titles that appear *before* the registered name. ASFA
-# publishes them comma-separated, space-separated, or both.
+# publishes them comma-separated, space-separated, or both, and with a count
+# as the suffix titles are ("MNSBIF3 FC Taylor Made By Bayden For Azize",
+# December 2026, which had read "MBIF FC ..."): trailing digits are dropped
+# before the lookup.
 #
 # There is deliberately no catch-all heuristic on this side: a registered name
 # may legitimately open with an all-caps kennel abbreviation ("RG On The Stix"),
@@ -31,7 +34,7 @@ import unicodedata
 PREFIX_TITLES = {
     "fc", "dc", "ch", "gch", "gchb", "gchs", "gchp", "gcha", "gchg",
     "bii", "bis", "biss", "rbis", "mbis", "gsw",
-    "bif", "mbif", "nbif", "sbif", "nsbif",
+    "bif", "mbif", "nbif", "sbif", "nsbif", "mnsbif",
     "ckc", "ukc", "akc", "u-ch", "u-gch", "uch", "ugch", "cd-ch",
     "cch", "frch", "frrch", "isws", "iswsch", "asfa",
     "am", "can", "int", "intl", "uk", "mex", "arg", "brz", "aust",
@@ -105,7 +108,7 @@ def _parts(token: str) -> list[str]:
 
 def _is_prefix_title(token: str) -> bool:
     parts = _parts(token)
-    return bool(parts) and all(part.lower() in PREFIX_TITLES for part in parts)
+    return bool(parts) and all(re.sub(r"\d+$", "", part.lower()) in PREFIX_TITLES for part in parts)
 
 
 def _is_suffix_title(token: str) -> bool:
