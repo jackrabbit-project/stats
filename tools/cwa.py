@@ -71,6 +71,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from names import split_titles
+from season import open_season
 from racing import (
     DATA, USER_AGENT, VOLATILE_KEYS, RacingParseError, fetch_bytes, load_snapshots,
     sha256, slug, today, write_json,
@@ -155,12 +156,15 @@ def _soup(raw: bytes) -> BeautifulSoup:
 
 
 def standings_link(index_html: bytes) -> tuple[int, str, str]:
-    """The newest standings page on the index: (year, kind, absolute URL)."""
+    """The newest standings page on the index, up to the season the site has
+    open for CWA: (year, kind, absolute URL). The index keeps earlier years, so
+    a year's Year-End page is still found once the next year's has started."""
+    season = open_season("cwa")
     for anchor in _soup(index_html).find_all("a"):
         match = STANDINGS_LINK_RE.match(" ".join(anchor.get_text(" ").split()))
-        if match and anchor.get("href"):
+        if match and anchor.get("href") and int(match.group(1)) <= season:
             return int(match.group(1)), match.group(2), urljoin(SITE_URL, anchor["href"])
-    raise RacingParseError("The standings index lists no Mid-Year or Year-End standings")
+    raise RacingParseError(f"The standings index lists no Mid-Year or Year-End standings of {season} or before")
 
 
 def chart_frames(page_html: bytes) -> list[tuple[str, str]]:
@@ -626,6 +630,12 @@ def dog_id(name: str) -> str:
     return slug(core_name(name)) or slug(name)
 
 
+def ran_in(whippet: dict, season: int) -> bool:
+    last = whippet["year_last_run"] or 0
+    return last == season or (last > season and any(
+        (meet[0] or "").startswith(str(season)) for meet in whippet["meets"]))
+
+
 def build(snapshots: list[dict]) -> tuple[dict, dict]:
     current = snapshots[-1]
     season = current["season"]
@@ -711,7 +721,9 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
         "guide_updated": guide["current"]["updated"],
         "pr_as_of": guide["current"]["pr_as_of"],
         "whippets_current": len(on_guide),
-        "raced_this_year": sum(w["year_last_run"] == season for w in on_guide),
+        # The guide goes on into the new year while the standings are still the
+        # old one's: a whippet that has run since then counts by the meets it lists.
+        "raced_this_year": sum(ran_in(w, season) for w in on_guide),
         "never_raced": sum(w["never_raced"] for w in on_guide),
         "grades_current": dict(sorted(Counter(w["grade"] or "" for w in on_guide).items())),
         "avg_agreement": round(sum(abs(w["avg"] - w["avg_computed"]) <= 0.01 for w in with_meets)

@@ -21,6 +21,8 @@ from pathlib import Path
 
 import requests
 
+from season import notice, open_season
+
 SOURCE_URL = "https://www.asfa.org/20/index.htm"
 SNAPSHOT_DIR = Path(__file__).resolve().parent.parent / "data" / "snapshots"
 
@@ -111,16 +113,26 @@ def fetch(force: bool = False) -> Path | None:
             print(f"Unchanged since {previous.name} - nothing archived.")
             return None
 
-    if target.exists() and not force:
+    if target.exists() and target != previous and not force:
         print(
-            f"{target.name} already exists but its contents differ from the "
-            f"live page. ASFA revised a published period in place. "
-            f"Re-run with --force to overwrite."
+            f"The live page covers the period of {target.name}, which is on "
+            f"file, but {previous.name} is newer. Nothing archived; re-run "
+            f"with --force to overwrite."
         )
         return None
+    if target.exists():
+        # ASFA's correction is the record now, above all to a year's final
+        # standings, whose "through December 31" never moves again. The copy it
+        # replaces stays in git.
+        print(f"{target.name}: ASFA revised this period in place - archiving "
+              f"the revision over it.")
 
     # Store the bytes exactly as served; parse.py owns decoding.
     target.write_bytes(raw)
+    if season > open_season("asfa"):
+        notice(f"asfa: the standings page has started {season}; it is archived, and the "
+               f"pages stay on {open_season('asfa')} until tools/season.py moves on. ASFA "
+               f"keeps the finished year at https://www.asfa.org/20/previous.htm")
     print(f"Archived {target.name}  season={season}  {len(raw):,} bytes")
     return target
 

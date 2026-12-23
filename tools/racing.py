@@ -32,6 +32,7 @@ from urllib.parse import unquote
 import requests
 
 from names import collapse, slugify, split_owners, split_titles
+from season import notice, open_season, snapshot_season
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -478,6 +479,52 @@ def redate_if_label_stale(snapshot_dir: Path, snapshot: dict, seen: str) -> dict
             "season": int(guide_date[:4])}
 
 
+# How many of the hounds that had points must still have them for a guide of
+# the new year to be the old season's. In the 29 guide-to-guide steps on file
+# within 2026, 91 to 100 in every 100 kept or gained; when a body starts the
+# year over, next to none can.
+CARRIED_SHARE = 0.5
+
+
+def settle_season(snapshot_dir: Path, snapshot: dict, meet_years) -> dict:
+    """The season a guide belongs to, when it is dated in a later year than
+    the guide before it.
+
+    December's last meets reach the guides in January, so a guide dated
+    January 5 may still be the old year's, and the one that finishes it. The
+    points say which: this season's column only grows until the body starts it
+    over. A guide belongs to the season before when most of the hounds that
+    had points in the previous guide still have as many or more, and it lists
+    no meet run in the new year. `meet_years` gives the years of the meets a
+    snapshot lists."""
+    previous = newest_snapshot(snapshot_dir)
+    if previous is None:
+        return snapshot
+    kept = json.loads(previous.read_text(encoding="utf-8"))
+    if snapshot["season"] <= kept["season"]:
+        return snapshot
+
+    def points(snap: dict) -> dict:
+        return {dog["id"]: dog.get("ytd") or 0
+                for section in snap["sections"] for dog in section["dogs"]}
+
+    before, now = points(kept), points(snapshot)
+    scored = [dog_id for dog_id, ytd in before.items() if ytd > 0]
+    carried = sum(now.get(dog_id, 0) >= before[dog_id] for dog_id in scored)
+    if not scored or carried < CARRIED_SHARE * len(scored):
+        print(f"The guide of {snapshot['guide_date']} starts {snapshot['season']}: "
+              f"{carried} of {len(scored)} hounds still have their {kept['season']} points.")
+        return snapshot
+    if any(year and year > kept["season"] for year in meet_years(snapshot)):
+        notice(f"{snapshot['org']}: the guide of {snapshot['guide_date']} still carries "
+               f"{kept['season']}'s points but lists meets of {snapshot['season']}; "
+               f"filed under {snapshot['season']}, to be looked at by hand")
+        return snapshot
+    print(f"The guide of {snapshot['guide_date']} still counts {kept['season']}: {carried} of "
+          f"{len(scored)} hounds kept or gained points, and no meet is of {snapshot['season']}.")
+    return {**snapshot, "season": kept["season"]}
+
+
 def file_raw(path: Path, snapshot: dict) -> None:
     """Keep a fetched sheet under the date its snapshot carries, so a
     re-issued sheet never lands on an earlier guide's file."""
@@ -517,9 +564,12 @@ def write_snapshot_if_changed(snapshot_dir: Path, snapshot: dict,
 
 
 def load_snapshots(snapshot_dir: Path) -> list[dict]:
-    paths = sorted(snapshot_dir.glob("*.json"))
+    """The archived guides up to the season tools/season.py has open for the
+    program (its folder's name). A guide of a later season stays on file."""
+    season = open_season(snapshot_dir.parent.name)
+    paths = [path for path in sorted(snapshot_dir.glob("*.json")) if snapshot_season(path) <= season]
     if not paths:
-        raise SystemExit(f"No snapshots in {snapshot_dir}. Fetch a guide first.")
+        raise SystemExit(f"No snapshots of {season} or before in {snapshot_dir}. Fetch a guide first.")
     snapshots = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
     snapshots.sort(key=lambda snap: snap["guide_date"])
     return snapshots

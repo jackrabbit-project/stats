@@ -44,6 +44,7 @@ from akc_singles import update as update_singles
 from akc_singles import write_record as write_singles
 from events import US_STATES
 from racing import DATA, RacingParseError, sha256, today, write_json
+from season import last_day, open_season
 
 ORG = "akc"
 FEED = DATA / "akc.json"
@@ -423,12 +424,13 @@ def archive(collection: dict, force: bool = False) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    year = date.today().year
     parser.add_argument("--file", type=Path, help="build from this collection file instead of collecting")
     parser.add_argument("--offline", action="store_true",
                         help="rebuild from the newest archived collection without collecting")
-    parser.add_argument("--start", default=f"{year}-01-01", help="first event date to collect, ISO")
-    parser.add_argument("--end", default=today(), help="last event date to collect, ISO (default: today)")
+    parser.add_argument("--start", default=f"{open_season('akc')}-01-01",
+                        help="first event date to collect, ISO (default: January 1 of the open season)")
+    parser.add_argument("--end", default=last_day("akc"),
+                        help="last event date to collect, ISO (default: today, or the open season's December 31)")
     parser.add_argument("--delay", type=float, default=0.5, help="seconds between event pages")
     parser.add_argument("--force", action="store_true", help="archive even if unchanged")
     args = parser.parse_args()

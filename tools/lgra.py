@@ -34,7 +34,7 @@ from racing import (
     decode_or_keep, derive_identity, excel_serial_to_date, fetch_bytes, fetch_text, grade,
     section_header, load_snapshots, parse_id, rank_by, read_rows_xls,
     sha256, slug, super_level, today, wave, write_json,
-    write_snapshot_if_changed,
+    settle_season, write_snapshot_if_changed,
 )
 
 ORG = "lgra"
@@ -278,6 +278,11 @@ def titles_of(dog: dict) -> list[str]:
     return titles
 
 
+def meet_years(snapshot: dict) -> set[int | None]:
+    return {decode_or_keep(decode_lgra_meet, meet["code"])["year"]
+            for section in snapshot["sections"] for dog in section["dogs"] for meet in dog["meets"]}
+
+
 def derive(snapshot: dict) -> list[dict]:
     """Every hound in a snapshot with the site's derived fields and ranks."""
     season = snapshot["season"]
@@ -510,6 +515,7 @@ def main() -> int:
                 path = fetch()
                 source_url = find_guide_url(fetch_text(GUIDE_PAGE))
             snapshot = parse_workbook(path, source_url)
+            snapshot = settle_season(SNAPSHOT_DIR, snapshot, meet_years)
             write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
         except requests.RequestException as error:
             if not list(SNAPSHOT_DIR.glob("*.json")):

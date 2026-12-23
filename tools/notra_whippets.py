@@ -53,7 +53,7 @@ from racing import (
     DATA, RacingParseError, build_movement, build_owners, cell_num, cell_str,
     compact_registry, fetch_bytes, fetch_text, file_raw, last_raced, load_snapshots,
     rank_by, read_rows_xls, redate_if_label_stale, sha256, slug, today, write_json,
-    write_snapshot_if_changed,
+    settle_season, write_snapshot_if_changed,
 )
 
 ORG = "notra-whippets"
@@ -372,6 +372,15 @@ def titles_of(dog: dict) -> list[str]:
     return titles
 
 
+def meet_years(snapshot: dict) -> set[int | None]:
+    # Of the meets the hounds list: the key itself runs years back and ahead.
+    key, guide_date = snapshot["meet_key"], snapshot["guide_date"]
+    entries = [key.get(meet["code"]) for section in snapshot["sections"]
+               for dog in section["dogs"] for meet in dog["meets"]]
+    return {int(entry["date"][:4]) for entry in entries
+            if entry and entry["date"] and entry["date"] <= guide_date}
+
+
 def derive(snapshot: dict) -> list[dict]:
     season = snapshot["season"]
     guide_date = snapshot["guide_date"]
@@ -384,8 +393,10 @@ def derive(snapshot: dict) -> list[dict]:
     # dated February 22, 2026, out of sequence.
     keyed = [code for code, entry in key.items() if entry["date"] and re.fullmatch(r"[A-Z]{2}", code)]
     last_keyed = max(keyed, key=lambda code: (key[code]["date"], code), default=None)
-    open_year = (int(guide_date[:4]) if last_keyed and key[last_keyed]["date"][:4] == guide_date[:4]
-                 else None)
+    # A guide dated in January that still counts the old season's points
+    # (racing.settle_season) lists that season's meets, so the year is the
+    # season's rather than the guide date's.
+    open_year = season if last_keyed and key[last_keyed]["date"][:4] == str(season) else None
     dogs: list[dict] = []
     for section in snapshot["sections"]:
         for raw in section["dogs"]:
@@ -597,6 +608,7 @@ def main() -> int:
                 snapshot = redate_if_label_stale(SNAPSHOT_DIR, snapshot, args.seen or today())
             if not args.file:
                 file_raw(path, snapshot)
+            snapshot = settle_season(SNAPSHOT_DIR, snapshot, meet_years)
             write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
         except requests.RequestException as error:
             if not list(SNAPSHOT_DIR.glob("*.json")):

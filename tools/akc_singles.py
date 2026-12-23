@@ -34,6 +34,7 @@ from pathlib import Path
 import requests
 
 from racing import DATA, USER_AGENT, RacingParseError, today
+from season import open_season
 
 SINGLES_NAME = "AKC Single Stakes Results"
 SINGLES_URL = "https://www.akc.org/sports/coursing/lure-coursing/single-stakes-results/"
@@ -167,7 +168,7 @@ def update(season: int, delay: float = 1.0) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--season", type=int, default=date.today().year)
+    parser.add_argument("--season", type=int, default=open_season("akc"))
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between sheets")
     args = parser.parse_args()
     try:

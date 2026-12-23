@@ -136,6 +136,8 @@ jobs:
           python tools/build.py
           python tools/titles.py
           python tools/check.py --skip wra,notra-whippets,cwa
+          # Which season each program shows, and any later one waiting on file.
+          python tools/season.py || true
 
       - name: Commit if anything changed
         run: |

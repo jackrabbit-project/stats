@@ -55,7 +55,7 @@ from racing import (
     compact_registry, cumulative_titles, derive_identity, fetch_bytes, fetch_text,
     file_raw, grade, last_raced, load_snapshots, newest_snapshot, rank_by,
     redate_if_label_stale, sha256, slug, super_level, today, wave, write_json,
-    write_snapshot_if_changed,
+    settle_season, write_snapshot_if_changed,
 )
 
 ORG = "notra"
@@ -596,6 +596,13 @@ def parse_faults(text: str) -> dict | None:
     return {"dq": dq, "oc": oc, "dnf": dnf}
 
 
+def meet_years(snapshot: dict) -> set[int | None]:
+    # A date after the guide itself is a slip (derive reads or drops it).
+    return {int(meet["date"][:4])
+            for section in snapshot["sections"] for dog in section["dogs"] for meet in dog["meets"]
+            if meet["date"] and meet["date"] <= snapshot["guide_date"]}
+
+
 def derive(snapshot: dict) -> list[dict]:
     """Every hound in a snapshot with the site's derived fields and ranks."""
     season = snapshot["season"]
@@ -932,6 +939,7 @@ def main() -> int:
         snapshot["calendar"] = read_calendar()
         print(f"Read {args.pdf.name}: Inactive sheet from {workbooks[-1].name}; "
               f"{len(snapshot['workbook']['rows_below_print'])} row(s) below the print area kept")
+        snapshot = settle_season(SNAPSHOT_DIR, snapshot, meet_years)
         write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
     elif not args.offline:
         try:
@@ -975,6 +983,7 @@ def main() -> int:
                     snapshot["calendar"] = read_calendar()
                 if not args.file:
                     file_raw(path, snapshot)
+                snapshot = settle_season(SNAPSHOT_DIR, snapshot, meet_years)
                 write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
             retire_pdf_readings()
         except requests.RequestException as error:
