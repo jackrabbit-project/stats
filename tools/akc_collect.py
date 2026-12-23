@@ -40,6 +40,7 @@ import requests
 
 from events import US_STATES
 from racing import DATA, USER_AGENT, RacingParseError, today
+from season import last_day, open_season
 
 SOURCE_NAME = "AKC Event Search"
 SOURCE_URL = "https://webapps.akc.org/event-search/#/results"
@@ -342,9 +343,10 @@ def collect(start: str, end: str, delay: float = 0.5, limit: int | None = None, 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    year = date.today().year
-    parser.add_argument("--start", default=f"{year}-01-01", help="first event date, ISO (default: January 1 of this year)")
-    parser.add_argument("--end", default=today(), help="last event date, ISO (default: today)")
+    parser.add_argument("--start", default=f"{open_season('akc')}-01-01",
+                        help="first event date, ISO (default: January 1 of the open season)")
+    parser.add_argument("--end", default=last_day("akc"),
+                        help="last event date, ISO (default: today, or the open season's December 31)")
     parser.add_argument("--out", type=Path, help="write the collection here (default: data/akc/raw/<today>.json)")
     parser.add_argument("--delay", type=float, default=0.5, help="seconds between event pages")
     parser.add_argument("--limit", type=int, help="read only the first N events (for trying things out)")

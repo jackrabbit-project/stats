@@ -21,6 +21,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from season import OPEN
+
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_DIR = ROOT / "data" / "snapshots"
 SEASON = ROOT / "data" / "season.json"
@@ -451,6 +453,7 @@ def main() -> int:
                          f"season-history.json: {d['id']}'s total drops where its name changes")
 
     check_trials(check)
+    check_season(check)
     check_events(check)
     check_akc(check)
     check_places(check)
@@ -1831,6 +1834,64 @@ def _racing_rank(rows: list[dict], field: str) -> dict[str, int | None]:
     return result
 
 
+def guides_through(snapshot_dir: Path, season: int) -> list[str]:
+    """The dates of the archived guides of a season and those before it, by
+    the season each file states."""
+    stems = []
+    for path in sorted(snapshot_dir.glob("*.json")):
+        stated = re.search(r'"season":\s*(\d{4})', path.read_text(encoding="utf-8"))
+        if stated and int(stated.group(1)) <= season:
+            stems.append(path.stem)
+    return stems
+
+
+def check_guide_season(check: Checker, label: str, org: str, feed: dict, snapshot_dir: Path) -> None:
+    """The season shown is one tools/season.py has open, and a guide dated
+    after its season's December 31 really is that season's: its points for the
+    year add up to no less than nine tenths of the last guide dated inside
+    the season (registrars correct a point here and there, but a column that
+    was started over falls to almost nothing)."""
+    season = feed["season"]
+    check.expect(season <= OPEN[org], f"{label}: shows {season}, but tools/season.py has {OPEN[org]} open")
+    dated = int(feed["guide_date"][:4])
+    check.expect(dated in (season, season + 1), f"{label}: a guide of {feed['guide_date']} under season {season}")
+    inside = [stem for stem in feed["snapshots"] if stem[:4] == str(season)]
+    if dated > season and inside and org != "wra":   # WRA's report names its season itself
+        def total(stem: str) -> float:
+            snap = json.loads((snapshot_dir / f"{stem}.json").read_text(encoding="utf-8"))
+            return sum(dog.get("ytd") or 0 for section in snap["sections"] for dog in section["dogs"])
+        now, before = total(feed["guide_date"]), total(inside[-1])
+        check.expect(now >= 0.9 * before,
+                     f"{label}: the guide of {feed['guide_date']} has {now:g} points for the year against "
+                     f"{before:g} on {inside[-1]}; it has started a new year and is not {season}'s")
+
+
+def check_season(check: Checker) -> None:
+    """ASFA's and AKC's pages show the season tools/season.py has open, and
+    nothing on them is dated outside it."""
+    def feed(name: str) -> dict:
+        return json.loads((ROOT / "data" / f"{name}.json").read_text(encoding="utf-8"))
+
+    standings, titles, trials, akc = feed("season"), feed("titles"), feed("trials"), feed("akc")
+    check.expect(standings["season"] <= OPEN["asfa"], f"season.json: {standings['season']} is not open")
+    check.expect(standings["as_of"][:4] == str(standings["season"]),
+                 f"season.json: standings through {standings['as_of']} under season {standings['season']}")
+    for name, data in (("titles", titles), ("trials", trials), ("akc", akc)):
+        check.expect(data["season"] == OPEN[name], f"{name}.json: {data['season']}, but {OPEN[name]} is open")
+    check.expect(all(row["date"][:4] == str(titles["season"]) for row in titles["titles"]),
+                 "titles.json: a title of another year")
+    check.expect(all(row["date"][:4] == str(trials["season"]) for row in trials["trials"]),
+                 "trials.json: a trial of another year")
+    year = str(akc["season"])
+    check.expect(akc["period"]["start"][:4] == year and akc["period"]["end"][:4] == year,
+                 f"akc.json: the period {akc['period']['start']} to {akc['period']['end']} leaves {year}")
+    # The Singles are matched to the AKC events, and the AOK9 Singles to the
+    # sprint guide's dogs, so each pair is one season.
+    sprint, singles = feed("aok9"), feed("aok9-singles")
+    check.expect(sprint["season"] == singles["season"],
+                 f"AOK9 shows {sprint['season']} and its Singles {singles['season']}")
+
+
 def check_racing(check: Checker, org: str) -> None:
     """Re-derive data/<org>.json and its registry from the archived snapshot."""
     import datetime as dt
@@ -1856,10 +1917,9 @@ def check_racing(check: Checker, org: str) -> None:
     check.expect(snapshot_path.exists(), f"{label}: snapshot {snapshot_path.name} missing")
     snapshot = (json.loads(snapshot_path.read_text(encoding="utf-8"))
                 if snapshot_path.exists() else None)
-    check.expect(
-        feed["snapshots"] == sorted(p.stem for p in snapshot_dir.glob("*.json")),
-        f"{label}: feed.snapshots does not list the archived snapshots",
-    )
+    check.expect(feed["snapshots"] == guides_through(snapshot_dir, season),
+                 f"{label}: feed.snapshots does not list the archived snapshots")
+    check_guide_season(check, label, org, feed, snapshot_dir)
 
     # 1. Counts survive snapshot -> registry -> feed, and every hound sits
     #    under the breed header its registration prefix expects.
@@ -2312,8 +2372,10 @@ def check_cwa(check: Checker) -> None:
     feed = json.loads(feed_path.read_text(encoding="utf-8"))
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     stats = feed["stats"]
-    check.expect(feed["snapshots"] == sorted(path.stem for path in snapshot_dir.glob("*.json")),
+    check.expect(feed["snapshots"] == guides_through(snapshot_dir, feed["season"]),
                  f"{label}: feed.snapshots does not list the archived snapshots")
+    check.expect(feed["season"] <= OPEN["cwa"],
+                 f"{label}: shows {feed['season']}, but tools/season.py has {OPEN['cwa']} open")
     snapshot_path = snapshot_dir / f"{feed['guide_date']}.json"
     check.expect(snapshot_path.exists(), f"{label}: snapshot {snapshot_path.name} missing")
     if not snapshot_path.exists():
@@ -2359,7 +2421,11 @@ def check_cwa(check: Checker) -> None:
     check.expect(stats["archive_listed"] == len(archived) and stats["archive_shared_numbers"] == shared
                  and stats["list_only"] == len(list_only) and stats["whippets_current"] == len(current),
                  f"{label}: guide counts disagree")
-    check.expect(stats["raced_this_year"] == sum(w["year_last_run"] == season for w in current)
+    # A whippet whose last run is in a later year still ran this season when
+    # one of the meets the guide lists for it says so.
+    ran = [w for w in current if w["year_last_run"] == season
+           or ((w["year_last_run"] or 0) > season and any(str(meet[0])[:4] == str(season) for meet in w["meets"]))]
+    check.expect(stats["raced_this_year"] == len(ran)
                  and stats["never_raced"] == sum(bool(w["never_raced"]) for w in current),
                  f"{label}: racing this year or never raced disagrees")
     # CWA's rule: the average of the last three completed meets; grades A 15
@@ -2499,8 +2565,9 @@ def check_singles(check: Checker) -> None:
 
     snapshot_path = snapshot_dir / f"{feed['guide_date']}.json"
     check.expect(snapshot_path.exists(), f"{label}: snapshot {snapshot_path.name} missing")
-    check.expect(feed["snapshots"] == sorted(p.stem for p in snapshot_dir.glob("*.json")),
+    check.expect(feed["snapshots"] == guides_through(snapshot_dir, season),
                  f"{label}: feed.snapshots does not list the archived snapshots")
+    check_guide_season(check, label, "aok9-singles", feed, snapshot_dir)
     snapshot = (json.loads(snapshot_path.read_text(encoding="utf-8"))
                 if snapshot_path.exists() else None)
 

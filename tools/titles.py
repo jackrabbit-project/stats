@@ -20,7 +20,7 @@ its profile by reusing the same title-stripping match parse.py uses — a name
 gains titles as the season runs, so matching is on the stripped core name.
 
 Usage:
-    python tools/titles.py                # current season
+    python tools/titles.py                # the open season (tools/season.py)
     python tools/titles.py --season 2025
 """
 
@@ -39,6 +39,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from names import collapse, slugify, split_titles
+from season import notice, open_season
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "titles" / "raw"
@@ -366,9 +367,9 @@ def attach_dogs(rows: list[dict]) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", type=int, default=None,
-                        help="season year (defaults to the current year)")
+                        help="season year (default: the one open in tools/season.py)")
     args = parser.parse_args()
-    season = args.season or datetime.now(timezone.utc).year
+    season = args.season or open_season("titles")
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     html = get(URL)
@@ -388,6 +389,10 @@ def main() -> int:
         raise TitleParseError("no title rows parsed — the page layout changed")
 
     rows = [r for r in everything if r["date"].startswith(f"{season}-")]
+    newer = [r["date"] for r in everything if r["date"][:4] > str(season)]
+    if newer:
+        notice(f"titles: ASFA's page lists {len(newer)} title(s) of a later year, up to "
+               f"{max(newer)}; the pages stay on {season} until tools/season.py moves on")
     for row in rows:
         row["program"] = program_of(row)
         # The section must agree with what the title itself implies; a

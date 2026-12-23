@@ -46,6 +46,7 @@ import requests
 
 from names import collapse, slugify
 from regions import SOURCE as REGION_SOURCE, as_list as regions_as_list
+from season import open_season
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "trials" / "raw"
@@ -539,10 +540,10 @@ def summaries(trials: list[dict], months: list[str]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", type=int, default=None,
-                        help="season year (defaults to the current year)")
+                        help="season year (default: the one open in tools/season.py)")
     args = parser.parse_args()
 
-    season = args.season or datetime.now(timezone.utc).year
+    season = args.season or open_season("trials")
     yy = f"{season % 100:02d}"
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 

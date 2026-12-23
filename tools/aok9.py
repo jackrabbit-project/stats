@@ -44,7 +44,7 @@ from racing import (
     decode_or_keep, last_raced,
     derive_identity, fetch_download, fetch_text, file_raw, grade, section_header,
     load_snapshots, parse_id, rank_by, read_rows_xlsx, redate_if_label_stale,
-    sha256, slug, super_level, today, wave, write_json, write_snapshot_if_changed,
+    settle_season, sha256, slug, super_level, today, wave, write_json, write_snapshot_if_changed,
 )
 
 ORG = "aok9"
@@ -324,6 +324,12 @@ def decode_meets(meets: list[dict]) -> list[dict]:
     return decoded
 
 
+def meet_years(snapshot: dict) -> set[int | None]:
+    return {decode_or_keep(decode_aok9_meet, meet["code"])["year"]
+            for section in snapshot["sections"] for dog in section["dogs"]
+            for meet in dog["meets_breed"] + dog["meets_mixed"]}
+
+
 def derive(snapshot: dict) -> list[dict]:
     season = snapshot["season"]
     dogs: list[dict] = []
@@ -583,6 +589,7 @@ def main() -> int:
                 snapshot = redate_if_label_stale(SNAPSHOT_DIR, snapshot, args.seen or today())
             if not args.file:
                 file_raw(path, snapshot)
+            snapshot = settle_season(SNAPSHOT_DIR, snapshot, meet_years)
             write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
         except requests.RequestException as error:
             if not list(SNAPSHOT_DIR.glob("*.json")):

@@ -55,7 +55,7 @@ from racing import (
     DATA, RacingParseError, breed_display, cell_num, cell_str, decode_aok9_meet,
     decode_or_keep, derive_identity, fetch_download, file_raw, last_raced, fetch_text,
     load_snapshots, parse_id, redate_if_label_stale, section_header, sha256, slug,
-    super_level, today, write_json, write_snapshot_if_changed,
+    settle_season, super_level, today, write_json, write_snapshot_if_changed,
 )
 
 ORG = "aok9-singles"
@@ -366,6 +366,11 @@ def meet_order(meet: dict) -> tuple:
     return (meet["year"] or 0, meet["seq"] or 0, meet["date"] or "")
 
 
+def meet_years(snapshot: dict) -> set[int | None]:
+    return {decode_or_keep(decode_aok9_meet, meet["code"])["year"]
+            for section in snapshot["sections"] for dog in section["dogs"] for meet in dog["meets"]}
+
+
 def derive(snapshot: dict, sprint_rows: list[dict], sprint_sections: list[dict]) -> list[dict]:
     season = snapshot["season"]
 
@@ -667,6 +672,7 @@ def main() -> int:
                 snapshot = redate_if_label_stale(SNAPSHOT_DIR, snapshot, args.seen or today())
             if not args.file:
                 file_raw(path, snapshot)
+            snapshot = settle_season(SNAPSHOT_DIR, snapshot, meet_years)
             write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
         except (requests.RequestException, RacingParseError) as error:
             if not list(SNAPSHOT_DIR.glob("*.json")):

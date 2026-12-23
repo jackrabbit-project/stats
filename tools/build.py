@@ -21,6 +21,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from regions import REGIONS
+from season import open_season, snapshot_season
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_DIR = ROOT / "data" / "snapshots"
@@ -40,7 +41,10 @@ NAME_CORRECTIONS: dict[str, str] = {}
 
 
 def load_snapshots() -> list[dict]:
-    paths = sorted(SNAPSHOT_DIR.glob("*.json"))
+    # ASFA's page starts the new year's standings on its own day; they stay
+    # on file, out of the pages, until tools/season.py moves ASFA on.
+    paths = [path for path in sorted(SNAPSHOT_DIR.glob("*.json"))
+             if snapshot_season(path) <= open_season("asfa")]
     if not paths:
         raise SystemExit("No parsed snapshots. Run tools/parse.py first.")
     snapshots = [json.loads(path.read_text(encoding="utf-8")) for path in paths]

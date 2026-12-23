@@ -51,6 +51,7 @@ from datetime import date, datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
+from season import notice, open_season
 from racing import (
     recent_titles,
     DATA, RacingParseError, build_movement, build_owners, compact_registry,
@@ -788,8 +789,15 @@ def main() -> int:
             snapshot = parse_all(files)
             snapshot = redate_if_label_stale(SNAPSHOT_DIR, snapshot, today())
             write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
-            save_meets_run(parse_meets_run(files["meets_run.html"].decode("utf-8", "replace")),
-                           fetched, force=args.force)
+            ran = parse_meets_run(files["meets_run.html"].decode("utf-8", "replace"))
+            # The page keeps only each dog's last meet, so the first meet of a
+            # new year would take that year's dogs out of the old one's count.
+            season, latest = open_season("wra"), max(row["last_meet"] for row in ran)
+            if int(latest[:4]) > season:
+                notice(f"wra: Meets Run by Dog lists a meet of {latest}; the copy on file "
+                       f"stays while the pages show {season}")
+            else:
+                save_meets_run(ran, fetched, force=args.force)
         except requests.RequestException as error:
             if not list(SNAPSHOT_DIR.glob("*.json")):
                 print(f"Could not fetch from WRA and no snapshot exists: {error}", file=sys.stderr)
