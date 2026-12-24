@@ -1,6 +1,6 @@
 {
  "note": "ASFA clubs that are also AKC clubs: the same name in ASFA's club listing and AKC's events, or a pair listed in tools/same_clubs.py. Built by tools/same_clubs.py.",
- "akc_collected": "2026-12-20",
+ "akc_collected": "2026-12-24",
  "club_url": "https://www.apps.akc.org/club-search/#/details?id={id}",
  "clubs": {
   "afghan-hound-club-of-america": {
