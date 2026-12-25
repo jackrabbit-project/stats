@@ -82,6 +82,10 @@ HEADERS = [
     "ORC/SORC", "OC/DNF", "DQ", "", "", "", "", "S",
 ]
 MEET_SLOTS = ((13, 14, 15, 16), (17, 18, 19, 20), (21, 22, 23, 24))   # code, place, points, flag
+# A whippet still waiting for its NOTRA number is listed as PEND (December 23,
+# 2026: Flyck, Hildidan's Flyck of Slick Magic). It keeps the label as its id,
+# numbered PEND-2, PEND-3 in sheet order, as the Other Breeds reader does.
+PENDING = "PEND"
 KNOWN_NOTES = ("HIGHLIGHTED DOGS ARE RESTRICTED", "TAB TO COLUMN AA")
 
 # Rules, February 2025: 5.3 ORC at 15 points; 4.2.2 four-program grade bands.
@@ -267,9 +271,15 @@ def parse_workbook(path: Path, guide_date: date, date_source: str,
 
     dogs: list[dict] = []
     index = 1
-    while index < len(rows) and isinstance(rows[index][2], float):
+    pending = 0
+    while index < len(rows) and (isinstance(rows[index][2], float)
+                                 or _text(rows[index][2]).upper() == PENDING):
         row = rows[index] + [None] * (len(HEADERS) - len(rows[index]))
-        nrn = int(row[2])
+        if isinstance(row[2], float):
+            nrn, dog_id = int(row[2]), str(int(row[2]))
+        else:
+            pending += 1
+            nrn, dog_id = None, PENDING if pending == 1 else f"{PENDING}-{pending}"
         meets = []
         for code_col, place_col, points_col, flag_col in MEET_SLOTS:
             code = _text(row[code_col]).upper()
@@ -285,7 +295,7 @@ def parse_workbook(path: Path, guide_date: date, date_source: str,
         wave_cell = row[12]
         rating = _number(row[0]) if not isinstance(row[0], str) or row[0].strip() else None
         dogs.append({
-            "id": str(nrn),
+            "id": dog_id,
             "nrn": nrn,
             "rating": int(rating) if rating is not None else None,
             "grade": _text(row[1]) or None,
@@ -304,6 +314,7 @@ def parse_workbook(path: Path, guide_date: date, date_source: str,
             "faults_raw": _text(row[26]),
             "dq_raw": _text(row[27]),
             "prefix": "W",
+            **({"unnumbered": True} if nrn is None else {}),
         })
         index += 1
     last_dog_row = index - 1
@@ -486,7 +497,7 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
     stats = {
         "hounds_registry": len(dogs),
         "hounds_duplicate_numbers": 0,
-        "hounds_unnumbered": 0,
+        "hounds_unnumbered": sum(bool(dog.get("unnumbered")) for dog in dogs),
         "hounds_dropped": 0,
         "hounds_active": len(active),
         "hounds_ytd": sum((dog["ytd"] or 0) > 0 for dog in dogs),
@@ -518,6 +529,8 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
 
     def compact(dog: dict) -> dict:
         row = {field: dog.get(field) for field in feed_fields}
+        if dog.get("unnumbered"):
+            row["unnumbered"] = True
         if not dog["wave_matches"] and dog["wave"] is not None:
             row["wave_computed"] = dog["wave_computed"]
         row["meets"] = pack_meets(dog)
@@ -557,6 +570,8 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
             "ORC at 15 ORC points (5.3). The SORC (5.4: 50 National points for a "
             "dog, 30 for a bitch) comes from the recorder's title record, since "
             "the guide prints no sex; levels beyond SORC are not recorded.",
+            "A PEND row is a whippet without a NOTRA number yet; it keeps that "
+            "label as its id, numbered -2, -3 in sheet order.",
         ],
     }
     dogs.sort(key=lambda dog: (dog["call_name"], dog["id"]))

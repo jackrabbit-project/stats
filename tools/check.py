@@ -1713,7 +1713,8 @@ RACING = {
         "grades": {"field": "grade", "bands": [(15.2, "A"), (11, "B"), (7.6, "C")], "floor": "D",
                    "min_share": 0.99, "round": 2, "ungraded_max": 2},
         "expected_sections": None,
-        "id_pattern": r"^\d+$",
+        # PEND: a whippet waiting for its number (December 23, 2026 guide).
+        "id_pattern": r"^(\d+|PEND(-\d+)?)$",
         "undecoded_share": 0.03,
         "earliest_year": 2010,
     },
