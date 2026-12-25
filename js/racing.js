@@ -331,7 +331,9 @@ const ORGS = {
       '<strong>Other breeds have pages of their own.</strong> NOTRA\'s Other-Breed (OB) guide covers every other sighthound breed; its standings are under NOTRA OB racing.',
       'notra.html', 'NOTRA OB racing', 'amber'),
     dogNote: (dog) => (dog.restricted ? 'Restricted from entry under rule 6.2, as the guide marks it.' : ''),
-    intro: (feed) => `${feed.season} standings from NOTRA's Whippet grading guide ${guideDate(feed)}, as published by
+    intro: (feed) => `${feed.season} standings from NOTRA's Whippet grading guide ${guideDate(feed)}, ${feed.posted_in
+          ? `which NOTRA posted in ${esc(feed.posted_in.replace(/^NOTRA's /, 'its '))} rather than on`
+          : 'as published by'}
         <a href="${esc(feed.site_url)}" class="lnk" target="_blank" rel="noopener noreferrer">notra.org</a>.`,
     kennelNote: 'The guide prints a surname and nothing else, so a kennel here is a surname: two Joneses share a line. A co-owned whippet counts for every surname on its row.',
     rules: 'NOTRA Rules, February 2025',
@@ -1670,8 +1672,8 @@ const ABOUT = {
         <a href="${esc(feed.rules_url)}" class="lnk" target="_blank" rel="noopener noreferrer">NOTRA Rules</a>
         (February 2025). ${feed.guide_date_source === 'page'
           ? 'The guide\'s date is read from the "Current as of" note beside its link.'
-          : `notra.org did not carry the guide of ${formatDate(feed.guide_date)}; the site read
-        NOTRA's workbook directly, and its date is the one typed in the workbook's header.`}
+          : `The guide of ${formatDate(feed.guide_date)}${feed.posted_in ? `, posted in ${esc(feed.posted_in)},` : ''}
+        is dated by the date typed in the workbook's header.`}
       </p>
       <ul class="text-sm leading-relaxed list-disc pl-5 mt-2 space-y-1">
         <li><strong>Standings</strong> rank the guide's Curr NORC column, this year's National points.</li>

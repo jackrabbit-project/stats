@@ -31,6 +31,7 @@ Usage:
     python tools/notra_whippets.py                    # fetch, archive if changed, rebuild
     python tools/notra_whippets.py --force            # archive even if unchanged
     python tools/notra_whippets.py --file PATH --date YYYY-MM-DD
+    python tools/notra_whippets.py --file PATH --posted-in "NOTRA's Facebook group"
     python tools/notra_whippets.py --offline          # rebuild from the snapshots alone
 """
 
@@ -551,6 +552,9 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
         "rules_url": RULES_URL,
         "snapshots": [snap["guide_date"] for snap in snapshots],
         "active_since": f"{season - 1}-01-01",
+        # A guide NOTRA posted somewhere other than notra.org (December 23,
+        # 2026: its Facebook group), as the pages should say it.
+        "posted_in": current.get("posted_in"),
         "stats": stats,
         "sections": sections,
         "dogs": [compact(dog) for dog in active],
@@ -595,6 +599,8 @@ def main() -> int:
     parser.add_argument("--date", type=date.fromisoformat, help="the guide's date")
     parser.add_argument("--offline", action="store_true",
                         help="rebuild the feed from archived snapshots without fetching")
+    parser.add_argument("--posted-in",
+                        help="with --file: where NOTRA posted the workbook, as the site should say it")
     parser.add_argument("--seen", type=lambda text: date.fromisoformat(text).isoformat(),
                         help="the day a changed guide under an unmoved label was first seen")
     args = parser.parse_args()
@@ -619,6 +625,8 @@ def main() -> int:
             if typed and label and typed != label:
                 print(f"Note: the page label says {label} but the workbook's header reads {typed}.")
             snapshot = parse_workbook(path, guide_date, source, source_url)
+            if args.file and args.posted_in:
+                snapshot["posted_in"] = args.posted_in
             if source != "cli":
                 snapshot = redate_if_label_stale(SNAPSHOT_DIR, snapshot, args.seen or today())
             if not args.file:
