@@ -1668,7 +1668,10 @@ const ABOUT = {
         meets, and their title, off-course, did-not-finish and disqualification records. A key
         below the whippets dates each meet code. The arithmetic follows the
         <a href="${esc(feed.rules_url)}" class="lnk" target="_blank" rel="noopener noreferrer">NOTRA Rules</a>
-        (February 2025). The guide's date is read from the "Current as of" note beside its link.
+        (February 2025). ${feed.guide_date_source === 'page'
+          ? 'The guide\'s date is read from the "Current as of" note beside its link.'
+          : `notra.org did not carry the guide of ${formatDate(feed.guide_date)}; the site read
+        NOTRA's workbook directly, and its date is the one typed in the workbook's header.`}
       </p>
       <ul class="text-sm leading-relaxed list-disc pl-5 mt-2 space-y-1">
         <li><strong>Standings</strong> rank the guide's Curr NORC column, this year's National points.</li>
