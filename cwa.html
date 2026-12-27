@@ -69,7 +69,10 @@
       const hc = feed.standings.high_combined;
       const chartNote = (chart) => {
         const when = cwaAsOf(chart.as_of, feed.fetched, chart.final);
-        return `${when[0].toUpperCase()}${when.slice(1)}${chart.meets ? `, after ${chart.meets} race meets` : ''}; ties share a place.`;
+        // CWA's final 2026 racing chart gives tied whippets places of their own.
+        const apart = chart.rows.some((row, i) => i && row.points === chart.rows[i - 1].points && row.place !== chart.rows[i - 1].place);
+        return `${when[0].toUpperCase()}${when.slice(1)}${chart.meets ? `, after ${chart.meets} race meets` : ''}; ${
+          apart ? 'places as CWA numbers them, ties included' : 'ties share a place'}.`;
       };
       const CWA_BANDS = [[5, 'C'], [10, 'B'], [15, 'A']];
       const bandOf = (avg) => (avg == null ? null : avg >= 15 ? 'A' : avg >= 10 ? 'B' : avg >= 5 ? 'C' : 'D');

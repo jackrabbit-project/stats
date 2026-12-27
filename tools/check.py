@@ -2519,8 +2519,10 @@ def check_cwa(check: Checker) -> None:
                      f"{label}: {kind} rows differ from the snapshot")
         points = [row["points"] for row in rows]
         check.expect(points == sorted(points, reverse=True), f"{label}: {kind} is not in points order")
-        check.expect([row["place"] for row in rows] == _competition_places(points),
-                     f"{label}: {kind} places break CWA's tie rule")
+        # Ties share a place, or the chart numbers its rows straight down, as
+        # CWA's final 2026 racing standings do. Either is shown as printed.
+        check.expect([row["place"] for row in rows] in (_competition_places(points), list(range(1, len(rows) + 1))),
+                     f"{label}: {kind} places neither share ties nor number the rows straight down")
         check.expect(chart["as_of"] == kept["as_of"] and chart["as_of"] <= feed["guide_date"]
                      and chart["as_of"].startswith(str(season)),
                      f"{label}: {kind} date {chart['as_of']} is off")
