@@ -1286,6 +1286,26 @@ ol.rb-l { list-style: decimal; }
 }
 .map-state:hover { border-color: rgb(var(--ink-muted)); }
 
+/* The two questions the map answers, over it: the one showing is filled in
+   and carries the map's colour along its edge. */
+.map-asks { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; }
+@media (min-width: 640px) { .map-asks { grid-template-columns: 1fr 1fr; gap: 0.75rem; } }
+.map-ask {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border: 1px solid rgb(var(--line));
+  border-left: 4px solid rgb(var(--line));
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+}
+.map-ask strong { display: block; font-weight: 600; }
+.map-ask-sub { display: block; font-size: 0.8125rem; color: rgb(var(--ink-muted)); }
+.map-ask:hover { border-color: rgb(var(--ink-muted)); }
+.map-ask[aria-pressed='true'] { background: rgb(var(--panel)); border-color: var(--pin); }
+
 /* The AKC tag beside an ASFA club that is also an AKC club. */
 .akc-tag {
   display: inline-flex;

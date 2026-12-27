@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme.js?v=20260823"></script>
-  <link rel="stylesheet" href="css/app.css?v=20261227a">
+  <link rel="stylesheet" href="css/app.css?v=20261227b">
   <link rel="icon" href="assets/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
@@ -64,7 +64,7 @@
 
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261227a"></script>
+  <script src="js/app.js?v=20261227b"></script>
   <script src="js/racing.js?v=20261225a"></script>
   <script>
     pageHub(({ asfa, lgra, aok9, trials, singles, notra, wra, notraWhippets, cwa }) => {
@@ -325,13 +325,13 @@
 
         if (!rows.length) return;
         rows.sort((a, b) => b.date.localeCompare(a.date));
-        // The breed map, announced while its 2026 season is on show.
+        // The maps' second question, announced while its 2026 season is on show.
         const mapNews = trials && trials.season === 2026 && new Date().toISOString().slice(0, 10) < '2027-03-01' ? `
           <div class="mb-4 border border-asfa-border bg-asfa-bg2 px-4 py-3">
-            <p class="font-semibold text-asfa-text"><span class="badge badge-new mr-2 align-middle">${icon('star')} New</span>Where will you find the most competition?</p>
-            <p class="text-sm text-asfa-text/80 mt-1">The ${trials.season} breed map will help. Pick yours to see where it runs most:
-              <a href="trials.html#map" class="lnk font-semibold whitespace-nowrap">ASFA trials map</a> or
-              <a href="akc.html#map" class="lnk font-semibold whitespace-nowrap">AKC trials map</a>.</p>
+            <p class="font-semibold text-asfa-text"><span class="badge badge-new mr-2 align-middle">${icon('star')} New</span>Where are the trials, and where will you find the most competition?</p>
+            <p class="text-sm text-asfa-text/80 mt-1">One map answers both. See every trial held in ${trials.season}, or pick your breed to see
+              where it runs most: <a href="trials.html#map" class="lnk font-semibold whitespace-nowrap">ASFA map</a> or
+              <a href="akc.html#map" class="lnk font-semibold whitespace-nowrap">AKC map</a>.</p>
           </div>` : '';
         box.innerHTML = `
           <h2 id="latest-title" class="card-title">${icon('sparkle')}What's new</h2>${mapNews}

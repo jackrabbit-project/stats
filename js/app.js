@@ -408,28 +408,59 @@ const STATE_NAMES = {
   NS: 'Nova Scotia', ON: 'Ontario', QC: 'Quebec', SK: 'Saskatchewan',
 };
 
-/** The breed picker over a page's town map: the line under it says where the
-    breed runs most, the map draws it alone, and a table lists its states.
-    The pick travels in the address (?mapbreed=Basenji#map) to share.
+/** The two questions a page's town map answers, as two buttons over it:
+    where everything was held (how the map opens) and where one breed runs
+    most, which brings out the breed menu. */
+function mapQuestions(noun) {
+  const button = (mode, glyph, question, answer) => `
+    <button type="button" class="map-ask" data-ask="${mode}" aria-pressed="${mode === 'held'}">
+      ${icon(glyph)}<span><strong>${question}</strong><span class="map-ask-sub">${answer}</span></span></button>`;
+  return `
+    <div class="map-asks" role="group" aria-label="What the map shows">
+      ${button('held', 'mapPin', `Where are the ${noun}s?`, `Every ${noun} held, all breeds`)}
+      ${button('breed', 'dog', 'Where does my breed run most?', 'Pick a breed, find the competition')}
+    </div>
+    <div class="flex flex-wrap items-end gap-x-5 gap-y-2 mb-3">
+      <label id="map-breed-pick" class="block hidden">
+        <span class="text-xs font-semibold text-asfa-text/60 uppercase tracking-wide">Breed</span>
+        <select id="map-breed" class="mt-1 w-full select"></select>
+      </label>
+      <p id="map-line" class="flex-1 min-w-[16rem] text-sm text-asfa-text/80" aria-live="polite"></p>
+    </div>`;
+}
+
+/** The breed the map is showing alone, or '' while it shows everything:
+    what the page's own address and section links carry. */
+function mapBreed() {
+  const breed = document.querySelector('.map-ask[data-ask="breed"]');
+  return breed && breed.getAttribute('aria-pressed') === 'true' ? document.getElementById('map-breed').value : '';
+}
+
+/** Wires mapQuestions() to a page's town map. With a breed picked, the line
+    says where it runs most, the map draws it alone, and a table lists its
+    states; the pick travels in the address (?mapbreed=Basenji#map) to share.
     groups is [[label, [names]]] for the menu; measure what the counts are
-    called; note(breed) a line under the table; other the same map on the
-    counterpart page. */
-function breedMap(map, events, { groups, measure, noun, color, all, note, other }) {
+    called; held the line for the whole map; note(breed) a line under the
+    table; other the same map on the counterpart page. */
+function breedMap(map, events, { groups, measure, noun, color, held, note, other }) {
   const select = document.getElementById('map-breed');
-  const line = document.getElementById('map-breed-line');
+  const line = document.getElementById('map-line');
   const box = document.getElementById('map-breed-states');
+  const asks = [...document.querySelectorAll('.map-ask')];
+  const PICK = `Pick a breed to see where it drew the most ${measure[1]}.`;
+  let mode = 'held';
   const n = (v) => Number(v).toLocaleString('en-US');
   const avg = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const plural = (k, [one, many]) => `${n(k)} ${k === 1 ? one : many}`;
   const SHOWN = 10;
   const sort = { key: 'entries', dir: -1 };
   let expanded = false;
-  select.innerHTML = `<option value="">All breeds</option>${groups.map(([label, names]) =>
+  select.innerHTML = `<option value="">Pick a breed…</option>${groups.map(([label, names]) =>
     `<optgroup label="${esc(label)}">${names.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join('')}</optgroup>`).join('')}`;
 
   function paint() {
-    const breed = select.value;
-    if (!breed) { line.textContent = all; box.innerHTML = ''; return; }
+    const breed = mode === 'breed' ? select.value : '';
+    if (!breed) { line.textContent = mode === 'breed' ? PICK : held; box.innerHTML = ''; return; }
     const groupsByState = new Map();
     events.forEach((e) => {
       const count = e.breeds && e.breeds[breed];
@@ -481,22 +512,26 @@ function breedMap(map, events, { groups, measure, noun, color, all, note, other 
     scheduleFitTables();
   }
 
-  select.addEventListener('change', () => {
-    expanded = false;
-    const q = new URLSearchParams(location.search);
-    if (select.value) q.set('mapbreed', select.value); else q.delete('mapbreed');
-    history.replaceState(null, '', `${q.size ? `?${q}` : location.pathname}${location.hash}`);
+  function ask(next) {
+    mode = next;
+    asks.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.ask === mode)));
+    document.getElementById('map-breed-pick').classList.toggle('hidden', mode !== 'breed');
     paint();
-    map.show(select.value, measure);
-  });
-  const asked = param('mapbreed');
-  if (asked && [...select.options].some((option) => option.value === asked)) {
-    select.value = asked;
-    map.show(asked, measure);
+    map.show(mapBreed(), mapBreed() ? measure : ['entry', 'entries']);
   }
-  paint();
-  // An older link, or a breed this page has none of: all breeds, and say so.
-  if (asked && !select.value) line.textContent = `That breed has no ${measure[1]} here this season. ${all}`;
+  function address() {
+    const q = new URLSearchParams(location.search);
+    if (mapBreed()) q.set('mapbreed', mapBreed()); else q.delete('mapbreed');
+    history.replaceState(null, '', `${q.size ? `?${q}` : location.pathname}${location.hash}`);
+  }
+  asks.forEach((button) => button.addEventListener('click', () => { ask(button.dataset.ask); address(); }));
+  select.addEventListener('change', () => { expanded = false; ask('breed'); address(); });
+
+  const asked = param('mapbreed');
+  if (asked && [...select.options].some((option) => option.value === asked)) select.value = asked;
+  ask(asked ? 'breed' : 'held');
+  // An older link, or a breed this page has none of.
+  if (asked && !select.value) line.textContent = `That breed has no ${measure[1]} here this season. ${PICK}`;
 }
 
 /* ---------------------------------------------------------------- utilities */
