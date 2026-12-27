@@ -133,6 +133,8 @@ jobs:
           python tools/places.py
           python tools/same_clubs.py
           python tools/events.py
+          # The nationals the breed maps leave out, from the three files above.
+          python tools/nationals.py
           python tools/build.py
           python tools/titles.py
           python tools/check.py --skip wra,notra-whippets,cwa

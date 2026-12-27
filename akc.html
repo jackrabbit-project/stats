@@ -30,15 +30,15 @@
   <main id="main" class="flex-1 max-w-6xl mx-auto w-full px-4 py-6 space-y-6"></main>
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261227c"></script>
+  <script src="js/app.js?v=20261227d"></script>
   <script>
     /* One page of event-level counts, apart from the programs: every AKC
        lure coursing event this year with the entries it drew, from a
        collection made from AKC's Event Search. Rendered from
        data/akc.json; the AKC event pages are plain links. */
-    pageFeed('akc.html', 'akc', 'data/akc.json', render);
+    pageFeed('akc.html', 'akc', 'data/akc.json', (feed) => loadNationals().then((nationals) => render(feed, nationals)));
 
-    function render(feed) {
+    function render(feed, nationals) {
       const main = document.getElementById('main');
       const { stats, period, events } = feed;
       const n = (v) => (v == null ? '—' : Number(v).toLocaleString('en-US'));
@@ -326,7 +326,8 @@
       const held = events.map((e) => ({
         town: e.city, state: e.state, club: e.club, clubHtml: clubLink(e.club, e.club_id), date: e.date, href: e.url,
         entries: e.results_posted ? e.entries : null,
-        note: !e.results_posted ? 'results not posted' : (e.entries == null ? 'tests only' : null), breeds: e.by_breed,
+        note: !e.results_posted ? 'results not posted' : (e.entries == null ? 'tests only' : null),
+        ...splitNationals(e.by_breed, nationals.akc[e.event_number]),
       }));
       const unsplit = stats.trials_not_by_breed;
       const waiting = stats.events - stats.with_results;
@@ -335,6 +336,7 @@
         groups: [['Breeds', (breedTable || []).map((b) => b.breed).sort()]],
         measure: ['starter', 'starters'], noun: ['trial', 'trials'], color: 'text-asfa-akc',
         held: `All ${n(stats.events)} AKC lure coursing events held in ${feed.season}, through ${formatDate(period.end)}, sized by entries, Singles included.`,
+        left: 'nationals',
         note: (breed) => `Where the trials were held, not where the hounds live; a hound that ran two trials counts twice.
           Trials is how many had at least one ${esc(breed)}; Avg is starters per such trial. Not counted: Singles, which AKC does
           not split by breed${unsplit ? `; ${unsplit} trial${unsplit === 1 ? '' : 's'} AKC posted without a breed breakdown` : ''}${

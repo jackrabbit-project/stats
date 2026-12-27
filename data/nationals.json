@@ -1,0 +1,176 @@
+{
+  "season": 2026,
+  "note": "Trials the breed maps leave out so that nationals do not skew the averages: 'is' names a national, 'with' the national a trial was held alongside; breeds null means every breed. Built by tools/nationals.py.",
+  "asfa": {
+    "2026-04-11|american-whippet-club-inc": {
+      "date": "2026-04-11",
+      "club": "American Whippet Club, Inc.",
+      "is": "Whippet national",
+      "breeds": null
+    },
+    "2026-05-09|borzoi-club-of-america": {
+      "date": "2026-05-09",
+      "club": "Borzoi Club of America",
+      "is": "Borzoi national",
+      "breeds": null
+    },
+    "2026-05-10|scottish-deerhound-club-of-america": {
+      "date": "2026-05-10",
+      "club": "Scottish Deerhound Club of America",
+      "is": "Scottish Deerhound national",
+      "breeds": null
+    },
+    "2026-05-21|irish-wolfhound-club-of-america": {
+      "date": "2026-05-21",
+      "club": "Irish Wolfhound Club of America",
+      "is": "Irish Wolfhound national",
+      "breeds": null
+    },
+    "2026-09-07|ibizan-hound-club-of-the-united-states": {
+      "date": "2026-09-07",
+      "club": "Ibizan Hound Club of the United States",
+      "is": "Ibizan Hound national",
+      "breeds": null
+    },
+    "2026-09-27|international-silken-windhound-society": {
+      "date": "2026-09-27",
+      "club": "International Silken Windhound Society",
+      "is": "Silken Windhound national",
+      "breeds": null
+    },
+    "2026-10-04|basenji-club-of-america-inc": {
+      "date": "2026-10-04",
+      "club": "Basenji Club of America, Inc.",
+      "is": "Basenji national",
+      "breeds": null
+    },
+    "2026-10-17|heartland-coursing-association": {
+      "date": "2026-10-17",
+      "club": "Heartland Coursing Association",
+      "with": "Rhodesian Ridgeback national",
+      "breeds": [
+        "Rhodesian Ridgeback"
+      ]
+    },
+    "2026-10-18|heartland-coursing-association": {
+      "date": "2026-10-18",
+      "club": "Heartland Coursing Association",
+      "with": "Rhodesian Ridgeback national",
+      "breeds": [
+        "Rhodesian Ridgeback"
+      ]
+    },
+    "2026-10-21|afghan-hound-club-of-america": {
+      "date": "2026-10-21",
+      "club": "Afghan Hound Club of America",
+      "is": "Afghan Hound national",
+      "breeds": null
+    },
+    "2026-10-24|international-invitational": {
+      "date": "2026-10-24",
+      "club": "International Invitational",
+      "is": "ASFA II",
+      "breeds": null
+    },
+    "2026-10-25|international-invitational": {
+      "date": "2026-10-25",
+      "club": "International Invitational",
+      "is": "ASFA II",
+      "breeds": null
+    }
+  },
+  "akc": {
+    "2026074707": {
+      "date": "2026-04-12",
+      "club": "American Whippet Club, Inc.",
+      "is": "Whippet national",
+      "breeds": null
+    },
+    "2026135815": {
+      "date": "2026-05-09",
+      "club": "Scottish Deerhound Club of America, Inc.",
+      "is": "Scottish Deerhound national",
+      "breeds": null
+    },
+    "2026116701": {
+      "date": "2026-05-10",
+      "club": "Borzoi Club of America, Inc.",
+      "is": "Borzoi national",
+      "breeds": null
+    },
+    "2026116702": {
+      "date": "2026-05-10",
+      "club": "Borzoi Club of America, Inc.",
+      "is": "Borzoi national",
+      "breeds": null
+    },
+    "2026192511": {
+      "date": "2026-05-17",
+      "club": "Greyhound Club of America",
+      "is": "Greyhound national",
+      "breeds": null
+    },
+    "2026271222": {
+      "date": "2026-05-17",
+      "club": "Utah Sighthound Racing and Coursing Club",
+      "with": "Greyhound national",
+      "breeds": [
+        "Greyhound"
+      ]
+    },
+    "2026283602": {
+      "date": "2026-07-12",
+      "club": "Pharaoh Hound Club of America",
+      "is": "Pharaoh Hound national",
+      "breeds": null
+    },
+    "2026291609": {
+      "date": "2026-09-07",
+      "club": "Ibizan Hound Club of the United States",
+      "is": "Ibizan Hound national",
+      "breeds": null
+    },
+    "2026000709": {
+      "date": "2026-10-04",
+      "club": "Basenji Club of America, Inc.",
+      "is": "Basenji national",
+      "breeds": null
+    },
+    "2026194507": {
+      "date": "2026-10-17",
+      "club": "Rhodesian Ridgeback Club of the United States, Inc.",
+      "is": "Rhodesian Ridgeback national",
+      "breeds": null
+    },
+    "2026169301": {
+      "date": "2026-10-21",
+      "club": "Afghan Hound Club of America, Inc.",
+      "is": "Afghan Hound national",
+      "breeds": null
+    },
+    "2026169302": {
+      "date": "2026-10-21",
+      "club": "Afghan Hound Club of America, Inc.",
+      "is": "Afghan Hound national",
+      "breeds": null
+    },
+    "2026295417": {
+      "date": "2026-12-04",
+      "club": "Trinity Valley Rhodesian Ridgeback Club of Texas",
+      "with": "AKC National",
+      "breeds": null
+    },
+    "2026717521": {
+      "date": "2026-12-05",
+      "club": "Oklahoma Racing and Coursing Association",
+      "with": "AKC National",
+      "breeds": null
+    },
+    "2026559401": {
+      "date": "2026-12-06",
+      "club": "AKC Lure Coursing National",
+      "is": "AKC National",
+      "breeds": null
+    }
+  }
+}

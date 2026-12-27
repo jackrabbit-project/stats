@@ -458,6 +458,7 @@ def main() -> int:
     check_akc(check)
     check_places(check)
     check_same_clubs(check)
+    check_nationals(check)
     check_titles(check)
     for org in RACING:
         if org not in skip:
@@ -1123,6 +1124,43 @@ def check_same_clubs(check: Checker) -> None:
         check.expect((club["how"] == "same name" and same_name(club["asfa"]) == same_name(club["akc"]))
                      or (club["how"] == "listed" and SAME_CLUBS.get(club["asfa"]) == club["akc"]),
                      f"asfa-akc-clubs.json: {club['asfa']} -> {club['akc']} is neither the same name nor listed")
+
+
+def check_nationals(check: Checker) -> None:
+    """data/nationals.json, the trials the breed maps leave out: rebuilt from
+    the current data, and checked against the feeds by another route: every
+    held national on ASFA's schedule, the II and the AKC National are on it,
+    each AKC event listed by hand is that club's, and nothing else is."""
+    from nationals import AKC_NATIONALS, build
+
+    path = ROOT / "data" / "nationals.json"
+    if not path.exists():
+        check.expect(False, "data/nationals.json missing - run tools/nationals.py")
+        return
+    left = json.loads(path.read_text(encoding="utf-8"))
+    check.expect(left == build(), "nationals.json is not what tools/nationals.py builds from the current data")
+    trials = json.loads((ROOT / "data" / "trials.json").read_text(encoding="utf-8"))
+    events = {e["event_number"]: e for e in json.loads((ROOT / "data" / "akc.json").read_text(encoding="utf-8"))["events"]}
+    held = {f"{t['date']}|{t['club_slug']}": t for t in trials["trials"]}
+    check.expect(len(held) == len(trials["trials"]), "nationals: two ASFA trials share a date and club, so the map cannot tell them apart")
+    check.expect(set(left["asfa"]) <= set(held) and set(left["akc"]) <= set(events), "nationals.json names a trial the feeds do not have")
+    for e in json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]:
+        if e["national"] and not e["cancelled"]:
+            for key, t in held.items():
+                if t["date"] == e["start"] and t["club"] == e["club"]:
+                    check.expect(bool(left["asfa"].get(key, {}).get("is")), f"nationals: {t['date']} {t['club']} is counted, ASFA's schedule marks it a national")
+    for key, t in held.items():
+        entry = left["asfa"].get(key)
+        if re.search(r"international invitational|national specialty", f"{t['club_raw']} {t['note']}", re.I):
+            check.expect(bool(entry and entry.get("is")), f"nationals: {t['date']} {t['club']} ({t['note']}) is counted in the breed maps")
+        check.expect(entry is None or bool(entry.get("is")) != bool(entry.get("with")), f"nationals: {key} is neither a national nor beside one")
+    for number, e in events.items():
+        if e["club"] == "AKC Lure Coursing National":
+            check.expect(left["akc"].get(number, {}).get("is") == "AKC National", f"nationals: the AKC National {number} is counted")
+    for number, (breed, club, _source) in AKC_NATIONALS.items():
+        if number in events:
+            check.expect(events[number]["club"] == club and (events[number]["scope"] or "").startswith(breed),
+                         f"nationals: AKC {number} is {events[number]['club']} ({events[number]['scope']}), not {club}'s {breed} national")
 
 
 def check_akc(check: Checker) -> None:

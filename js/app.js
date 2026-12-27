@@ -210,6 +210,22 @@ function loadSameClubs() {
   return sameClubsPromise;
 }
 
+/** The trials the breed maps leave out (tools/nationals.py): nationals, the
+    ASFA II, the AKC National and trials held alongside them, which would
+    make a state's average look like more than its regular competition. */
+function loadNationals() {
+  return loadJson('data/nationals.json');
+}
+
+/** One event's breeds for the maps, split by its entry in that list (if it
+    has one) into the counts that stand and those set aside. */
+function splitNationals(byBreed, left) {
+  if (!left || !byBreed) return { breeds: byBreed };
+  const out = (breed) => !left.breeds || left.breeds.includes(breed);
+  const pick = (test) => Object.fromEntries(Object.entries(byBreed).filter(([breed]) => test(breed)));
+  return { breeds: pick((breed) => !out(breed)), aside: pick(out), asideAs: left.is ? `the ${left.is}` : `trials held with the ${left.with}` };
+}
+
 /** The small AKC tag beside an ASFA club that is also an AKC club: its page
     in AKC's club directory, in a new tab. The ASFA name stays as printed. */
 function akcClubTag(same, slug, name) {
@@ -261,8 +277,9 @@ function loadMapKit() {
     ("not posted") when there is no count. The buttons under the map zoom to
     a state, the way in for keyboard users; the tables carry the same
     events as text. Drawn when the map comes near the screen. An event may
-    also carry its breeds ({ breed: count }): show(breed, words) on the
-    returned map then draws that breed alone, and show('') everything. */
+    also carry its breeds ({ breed: count }, nationals set aside by
+    splitNationals()): show(breed, words) on the returned map then draws that
+    breed alone, and show('') everything. */
 function townMap(box, statesBox, events, { color, noun }) {
   let picked = '';
   let words = ['entry', 'entries'];
@@ -441,10 +458,10 @@ function mapBreed() {
     says where it runs most, the map draws it alone, and a table lists its
     states; the pick travels in the address (?mapbreed=Basenji#map) to share.
     groups is [[label, [names]]] for the menu; measure what the counts are
-    called; held the line for the whole map; note(breed) a line under the
-    table; other the counterpart page's map, a small link by this one that
+    called; held the line for the whole map; left what the breed counts
+    leave out; note(breed) a line under the table, after the list of it; other the counterpart page's map, a small link by this one that
     takes the picked breed along. */
-function breedMap(map, events, { groups, measure, noun, color, held, note, other }) {
+function breedMap(map, events, { groups, measure, noun, color, held, left, note, other }) {
   const select = document.getElementById('map-breed');
   const line = document.getElementById('map-line');
   const box = document.getElementById('map-breed-states');
@@ -455,12 +472,21 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
   let mode = 'held';
   const n = (v) => Number(v).toLocaleString('en-US');
   const avg = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const plural = (k, [one, many]) => `${n(k)} ${k === 1 ? one : many}`;
   const SHOWN = 10;
   const sort = { key: 'entries', dir: -1 };
   let expanded = false;
   select.innerHTML = `<option value="">Pick a breed…</option>${groups.map(([label, names]) =>
     `<optgroup label="${esc(label)}">${names.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join('')}</optgroup>`).join('')}`;
+
+  /** The nationals set aside for a breed, each with its date and count. */
+  function leftOut(breed) {
+    const kinds = new Map();
+    events.filter((e) => e.aside && e.aside[breed]).sort((a, b) => a.date.localeCompare(b.date)).forEach((e) => {
+      const day = new Date(`${e.date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      kinds.set(e.asideAs, [...(kinds.get(e.asideAs) || []), `${day} (${n(e.aside[breed])})`]);
+    });
+    return [...kinds].map(([kind, days]) => `${esc(kind)}, ${days.join(', ')}`).join('; ');
+  }
 
   function paint() {
     const breed = mode === 'breed' ? select.value : '';
@@ -476,6 +502,13 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
       groupsByState.set(e.state, row);
     });
     const rows = [...groupsByState.values()];
+    const aside = leftOut(breed);
+    const asideNote = aside ? `Left out, so nationals don't skew the averages: ${aside}. ` : '';
+    if (!rows.length) {
+      line.innerHTML = `<strong>${esc(breed)}</strong>: no ${measure[1]} this season outside the nationals.`;
+      box.innerHTML = `<p class="text-xs text-asfa-text/55">${asideNote}</p>`;
+      return;
+    }
     rows.forEach((row) => { row.average = row.entries / row.trials; row.name = STATE_NAMES[row.state] || row.state; });
     const total = rows.reduce((sum, row) => sum + row.entries, 0);
     const best = Math.max(...rows.map((row) => row.entries));
@@ -484,7 +517,7 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
     // trial is named too, among states with enough trials to average.
     const steady = rows.filter((row) => row.trials >= 3).sort((a, b) => b.average - a.average);
     line.innerHTML = `<strong>${esc(breed)}</strong>: most ${measure[1]} in <strong>${top.map(esc).join(' and ')}</strong>,
-      ${n(best)}${top.length > 1 ? ' each' : ''} of ${n(total)} this season.${steady.length > 1
+      ${n(best)}${top.length > 1 ? ' each' : ''} of ${n(total)} this season${aside ? `, ${left} left out` : ''}.${steady.length > 1
         ? ` Best average turnout, among states with 3 or more ${noun[1]}: <strong>${esc(steady[0].name)}</strong>, ${avg(steady[0].average)} a ${noun[0]}.` : ''}`;
     const columns = [
       ['name', 'State', '', 1], ['trials', noun[1][0].toUpperCase() + noun[1].slice(1), 'num', -1],
@@ -505,7 +538,7 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
           </tr>`).join('')}
         </tbody>
       </table></div>
-      <p class="text-xs text-asfa-text/55 mt-3">${note(breed)}</p>
+      <p class="text-xs text-asfa-text/55 mt-3">${asideNote}${note(breed)}</p>
       ${rows.length > SHOWN
         ? `<p class="text-sm mt-3"><button type="button" id="map-breed-more" class="lnk">${expanded ? `Show the top ${SHOWN}` : `Show all ${rows.length} states`}</button></p>` : ''}`;
     wireSort(box, columns, sort, paint);

@@ -75,6 +75,7 @@ data/cwa-registry.json  CWA's archived guide and the whippets found only on its 
 data/akc/raw/         The AKC entries as collected, one file per collection date (committed: counts only)
 data/akc/singles.json AKC's Singles stakes, one row per sheet: club, event number, date and starters (committed: counts only)
 data/akc.json         Every AKC lure coursing event this year with its entries, totals and rankings — loaded by akc.html
+data/nationals.json   Nationals, the ASFA II and trials held with them, left out of the breed maps — loaded by trials.html and akc.html
 data/nlcc/snapshots/  NLCC Records, parsed, one file per as-of date (the exported workbook itself stays in data/nlcc/raw/, never committed)
 data/nlcc.json        NLCC's meetings and hounds with their courses, wins, losses and draws, and the win-percentage ranking — loaded by nlcc.html
 data/*-registry.json  Every hound ever registered, compact — loaded on demand

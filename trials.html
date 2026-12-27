@@ -30,7 +30,7 @@
   <main id="main" class="flex-1 max-w-6xl mx-auto w-full px-4 py-6 space-y-6"></main>
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261227c"></script>
+  <script src="js/app.js?v=20261227d"></script>
   <script>
     /* Every ASFA trial of the season with the entries it drew, laid out the
        way the AKC page lays out AKC's events: by month, state, stake and
@@ -40,7 +40,7 @@
     page('trials.html', () => {
       const main = document.getElementById('main');
       main.innerHTML = '<div class="card"><p class="text-sm text-asfa-text/60">Loading trial results…</p></div>';
-      Promise.all([loadTrials(), loadSameClubs()]).then(([feed, same]) => render(feed, same)).catch((error) => {
+      Promise.all([loadTrials(), loadSameClubs(), loadNationals()]).then(([feed, same, nationals]) => render(feed, same, nationals)).catch((error) => {
         console.error(error);
         main.innerHTML = `
           <div class="card">
@@ -50,7 +50,7 @@
       });
     });
 
-    function render(feed, same) {
+    function render(feed, same, nationals) {
       const main = document.getElementById('main');
       const { stats } = feed;
       const bp = stats.by_program;
@@ -320,7 +320,8 @@
       // The map: each trial at its venue, with the state trials.py read for it.
       const held = trials.map((t) => ({
         town: t.location, state: t.state, club: t.club, clubHtml: `${esc(t.club)}${akcClubTag(same, t.club_slug, t.club)}`,
-        date: t.date, href: t.results_url, entries: t.entries, note: null, breeds: t.by_breed,
+        date: t.date, href: t.results_url, entries: t.entries, note: null,
+        ...splitNationals(t.by_breed, nationals.asfa[`${t.date}|${t.club_slug}`]),
       }));
       const stakesOf = (program) => feed.by_breed.filter((b) => b.program === program).map((b) => b.breed).sort();
       breedMap(townMap(document.getElementById('town-map'), document.getElementById('town-map-states'), held,
@@ -328,6 +329,7 @@
         groups: [['Breeds', stakesOf('breed')], ['LCI and Singles', [...stakesOf('lci'), ...stakesOf('singles')]]],
         measure: ['entry', 'entries'], noun: ['trial', 'trials'], color: 'text-asfa-accent',
         held: `All ${n(stats.trials)} ASFA trials held in ${feed.season}, through ${formatDate(feed.as_of)}.`,
+        left: 'nationals and the ASFA II',
         note: (breed) => `Where the trials were held, not where the hounds live; a hound entered in two trials counts twice.
           Trials is how many had at least one ${esc(breed)} entry; Avg is entries per such trial.${
           stakesOf('breed').includes(breed) ? ' Singles entries are not split by breed in the figures here, so they are not counted.' : ''}`,
