@@ -211,7 +211,8 @@ function loadSameClubs() {
 }
 
 /** The trials the breed maps leave out (tools/nationals.py): nationals, the
-    ASFA II, the AKC National and trials held alongside them, which would
+    ASFA II, the AKC National, trials held alongside them and three national
+    clubs' specialties, which would
     make a state's average look like more than its regular competition. */
 function loadNationals() {
   return loadJson('data/nationals.json');
@@ -503,7 +504,7 @@ function breedMap(map, events, { groups, measure, noun, color, held, left, note,
     });
     const rows = [...groupsByState.values()];
     const aside = leftOut(breed);
-    const asideNote = aside ? `Left out, so nationals don't skew the averages: ${aside}. ` : '';
+    const asideNote = aside ? `Left out, so they don't skew the averages: ${aside}. ` : '';
     if (!rows.length) {
       line.innerHTML = `<strong>${esc(breed)}</strong>: no ${measure[1]} this season outside the nationals.`;
       box.innerHTML = `<p class="text-xs text-asfa-text/55">${asideNote}</p>`;

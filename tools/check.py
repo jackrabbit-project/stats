@@ -1131,7 +1131,7 @@ def check_nationals(check: Checker) -> None:
     the current data, and checked against the feeds by another route: every
     held national on ASFA's schedule, the II and the AKC National are on it,
     each AKC event listed by hand is that club's, and nothing else is."""
-    from nationals import AKC_NATIONALS, build
+    from nationals import AKC_NATIONALS, CLUB_SPECIALTIES, build
 
     path = ROOT / "data" / "nationals.json"
     if not path.exists():
@@ -1161,6 +1161,11 @@ def check_nationals(check: Checker) -> None:
         if number in events:
             check.expect(events[number]["club"] == club and (events[number]["scope"] or "").startswith(breed),
                          f"nationals: AKC {number} is {events[number]['club']} ({events[number]['scope']}), not {club}'s {breed} national")
+    for number, (breed, club, _short) in CLUB_SPECIALTIES.items():
+        if number in events:
+            check.expect(events[number]["club"] == club and events[number]["scope"] == f"{breed} specialty"
+                         and left["akc"].get(number, {}).get("breeds", 0) is None,
+                         f"nationals: AKC {number} is {events[number]['club']} ({events[number]['scope']}), not {club}'s {breed} specialty left out")
 
 
 def check_akc(check: Checker) -> None:

@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "note": "Trials the breed maps leave out so that nationals do not skew the averages: 'is' names a national, 'with' the national a trial was held alongside; breeds null means every breed. Built by tools/nationals.py.",
+  "note": "Trials the breed maps leave out so that nationals do not skew the averages: 'is' names a national or a national club's specialty, 'with' the national a trial was held alongside; breeds null means every breed. Built by tools/nationals.py.",
   "asfa": {
     "2026-04-11|american-whippet-club-inc": {
       "date": "2026-04-11",
@@ -117,6 +117,24 @@
       "breeds": [
         "Greyhound"
       ]
+    },
+    "2026000702": {
+      "date": "2026-06-26",
+      "club": "Basenji Club of America, Inc.",
+      "is": "Basenji Club of America specialty",
+      "breeds": null
+    },
+    "2026074710": {
+      "date": "2026-06-26",
+      "club": "American Whippet Club, Inc.",
+      "is": "American Whippet Club specialty",
+      "breeds": null
+    },
+    "2026291602": {
+      "date": "2026-06-26",
+      "club": "Ibizan Hound Club of the United States",
+      "is": "Ibizan Hound Club of the United States specialty",
+      "breeds": null
     },
     "2026283602": {
       "date": "2026-07-12",

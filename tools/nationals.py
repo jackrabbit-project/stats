@@ -13,10 +13,13 @@ Left out for every breed:
     event listed by hand with its source in AKC_NATIONALS
   * the ASFA International Invitational and the AKC Lure Coursing National
   * any trial in the same town within two days of either of those two
+  * the national clubs' AKC specialties listed in CLUB_SPECIALTIES (Gazehound's
+    call: not nationals, but they draw like one)
 Left out for one breed only:
   * that breed at a trial in the same town within two days of its national
 
-A national club's other trials are not nationals and still count.
+A national club's other trials still count, and so do the trials beside a
+listed specialty.
 
 Usage:
     python tools/nationals.py
@@ -46,6 +49,14 @@ AKC_NATIONALS = {
                    "https://ph-club.org/events/ (2026 PHCA National and Western, July 9-13)"),
     "2026194507": ("Rhodesian Ridgeback", "Rhodesian Ridgeback Club of the United States, Inc.",
                    "https://www.raudogshows.com/wp-content/uploads/RRCUS-2026-CAT-Final.pdf"),
+}
+
+# AKC event number -> (breed, the national club, as AKC names it, its short name):
+# the three specialties held in Williamston, MI, on June 26, 2026.
+CLUB_SPECIALTIES = {
+    "2026000702": ("Basenji", "Basenji Club of America, Inc.", "Basenji Club of America"),
+    "2026074710": ("Whippet", "American Whippet Club, Inc.", "American Whippet Club"),
+    "2026291602": ("Ibizan Hound", "Ibizan Hound Club of the United States", "Ibizan Hound Club of the United States"),
 }
 
 # ASFA's schedule codes -> the breed as the results name it.
@@ -101,6 +112,10 @@ def build() -> dict:
     for row, _breed, name in nationals:
         out[row["body"]][row["key"]] = {"date": row["date"], "club": row["club"], "is": name, "breeds": None}
     for row in held:
+        if row["body"] == "akc" and row["key"] in CLUB_SPECIALTIES:
+            name = f"{CLUB_SPECIALTIES[row['key']][2]} specialty"
+            out["akc"][row["key"]] = {"date": row["date"], "club": row["club"], "is": name, "breeds": None}
+    for row in held:
         if row["key"] in out[row["body"]]:
             continue
         for national, breed, name in nationals:
@@ -114,7 +129,7 @@ def build() -> dict:
                 entry["breeds"].append(breed)
     return {
         "season": trials["season"],
-        "note": ("Trials the breed maps leave out so that nationals do not skew the averages: 'is' names a national, "
+        "note": ("Trials the breed maps leave out so that nationals do not skew the averages: 'is' names a national or a national club's specialty, "
                  "'with' the national a trial was held alongside; breeds null means every breed. "
                  "Built by tools/nationals.py."),
         "asfa": dict(sorted(out["asfa"].items())),
@@ -136,7 +151,7 @@ def main() -> int:
     for e in load("akc.json")["events"]:
         if e["specialty"] and e["event_number"] not in feed["akc"] and (
                 "of America" in e["club"] or "of the United States" in e["club"] or e["club"].startswith("American ")):
-            print(f"  counted: {e['date']} {e['club']} ({e['scope']}); add it to AKC_NATIONALS if it was the national")
+            print(f"  counted: {e['date']} {e['club']} ({e['scope']}); see AKC_NATIONALS and CLUB_SPECIALTIES")
     return 0
 
 
