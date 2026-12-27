@@ -426,6 +426,7 @@ function mapQuestions(noun) {
         <select id="map-breed" class="mt-1 w-full select"></select>
       </label>
       <p id="map-line" class="flex-1 min-w-[16rem] text-sm text-asfa-text/80" aria-live="polite"></p>
+      <a id="map-other" class="lnk text-xs whitespace-nowrap"></a>
     </div>`;
 }
 
@@ -441,12 +442,15 @@ function mapBreed() {
     states; the pick travels in the address (?mapbreed=Basenji#map) to share.
     groups is [[label, [names]]] for the menu; measure what the counts are
     called; held the line for the whole map; note(breed) a line under the
-    table; other the same map on the counterpart page. */
+    table; other the counterpart page's map, a small link by this one that
+    takes the picked breed along. */
 function breedMap(map, events, { groups, measure, noun, color, held, note, other }) {
   const select = document.getElementById('map-breed');
   const line = document.getElementById('map-line');
   const box = document.getElementById('map-breed-states');
   const asks = [...document.querySelectorAll('.map-ask')];
+  const link = document.getElementById('map-other');
+  link.textContent = `${other.name} map →`;
   const PICK = `Pick a breed to see where it drew the most ${measure[1]}.`;
   let mode = 'held';
   const n = (v) => Number(v).toLocaleString('en-US');
@@ -490,8 +494,6 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
     rows.sort((a, b) => (sort.key === 'name' ? sort.dir * a.name.localeCompare(b.name) : sort.dir * (a[sort.key] - b[sort.key]))
       || b.entries - a.entries || a.name.localeCompare(b.name));
     const shown = expanded ? rows : rows.slice(0, SHOWN);
-    const link = other && other.groups.includes(groups.find(([, names]) => names.includes(breed))[0])
-      ? `<a href="${other.page}?mapbreed=${encodeURIComponent(breed)}#map" class="lnk">${esc(breed)} at ${other.name} trials →</a>` : '';
     box.innerHTML = `
       <div class="tbl-wrap"><table class="tbl">
         ${sortableHead(columns, sort)}
@@ -504,8 +506,8 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
         </tbody>
       </table></div>
       <p class="text-xs text-asfa-text/55 mt-3">${note(breed)}</p>
-      <p class="text-sm mt-3 flex flex-wrap gap-x-6 gap-y-1">${rows.length > SHOWN
-        ? `<button type="button" id="map-breed-more" class="lnk">${expanded ? `Show the top ${SHOWN}` : `Show all ${rows.length} states`}</button>` : ''}${link}</p>`;
+      ${rows.length > SHOWN
+        ? `<p class="text-sm mt-3"><button type="button" id="map-breed-more" class="lnk">${expanded ? `Show the top ${SHOWN}` : `Show all ${rows.length} states`}</button></p>` : ''}`;
     wireSort(box, columns, sort, paint);
     const more = document.getElementById('map-breed-more');
     if (more) more.addEventListener('click', () => { expanded = !expanded; paint(); });
@@ -517,6 +519,8 @@ function breedMap(map, events, { groups, measure, noun, color, held, note, other
     asks.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.ask === mode)));
     document.getElementById('map-breed-pick').classList.toggle('hidden', mode !== 'breed');
     paint();
+    const along = groups.some(([label, names]) => other.groups.includes(label) && names.includes(mapBreed()));
+    link.href = `${other.page}${along ? `?mapbreed=${encodeURIComponent(mapBreed())}` : ''}#map`;
     map.show(mapBreed(), mapBreed() ? measure : ['entry', 'entries']);
   }
   function address() {
