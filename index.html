@@ -328,9 +328,9 @@
         // The maps' second question, announced while its 2026 season is on show.
         const mapNews = trials && trials.season === 2026 && new Date().toISOString().slice(0, 10) < '2027-03-01' ? `
           <div class="mb-4 border border-asfa-border bg-asfa-bg2 px-4 py-3">
-            <p class="font-semibold text-asfa-text"><span class="badge badge-new mr-2 align-middle">${icon('star')} New</span>Where are the trials, and where will you find the most competition?</p>
-            <p class="text-sm text-asfa-text/80 mt-1">One map answers both. See every trial held in ${trials.season}, or pick your breed to see
-              where it runs most: <a href="trials.html#map" class="lnk font-semibold whitespace-nowrap">ASFA map</a> or
+            <p class="font-semibold text-asfa-text"><span class="badge badge-new mr-2 align-middle">${icon('star')} New</span>Where are the lure coursing trials, and where will you find the most competition?</p>
+            <p class="text-sm text-asfa-text/80 mt-1">One map answers both. See every ASFA and AKC lure coursing trial held in ${trials.season}, or pick your breed to see
+              where it courses most: <a href="trials.html#map" class="lnk font-semibold whitespace-nowrap">ASFA map</a> or
               <a href="akc.html#map" class="lnk font-semibold whitespace-nowrap">AKC map</a>.</p>
           </div>` : '';
         box.innerHTML = `
