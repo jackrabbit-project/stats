@@ -260,13 +260,21 @@ function loadMapKit() {
     club, clubHtml, date, href, entries, note }: entries null with a note
     ("not posted") when there is no count. The buttons under the map zoom to
     a state, the way in for keyboard users; the tables carry the same
-    events as text. Drawn when the map comes near the screen. */
+    events as text. Drawn when the map comes near the screen. An event may
+    also carry its breeds ({ breed: count }): show(breed, words) on the
+    returned map then draws that breed alone, and show('') everything. */
 function townMap(box, statesBox, events, { color, noun }) {
+  let picked = '';
+  let words = ['entry', 'entries'];
+  let repaint = null;
   const plural = (k, word, words = `${word}s`) => `${Number(k).toLocaleString('en-US')} ${k === 1 ? word : words}`;
   const day = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const draw = (places) => {
+  const townsOf = (places) => {
     const towns = new Map();
-    events.forEach((e) => {
+    const shown = picked
+      ? events.filter((e) => e.breeds && e.breeds[picked]).map((e) => ({ ...e, entries: e.breeds[picked], note: null }))
+      : events;
+    shown.forEach((e) => {
       const key = placeKey(e.town, e.state, places.aliases);
       const pos = key && (places.towns[key] || places.middles[e.state]);
       if (!pos) return;
@@ -275,6 +283,9 @@ function townMap(box, statesBox, events, { color, noun }) {
       town.entries += e.entries || 0;
       towns.set(key, town);
     });
+    return towns;
+  };
+  const draw = (places) => {
     const map = L.map(box, { scrollWheelZoom: false, zoomSnap: 0.25 });
     // Leaflet's own credit carries a flag and a link; ours is its plain name,
     // as on the AOK9 site. Its licence travels in vendor/leaflet.
@@ -297,7 +308,7 @@ function townMap(box, statesBox, events, { color, noun }) {
       const when = (e) => `<a href="${esc(e.href)}" target="_blank" rel="noopener noreferrer">${day(e.date)}</a> (${
         e.entries == null ? esc(e.note || 'no count') : Number(e.entries).toLocaleString('en-US')})`;
       return `<div class="mpop"><p class="mpop-title"><strong>${esc(town.key)}</strong><span>${plural(town.events.length, noun)} · ${
-        plural(town.entries, 'entry', 'entries')}</span></p>
+        plural(town.entries, ...words)}${picked ? ` · ${esc(picked)}` : ''}</span></p>
         <ul>${shown.map((c) => `<li><span class="mpop-club">${c.html}</span><span class="mpop-dates">${
           c.events.slice(0, 8).map(when).join(', ')}${c.events.length > 8 ? `, and ${c.events.length - 8} more` : ''}</span></li>`).join('')}</ul>
         ${list.length > shown.length ? `<p class="mpop-more">and ${plural(list.length - shown.length, 'more club')}</p>` : ''}
@@ -305,36 +316,49 @@ function townMap(box, statesBox, events, { color, noun }) {
     };
     // Smaller dots on a phone-width map, so a crowded region stays readable.
     const scale = box.clientWidth < 560 ? 0.65 : 1;
-    const all = [];
-    towns.forEach((town) => {
-      const size = Math.round(Math.min(40, 12 + 1.25 * Math.sqrt(town.entries)) * scale);
-      const label = `${town.key}: ${plural(town.events.length, noun)}, ${plural(town.entries, 'entry', 'entries')}`;
-      town.marker = L.marker(town.pos, {
-        title: label, alt: label, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - size * 20,
-        icon: L.divIcon({ className: 'mpin-wrap', iconSize: [size, size],
-          html: `<span class="mpin${town.rough ? ' rough' : ''}${town.entries ? '' : ' empty'}"></span>` }),
-      }).bindPopup(() => popup(town), { maxWidth: 300, minWidth: 210, autoPanPadding: [24, 24], className: 'mpop-wrap' }).addTo(map);
-      all.push(town.pos);
-    });
     // The first view is the lower 48 (and Canada): an event in Alaska or
-    // Hawaii would shrink it to a corner, so those wait on their buttons.
-    const home = [...towns.values()].filter((t) => t.state !== 'AK' && t.state !== 'HI').map((t) => t.pos);
-    const fitAll = () => map.fitBounds(home.length ? home : (all.length ? all : [[25, -125], [50, -66]]), { padding: [24, 24], maxZoom: 7 });
+    // Hawaii would shrink it to a corner, so those wait on their buttons. It
+    // takes in every event, so that breeds compare on the same view.
+    const every = [...townsOf(places).values()];
+    const near = every.filter((t) => t.state !== 'AK' && t.state !== 'HI');
+    const home = (near.length ? near : every).map((t) => t.pos);
+    const fitAll = () => map.fitBounds(home.length ? home : [[25, -125], [50, -66]], { padding: [24, 24], maxZoom: 7 });
     fitAll();
+    const dots = L.layerGroup().addTo(map);
+    let states = new Map();
+    repaint = () => {
+      map.closePopup();
+      dots.clearLayers();
+      const towns = townsOf(places);
+      // One breed's counts are small beside a whole trial's, so its dots are
+      // sized against its own largest town.
+      const most = Math.max(12, ...[...towns.values()].map((town) => town.entries));
+      towns.forEach((town) => {
+        const full = picked ? 9 + 31 * Math.sqrt(town.entries / most) : Math.min(40, 12 + 1.25 * Math.sqrt(town.entries));
+        const size = Math.round(full * scale);
+        const label = `${town.key}: ${plural(town.events.length, noun)}, ${plural(town.entries, ...words)}`;
+        town.marker = L.marker(town.pos, {
+          title: label, alt: label, keyboard: true, riseOnHover: true, zIndexOffset: 1000 - size * 20,
+          icon: L.divIcon({ className: 'mpin-wrap', iconSize: [size, size],
+            html: `<span class="mpin${town.rough ? ' rough' : ''}${town.entries ? '' : ' empty'}"></span>` }),
+        }).bindPopup(() => popup(town), { maxWidth: 300, minWidth: 210, autoPanPadding: [24, 24], className: 'mpop-wrap' }).addTo(dots);
+      });
+      states = new Map();
+      towns.forEach((town) => {
+        const state = states.get(town.state) || { state: town.state, towns: [], events: 0, entries: 0 };
+        state.towns.push(town);
+        state.events += town.events.length;
+        state.entries += town.entries;
+        states.set(town.state, state);
+      });
+      statesBox.innerHTML = `<span class="font-mono text-[11px] uppercase tracking-[0.1em] text-asfa-text/55 mr-1">Zoom to</span>
+        <button type="button" class="map-state" data-state="">All</button>${[...states.values()]
+          .sort((a, b) => b.entries - a.entries || a.state.localeCompare(b.state))
+          .map((s) => `<button type="button" class="map-state" data-state="${esc(s.state)}"
+            aria-label="${esc(s.state)}: ${plural(s.events, noun)}, ${plural(s.entries, ...words)}">${esc(s.state)}</button>`).join('')}`;
+    };
+    repaint();
     setTimeout(() => map.invalidateSize(), 0);
-    const states = new Map();
-    towns.forEach((town) => {
-      const state = states.get(town.state) || { state: town.state, towns: [], events: 0, entries: 0 };
-      state.towns.push(town);
-      state.events += town.events.length;
-      state.entries += town.entries;
-      states.set(town.state, state);
-    });
-    statesBox.innerHTML = `<span class="font-mono text-[11px] uppercase tracking-[0.1em] text-asfa-text/55 mr-1">Zoom to</span>
-      <button type="button" class="map-state" data-state="">All</button>${[...states.values()]
-        .sort((a, b) => b.entries - a.entries || a.state.localeCompare(b.state))
-        .map((s) => `<button type="button" class="map-state" data-state="${esc(s.state)}"
-          aria-label="${esc(s.state)}: ${plural(s.events, noun)}, ${plural(s.entries, 'entry', 'entries')}">${esc(s.state)}</button>`).join('')}`;
     statesBox.addEventListener('click', (ev) => {
       const button = ev.target.closest('[data-state]');
       if (!button) return;
@@ -363,6 +387,116 @@ function townMap(box, statesBox, events, { color, noun }) {
   } else {
     start();
   }
+  return {
+    show(breed, measure) {
+      picked = breed;
+      words = measure;
+      if (repaint) repaint();
+    },
+  };
+}
+
+const STATE_NAMES = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
+  DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
+  KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan',
+  MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire',
+  NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio',
+  OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota',
+  TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia',
+  WI: 'Wisconsin', WY: 'Wyoming', AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick',
+  NS: 'Nova Scotia', ON: 'Ontario', QC: 'Quebec', SK: 'Saskatchewan',
+};
+
+/** The breed picker over a page's town map: the line under it says where the
+    breed runs most, the map draws it alone, and a table lists its states.
+    The pick travels in the address (?mapbreed=Basenji#map) to share.
+    groups is [[label, [names]]] for the menu; measure what the counts are
+    called; note(breed) a line under the table; other the same map on the
+    counterpart page. */
+function breedMap(map, events, { groups, measure, noun, color, all, note, other }) {
+  const select = document.getElementById('map-breed');
+  const line = document.getElementById('map-breed-line');
+  const box = document.getElementById('map-breed-states');
+  const n = (v) => Number(v).toLocaleString('en-US');
+  const avg = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const plural = (k, [one, many]) => `${n(k)} ${k === 1 ? one : many}`;
+  const SHOWN = 10;
+  const sort = { key: 'entries', dir: -1 };
+  let expanded = false;
+  select.innerHTML = `<option value="">All breeds</option>${groups.map(([label, names]) =>
+    `<optgroup label="${esc(label)}">${names.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join('')}</optgroup>`).join('')}`;
+
+  function paint() {
+    const breed = select.value;
+    if (!breed) { line.textContent = all; box.innerHTML = ''; return; }
+    const groupsByState = new Map();
+    events.forEach((e) => {
+      const count = e.breeds && e.breeds[breed];
+      if (!count) return;
+      const row = groupsByState.get(e.state) || { state: e.state, trials: 0, entries: 0, largest: 0 };
+      row.trials += 1;
+      row.entries += count;
+      row.largest = Math.max(row.largest, count);
+      groupsByState.set(e.state, row);
+    });
+    const rows = [...groupsByState.values()];
+    rows.forEach((row) => { row.average = row.entries / row.trials; row.name = STATE_NAMES[row.state] || row.state; });
+    const total = rows.reduce((sum, row) => sum + row.entries, 0);
+    const best = Math.max(...rows.map((row) => row.entries));
+    const top = rows.filter((row) => row.entries === best).map((row) => row.name).sort();
+    // The busiest state may only hold the most trials, so the best turnout a
+    // trial is named too, among states with enough trials to average.
+    const steady = rows.filter((row) => row.trials >= 3).sort((a, b) => b.average - a.average);
+    line.innerHTML = `<strong>${esc(breed)}</strong>: most ${measure[1]} in <strong>${top.map(esc).join(' and ')}</strong>,
+      ${n(best)}${top.length > 1 ? ' each' : ''} of ${n(total)} this season.${steady.length > 1
+        ? ` Best average turnout, among states with 3 or more ${noun[1]}: <strong>${esc(steady[0].name)}</strong>, ${avg(steady[0].average)} a ${noun[0]}.` : ''}`;
+    const columns = [
+      ['name', 'State', '', 1], ['trials', noun[1][0].toUpperCase() + noun[1].slice(1), 'num', -1],
+      ['entries', measure[1][0].toUpperCase() + measure[1].slice(1), 'num', -1],
+      ['average', 'Avg', 'num', -1], ['largest', 'Largest', 'num', -1],
+    ];
+    rows.sort((a, b) => (sort.key === 'name' ? sort.dir * a.name.localeCompare(b.name) : sort.dir * (a[sort.key] - b[sort.key]))
+      || b.entries - a.entries || a.name.localeCompare(b.name));
+    const shown = expanded ? rows : rows.slice(0, SHOWN);
+    const link = other && other.groups.includes(groups.find(([, names]) => names.includes(breed))[0])
+      ? `<a href="${other.page}?mapbreed=${encodeURIComponent(breed)}#map" class="lnk">${esc(breed)} at ${other.name} trials →</a>` : '';
+    box.innerHTML = `
+      <div class="tbl-wrap"><table class="tbl">
+        ${sortableHead(columns, sort)}
+        <tbody>${shown.map((row) => `
+          <tr>
+            <td class="font-semibold">${esc(row.name)}</td><td class="num">${n(row.trials)}</td>
+            <td class="num font-semibold ${color}">${n(row.entries)}</td>
+            <td class="num">${avg(row.average)}</td><td class="num">${n(row.largest)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>
+      <p class="text-xs text-asfa-text/55 mt-3">${note(breed)}</p>
+      <p class="text-sm mt-3 flex flex-wrap gap-x-6 gap-y-1">${rows.length > SHOWN
+        ? `<button type="button" id="map-breed-more" class="lnk">${expanded ? `Show the top ${SHOWN}` : `Show all ${rows.length} states`}</button>` : ''}${link}</p>`;
+    wireSort(box, columns, sort, paint);
+    const more = document.getElementById('map-breed-more');
+    if (more) more.addEventListener('click', () => { expanded = !expanded; paint(); });
+    scheduleFitTables();
+  }
+
+  select.addEventListener('change', () => {
+    expanded = false;
+    const q = new URLSearchParams(location.search);
+    if (select.value) q.set('mapbreed', select.value); else q.delete('mapbreed');
+    history.replaceState(null, '', `${q.size ? `?${q}` : location.pathname}${location.hash}`);
+    paint();
+    map.show(select.value, measure);
+  });
+  const asked = param('mapbreed');
+  if (asked && [...select.options].some((option) => option.value === asked)) {
+    select.value = asked;
+    map.show(asked, measure);
+  }
+  paint();
+  // An older link, or a breed this page has none of: all breeds, and say so.
+  if (asked && !select.value) line.textContent = `That breed has no ${measure[1]} here this season. ${all}`;
 }
 
 /* ---------------------------------------------------------------- utilities */

@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme.js?v=20260823"></script>
-  <link rel="stylesheet" href="css/app.css?v=20261220e">
+  <link rel="stylesheet" href="css/app.css?v=20261227a">
   <link rel="icon" href="assets/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
@@ -64,7 +64,7 @@
 
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261220c"></script>
+  <script src="js/app.js?v=20261227a"></script>
   <script src="js/racing.js?v=20261225a"></script>
   <script>
     pageHub(({ asfa, lgra, aok9, trials, singles, notra, wra, notraWhippets, cwa }) => {
@@ -257,7 +257,7 @@
       document.getElementById('coverage').textContent = coverage.length
         ? "Refreshed every week from each body's own records."
         : 'No data could be loaded.';
-      paintLatest({ asfa, lgra, aok9, notra, wra, notraWhippets, cwa });
+      paintLatest({ asfa, lgra, aok9, notra, wra, notraWhippets, cwa, trials });
 
       /* ----- What's new: each body's latest update and what it added, newest
          first. A racing guide lists the titles it added over its last four
@@ -265,7 +265,7 @@
          older, so a revision a few days later does not empty it); ASFA, the
          titles dated since its previous standings and the hounds new at #1;
          CWA, the titles it dated in the four weeks to its guide. */
-      async function paintLatest({ asfa, lgra, aok9, notra, wra, notraWhippets, cwa }) {
+      async function paintLatest({ asfa, lgra, aok9, notra, wra, notraWhippets, cwa, trials }) {
         const box = document.getElementById('latest');
         const SHOW = 4;
         const short = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US',
@@ -325,8 +325,16 @@
 
         if (!rows.length) return;
         rows.sort((a, b) => b.date.localeCompare(a.date));
+        // The breed map, announced while its 2026 season is on show.
+        const mapNews = trials && trials.season === 2026 && new Date().toISOString().slice(0, 10) < '2027-03-01' ? `
+          <div class="mb-4 border border-asfa-border bg-asfa-bg2 px-4 py-3">
+            <p class="font-semibold text-asfa-text"><span class="badge badge-new mr-2 align-middle">${icon('star')} New</span>Where will you find the most competition?</p>
+            <p class="text-sm text-asfa-text/80 mt-1">The ${trials.season} breed map will help. Pick yours to see where it runs most:
+              <a href="trials.html#map" class="lnk font-semibold whitespace-nowrap">ASFA trials map</a> or
+              <a href="akc.html#map" class="lnk font-semibold whitespace-nowrap">AKC trials map</a>.</p>
+          </div>` : '';
         box.innerHTML = `
-          <h2 id="latest-title" class="card-title">${icon('sparkle')}What's new</h2>
+          <h2 id="latest-title" class="card-title">${icon('sparkle')}What's new</h2>${mapNews}
           <p class="text-sm text-asfa-text/70">The latest update from each body, newest first.</p>
           <ul class="mt-2 divide-y divide-asfa-border">${rows.map((row) => `
             <li class="grid sm:grid-cols-[6rem_1fr] gap-x-4 gap-y-0.5 py-2.5">

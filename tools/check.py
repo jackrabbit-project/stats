@@ -1430,6 +1430,15 @@ def check_akc(check: Checker) -> None:
         _akc_rank(want_rows, "competitors")
         want_breeds = {w["breed"]: w for w in want_rows}
         got = {g["breed"]: g for g in (got_breeds or [])}
+        # The map's figures: each event's starters by breed are its stakes'.
+        for r in raw_events:
+            want_split: dict[str, int] = {}
+            for _stake, breed, starters in r.get("trial_stakes") or []:
+                want_split[breed] = want_split.get(breed, 0) + starters
+            want_split = {breed: count for breed, count in want_split.items() if count}
+            shown = by_number.get(r["event_number"], {}).get("by_breed")
+            check.expect(shown == (want_split or None),
+                         f"akc {r['event_number']}: starters by breed {shown}, re-derived {want_split}")
         check.expect(set(want_breeds) == set(got), f"akc breed table lists {sorted(set(want_breeds) ^ set(got))[:5]}")
         for breed, w in want_breeds.items():
             g = got.get(breed)

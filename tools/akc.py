@@ -210,6 +210,17 @@ def attach_singles(events: list[dict], record: dict | None) -> tuple[dict, dict,
     return starters, sheets, unmatched
 
 
+def starters_by_breed(event: dict) -> dict[str, int] | None:
+    """Each breed's starters at one event, its Open, Specials and Veterans
+    stakes together, most first. None where there is nothing to split: no
+    trial results, or results AKC posted without their stakes."""
+    totals: dict[str, int] = {}
+    for _stake, breed, starters in event.get("trial_stakes") or []:
+        if starters:
+            totals[breed] = totals.get(breed, 0) + starters
+    return dict(sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))) or None
+
+
 def build(collection: dict, source_file: str, digest: str, singles: dict | None = None,
           singles_digest: str | None = None) -> dict:
     events = collection["events"]
@@ -381,12 +392,14 @@ def build(collection: dict, source_file: str, digest: str, singles: dict | None 
         "rankings": {"trials": trials, "clubs": clubs, "states": states, "breeds": breeds},
         # The stakes stay in the collection; the page shows them only by
         # breed. Each event carries its Singles starters, its entries (LC
-        # trial entries and Singles) and a total that counts both and tests.
+        # trial entries and Singles), a total that counts both and tests, and
+        # its starters by breed for the map (None where AKC gave no split).
         "events": [{
             **{key: value for key, value in e.items() if key != "trial_stakes"},
             "club_id": e.get("club_id"),
             "singles": singles_of(e),
             "entries": entries_of(e),
+            "by_breed": starters_by_breed(e),
             "total_entries": ((e["trial_entries"] or 0) + (singles_of(e) or 0) + (e["test_entries"] or 0)
                               if e["results_posted"] else None),
         } for e in events],
