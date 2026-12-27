@@ -675,8 +675,11 @@ function param(name) {
 
 /** When CWA's standings stand. CWA dates them by the end of the month they
     cover, and posts them before it ends: on November 16, 2026 the charts read
-    "as of 11/30/2026". A date still to come reads as that month so far. */
-function cwaAsOf(iso, fetched) {
+    "as of 11/30/2026". A date still to come reads as that month so far.
+    Once CWA heads them "Final Standings" they carry no date: final for the
+    year. */
+function cwaAsOf(iso, fetched, final = false) {
+  if (final) return `final for ${iso.slice(0, 4)}`;
   if (!iso || !fetched || iso <= fetched) return `as of ${formatDate(iso)}`;
   const month = new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
   return `for ${month} so far (CWA dates them ${formatDate(iso)})`;
@@ -1693,8 +1696,8 @@ function footerSource(sectionKey, feed) {
         <p>
           Grading guides, standings, the all-time list and titles reproduced from the Continental
           Whippet Alliance at ${link(feed.site_url, 'continentalwhippetalliance.com')}: the grading guide
-          updated ${formatDate(feed.stats.guide_updated)}, racing standings ${cwaAsOf(feed.stats.racing_as_of, feed.fetched)},
-          High Combined ${cwaAsOf(feed.stats.high_combined_as_of, feed.fetched)}, titles read ${formatDate(feed.fetched)}.
+          updated ${formatDate(feed.stats.guide_updated)}, racing standings ${cwaAsOf(feed.stats.racing_as_of, feed.fetched, feed.stats.racing_final)},
+          High Combined ${cwaAsOf(feed.stats.high_combined_as_of, feed.fetched, feed.stats.high_combined_final)}, titles read ${formatDate(feed.fetched)}.
           CWA's own records are authoritative wherever they disagree with this page.
         </p>` : `
         <p>Grading guides, standings and titles reproduced from the Continental Whippet Alliance.

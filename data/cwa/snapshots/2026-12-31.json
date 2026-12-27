@@ -3,199 +3,278 @@
  "guide_date": "2026-12-31",
  "guide_date_source": "guide",
  "season": 2026,
- "standings_kind": "Mid-Year",
+ "standings_kind": "Year-End",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
- "sha256": "7db40f0a94e8f62107b4477e2d3f47e3215ebb3398734ed8d4ff4e0a8c9f5e39",
- "fetched": "2026-12-24",
+ "sha256": "fb8e577b3352fe0ab8a173bf8ad1f08b8c6742235e51f125467e0bd68659c722",
+ "fetched": "2026-12-27",
  "standings": {
   "high_combined": {
-   "label": "2026 High Combined Standings as of 11/30/2026 (58 Race Meets)",
+   "label": "2026 High Combined Final Standings (62 Race Meets)",
    "season": 2026,
-   "as_of": "2026-11-30",
-   "meets": 58,
+   "as_of": "2026-12-31",
+   "final": true,
+   "meets": 62,
    "rows": [
     {
      "place": 1,
-     "points": 6.0,
+     "points": 7.0,
      "call_name": "Tara",
-     "registered_name": "Wheatland You've Got Another Thing Comin' ARX TRP DPCX NARX PR2 HC",
+     "registered_name": "Wheatland You've Got Another Thing Comin' ARX TRP DPCX HCX SRA PRX",
      "owners": "Weigel"
     },
     {
      "place": 2,
      "points": 5.0,
      "call_name": "Maverick",
-     "registered_name": "J&R Mariner Dam-the Torpedoes At Cali TRP ARX NARX2 PRX HCX DPCX",
+     "registered_name": "J&R Mariner Dam-the Torpedoes At Cali TRP ARX PRX DPCX HCX2 NARX3",
      "owners": "Fredericks / McNamer / Morgan"
     },
     {
      "place": 3,
      "points": 4.0,
+     "call_name": "Pearl",
+     "registered_name": "Krisdan's Minnie Pearl TRP ARX DPCX PR3",
+     "owners": "Couch"
+    },
+    {
+     "place": 3,
+     "points": 4.0,
      "call_name": "RenneR",
-     "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP NARX DPCX PRX HCX",
+     "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP DPCX PRX HCX NARX2",
      "owners": "Gaiser"
     },
     {
      "place": 3,
      "points": 4.0,
      "call_name": "River - K",
-     "registered_name": "Wirtu's As Time Goes By PR ARX TRP DPCX HC",
+     "registered_name": "Wirtu's As Time Goes By ARX TRP DPCX HC PR2",
      "owners": "Kelly"
     },
     {
-     "place": 5,
+     "place": 6,
      "points": 3.0,
      "call_name": "Dewey",
-     "registered_name": "Williwaw Stirring It Up ARX NARX PR2 TRP",
+     "registered_name": "Williwaw Stirring It Up ARX TRP SRA PRX",
      "owners": "Krouse / Koons"
     },
     {
-     "place": 5,
+     "place": 6,
      "points": 3.0,
      "call_name": "Frankie",
-     "registered_name": "North Star Valley Girl TRP ARX PR3 DPCX",
+     "registered_name": "North Star Valley Girl TRP ARX DPCX PR4",
      "owners": "Hearley"
     },
     {
-     "place": 5,
+     "place": 6,
      "points": 3.0,
      "call_name": "Margie",
-     "registered_name": "Cherche' Disa Come Monday TRP ARX DPCX PRX HCX",
+     "registered_name": "Cherche' Disa Come Monday TRP ARX DPCX PRX HCX NARX",
      "owners": "Durance - Watkins / Watkins"
-    },
-    {
-     "place": 5,
-     "points": 3.0,
-     "call_name": "Pearl",
-     "registered_name": "Krisdan's Minnie Pearl PR TRP ARX DPCX",
-     "owners": "Couch"
     },
     {
      "place": 9,
      "points": 2.0,
      "call_name": "Derek",
-     "registered_name": "GCHB In Vogue's Sinphonic Sound TRP ARX DPCX",
+     "registered_name": "GCHB In Vogue's Sinphonic Sound TRP ARX DPCX PR2",
      "owners": "LaFortune"
     },
     {
      "place": 9,
      "points": 2.0,
      "call_name": "Eagle",
-     "registered_name": "J&R The Eagle Has Landed At Hawksbury ARX TRP DPCX NARX4 PRX HCX",
+     "registered_name": "J&R The Eagle Has Landed At Hawksbury ARX TRP DPCX PRX HCX SRA",
      "owners": "Itter / Morgan"
     },
     {
      "place": 9,
      "points": 2.0,
      "call_name": "Lucy",
-     "registered_name": "Sailaway Into The Night",
+     "registered_name": "Sailaway Into The Night PR",
      "owners": "Leinbach"
     },
     {
      "place": 9,
      "points": 2.0,
      "call_name": "Moon Doggie",
-     "registered_name": "Mystic Run Cloak & Dagger ARX",
+     "registered_name": "Mystic Run Cloak & Dagger ARX TRP DPCX PR2",
      "owners": "Andrews"
     },
     {
      "place": 9,
      "points": 2.0,
      "call_name": "Phantom",
-     "registered_name": "Wesann-Kemar Rolls Royce Phantom PR ARX TRP",
+     "registered_name": "Wesann-Kemar Rolls Royce Phantom ARX TRP DPCX PR2",
      "owners": "Norkett / Jenkins / Davis-Jordan"
     },
     {
      "place": 9,
      "points": 2.0,
+     "call_name": "Red",
+     "registered_name": "Krisdan's Ain't Nobody Got Past Red ARX TRP PR",
+     "owners": "Beck"
+    },
+    {
+     "place": 9,
+     "points": 2.0,
      "call_name": "Remus",
-     "registered_name": "Wheatland Remus of Van Oorschot ARX PR TRP",
+     "registered_name": "Wheatland Remus of Van Oorschot ARX TRP NARX PR3",
      "owners": "Otero / Klaassenvanoorschot"
     },
     {
      "place": 9,
      "points": 2.0,
+     "call_name": "Riptide",
+     "registered_name": "Panache Riptides and Tan Lines ARX TRP HC NARX3 PRX",
+     "owners": "Hanna"
+    },
+    {
+     "place": 9,
+     "points": 2.0,
      "call_name": "Saquon",
-     "registered_name": "CH Mariner Surrey Hill Brotherly Shove at Panache",
+     "registered_name": "CH Mariner Surrey Hill Brotherly Shove at Panache PR",
      "owners": "Spinazzola"
     },
     {
      "place": 9,
      "points": 2.0,
      "call_name": "The Fonz",
-     "registered_name": "All'aria Stormhold Mountain Air TRP DPC PR3 ARX",
+     "registered_name": "All'aria Stormhold Mountain Air TRP DPC ARX PRX",
      "owners": "Becze / Mitchell / Baratta"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Cercé",
+     "registered_name": "Wheatland Lovey 2.0 ARX TRP NARX2 PR3",
+     "owners": "Otero"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Phil",
+     "registered_name": "GCH Sporting Fields Dashing In The Air Tonight PR",
+     "owners": "Krug / Samuelson / Butt / Giles"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Roxy",
+     "registered_name": "J&R Sally Ride Into The Wild Blue TRP DPCX ARX PRX",
+     "owners": "Morgan"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Sneakers",
+     "registered_name": "Shamasan Go Fasters TRP ARX HC DPCX PRX",
+     "owners": "Booth"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Spirit - J",
+     "registered_name": "Dioro Spirit Can You Hear it Callin TRP ARX PR3",
+     "owners": "Johnson"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Tiger Lily",
+     "registered_name": "Westwind's Compelling Elegance PR ARX",
+     "owners": "White"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Vivid",
+     "registered_name": "Keen's VaVaVoom",
+     "owners": "Hoehn"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Wallie",
+     "registered_name": "Daisy's Wild Thyme Lioness TRP ARX PRX DPCX",
+     "owners": "Lee"
+    },
+    {
+     "place": 19,
+     "points": 1.0,
+     "call_name": "Zelda",
+     "registered_name": "Shamasan Smokey Opal TRP ARX DPCX HC PR4",
+     "owners": "Honaker / Crain / Booth / Cohen"
     }
    ],
-   "chart_url": "https://datawrapper.dwcdn.net/l06zO/17/"
+   "chart_url": "https://datawrapper.dwcdn.net/l06zO/18/"
   },
   "racing": {
-   "label": "2026 Racing Standings as of 11/30/2026 (58 Race Meets)",
+   "label": "2026 Racing Final Standings (62 Race Meets)",
    "season": 2026,
-   "as_of": "2026-11-30",
-   "meets": 58,
+   "as_of": "2026-12-31",
+   "final": true,
+   "meets": 62,
    "rows": [
     {
      "place": 1,
-     "points": 53.0,
+     "points": 63.0,
      "call_name": "Dewey",
-     "registered_name": "Williwaw Stirring It Up ARX NARX PR2 TRP",
+     "registered_name": "Williwaw Stirring It Up ARX TRP SRA PRX",
      "owners": "Krouse / Koons"
     },
     {
      "place": 2,
-     "points": 47.0,
+     "points": 62.0,
      "call_name": "Tara",
-     "registered_name": "Wheatland You've Got Another Thing Comin' ARX TRP DPCX NARX PR2 HC",
+     "registered_name": "Wheatland You've Got Another Thing Comin' ARX TRP DPCX HCX SRA PRX",
      "owners": "Weigel"
     },
     {
      "place": 3,
-     "points": 33.0,
+     "points": 39.0,
      "call_name": "Violet",
-     "registered_name": "Wheatland Edge of the Rainbow ARX TRP",
+     "registered_name": "Wheatland Edge of the Rainbow ARX TRP NARX2 PR3",
      "owners": "Vermeulen"
     },
     {
      "place": 4,
-     "points": 17.0,
+     "points": 21.0,
      "call_name": "Cercé",
-     "registered_name": "Wheatland Lovey 2.0 ARX PR TRP",
+     "registered_name": "Wheatland Lovey 2.0 ARX TRP NARX2 PR3",
      "owners": "Otero"
     },
     {
-     "place": 4,
-     "points": 17.0,
+     "place": 5,
+     "points": 18.0,
      "call_name": "Riptide",
-     "registered_name": "Panache Riptides and Tan Lines ARX TRP NARX2 PR3 HC",
+     "registered_name": "Panache Riptides and Tan Lines ARX TRP HC NARX3 PRX",
      "owners": "Hanna"
     },
     {
      "place": 6,
      "points": 16.0,
      "call_name": "Maverick",
-     "registered_name": "J&R Mariner Dam-the Torpedoes At Cali TRP ARX NARX2 PRX HCX DPCX",
+     "registered_name": "J&R Mariner Dam-the Torpedoes At Cali TRP ARX PRX DPCX HCX2 NARX3",
      "owners": "Fredericks / McNamer / Morgan"
     },
     {
-     "place": 6,
+     "place": 7,
      "points": 16.0,
      "call_name": "RenneR",
-     "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP NARX DPCX PRX HCX",
+     "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP DPCX PRX HCX NARX2",
      "owners": "Gaiser"
     },
     {
      "place": 8,
-     "points": 12.0,
+     "points": 13.0,
      "call_name": "Eagle",
-     "registered_name": "J&R The Eagle Has Landed At Hawksbury ARX TRP DPCX NARX4 PRX HCX",
+     "registered_name": "J&R The Eagle Has Landed At Hawksbury ARX TRP DPCX PRX HCX SRA",
      "owners": "Itter / Morgan"
     },
     {
-     "place": 8,
+     "place": 9,
      "points": 12.0,
      "call_name": "Margie",
-     "registered_name": "Cherche' Disa Come Monday TRP ARX DPCX PRX HCX",
+     "registered_name": "Cherche' Disa Come Monday TRP ARX DPCX PRX HCX NARX",
      "owners": "Durance - Watkins / Watkins"
     },
     {
@@ -204,9 +283,79 @@
      "call_name": "Romulus",
      "registered_name": "Wheatland Romulus ARX TRP NARX4 PRX",
      "owners": "Klaassenvanoorschot / Otero"
+    },
+    {
+     "place": 11,
+     "points": 10.0,
+     "call_name": "Bender",
+     "registered_name": "Wheatland On A Bender TRP ARX PR2",
+     "owners": "Couch / Otero"
+    },
+    {
+     "place": 12,
+     "points": 10.0,
+     "call_name": "Remus",
+     "registered_name": "Wheatland Remus of Van Oorschot ARX TRP NARX PR3",
+     "owners": "Otero / Klaassenvanoorschot"
+    },
+    {
+     "place": 13,
+     "points": 10.0,
+     "call_name": "River - K",
+     "registered_name": "Wirtu's As Time Goes By ARX TRP DPCX HC PR2",
+     "owners": "Kelly"
+    },
+    {
+     "place": 14,
+     "points": 10.0,
+     "call_name": "Tristan",
+     "registered_name": "North Star Thunderstruck ARX TRP HC PRX SRA",
+     "owners": "Hart-Abraham"
+    },
+    {
+     "place": 15,
+     "points": 8.0,
+     "call_name": "Ivan",
+     "registered_name": "Hyflyte Catch the Wind at Shannon Down ARX TRP SRA PRX",
+     "owners": "Courtemanche"
+    },
+    {
+     "place": 16,
+     "points": 7.0,
+     "call_name": "Phantom",
+     "registered_name": "Domino The Phantom Toolbooth ARX TRP PR3",
+     "owners": "Soderburg"
+    },
+    {
+     "place": 17,
+     "points": 6.0,
+     "call_name": "Janey",
+     "registered_name": "Nonstopp Les Charmes ARX TRP NARX PRX",
+     "owners": "Miller"
+    },
+    {
+     "place": 18,
+     "points": 6.0,
+     "call_name": "Link",
+     "registered_name": "Saesi Borealis Rittymmen at Cash Creek ARX TRP HCX SRA PRX",
+     "owners": "Armstrong"
+    },
+    {
+     "place": 19,
+     "points": 6.0,
+     "call_name": "Lucy",
+     "registered_name": "Sailaway Into The Night PR",
+     "owners": "Leinbach"
+    },
+    {
+     "place": 20,
+     "points": 6.0,
+     "call_name": "Rosie",
+     "registered_name": "Lucky Penny's Riveting Rosie At North Star ARX SRA TRP PRX",
+     "owners": "McHugh"
     }
    ],
-   "chart_url": "https://datawrapper.dwcdn.net/q52Ij/14/"
+   "chart_url": "https://datawrapper.dwcdn.net/q52Ij/15/"
   }
  },
  "all_time": {

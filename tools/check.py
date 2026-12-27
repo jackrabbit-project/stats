@@ -2524,6 +2524,10 @@ def check_cwa(check: Checker) -> None:
         check.expect(chart["as_of"] == kept["as_of"] and chart["as_of"] <= feed["guide_date"]
                      and chart["as_of"].startswith(str(season)),
                      f"{label}: {kind} date {chart['as_of']} is off")
+        # Final only when CWA's own heading says so, and then for the whole year.
+        check.expect(chart["final"] == ("final" in chart["label"].lower()) == stats[f"{kind}_final"]
+                     and (not chart["final"] or chart["as_of"] == f"{season}-12-31"),
+                     f"{label}: {kind} is marked final {chart['final']}, CWA's heading reads {chart['label']!r}")
         for row in rows:
             check.expect(row["dog"] in id_set, f"{label}: {kind} row {row['call_name']} has no whippet")
     check.expect(feed["guide_date"] == max([c["as_of"] for c in feed["standings"].values()] + [stats["guide_updated"]]),

@@ -127,9 +127,11 @@ WHIPPET_COLUMNS = ["id", "cwa_no", "call_name", "registered_name", "name", "owne
 LOC_RE = re.compile(r"^(\d{8})[\s-]+([A-Z]{2,5})$")
 
 STANDINGS_LINK_RE = re.compile(r"^(\d{4}) (Mid-Year|Year-End) Standings$")
+# "2026 Racing Standings as of 11/30/2026 (58 Race Meets)" through the year,
+# then "2026 Racing Final Standings (62 Race Meets)", with no date.
 CHART_TITLE_RE = re.compile(
-    r"(\d{4}) (High Combined|Racing|Conformation) Standings as of "
-    r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s*\((\d+) Race Meets\))?", re.IGNORECASE)
+    r"(\d{4}) (High Combined|Racing|Conformation) (?:Final Standings|Standings as of "
+    r"(\d{1,2})/(\d{1,2})/(\d{4}))(?:\s*\((\d+) Race Meets\))?", re.IGNORECASE)
 CHART_KINDS = {"high combined": "high_combined", "racing": "racing", "conformation": "conformation"}
 CHART_HEADERS = {
     "racing": ["Place", "NARX Points", "Call Name", "Reg Name", "Owner"],
@@ -327,7 +329,9 @@ def parse_chart(raw: bytes, title: str) -> tuple[str, dict]:
     return kind, {
         "label": " ".join(title.split()),
         "season": int(match.group(1)),
-        "as_of": _date(match.group(3), match.group(4), match.group(5)),
+        # Final standings carry no date: they stand for the whole year.
+        "as_of": _date(*match.group(3, 4, 5)) if match.group(3) else f"{match.group(1)}-12-31",
+        "final": match.group(3) is None,
         "meets": int(match.group(6)) if match.group(6) else None,
         "rows": rows,
     }
@@ -732,9 +736,11 @@ def build(snapshots: list[dict]) -> tuple[dict, dict]:
         "archive_shared_numbers": sum(w["duplicate_of"] is not None for w in archived),
         "list_only": len(list_only),
         "racing_as_of": racing["as_of"],
+        "racing_final": racing["final"],
         "racing_meets": racing["meets"],
         "racing_listed": len(racing["rows"]),
         "high_combined_as_of": standings["high_combined"]["as_of"],
+        "high_combined_final": standings["high_combined"]["final"],
         "high_combined_meets": standings["high_combined"]["meets"],
         "high_combined_listed": len(standings["high_combined"]["rows"]),
         "titles_total": len(awarded),
