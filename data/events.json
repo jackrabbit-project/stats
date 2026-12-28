@@ -2,9 +2,9 @@
   "seasons": [
     2026
   ],
-  "fetched": "2026-12-15",
+  "fetched": "2026-12-28",
   "source_url": "https://www.asfa.org/event/index.htm",
-  "calendar_pdf_url": null,
+  "calendar_pdf_url": "https://www.asfa.org/event/ASFA%20Calendar%2012-16-26%20Updates.pdf",
   "region_source": "ASFA Constitution & By-Laws, rev. 08/01/2026, Article V, Section 3",
   "regions": [
     {
@@ -2002,7 +2002,7 @@
       "venue": "Hanover",
       "state": "PA",
       "region": 8,
-      "premium_url": "https://www.asfa.org/event/Premium/UCBSC%20-%20EOY%202026%20-%20Rev%201%20(1).pdf",
+      "premium_url": "https://www.asfa.org/event/Premium/UCBSC%20-%20EOY%202026%20-%20Rev%203.pdf",
       "premium_inferred": false,
       "club": "Upper Chesapeake Bay Saluki Club"
     },

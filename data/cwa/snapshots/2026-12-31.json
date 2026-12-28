@@ -5,8 +5,8 @@
  "season": 2026,
  "standings_kind": "Year-End",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
- "sha256": "fb8e577b3352fe0ab8a173bf8ad1f08b8c6742235e51f125467e0bd68659c722",
- "fetched": "2026-12-27",
+ "sha256": "9f1600f203181bc0f30252a7895e4bcfdbca32a4846a06949d900b0883a3bea0",
+ "fetched": "2026-12-28",
  "standings": {
   "high_combined": {
    "label": "2026 High Combined Final Standings (62 Race Meets)",
@@ -11555,6 +11555,24 @@
     },
     {
      "number": 136,
+     "title": "DPCX",
+     "name": "All'aria Stormhold Mountain Air TRP ARX DPCX PRX",
+     "earned": "2026-11-07",
+     "year": 2026,
+     "owners": null,
+     "status": null
+    },
+    {
+     "number": 137,
+     "title": "DPCX",
+     "name": "Daisy's Thistle Fling TRP ARX DPCX PRX",
+     "earned": "2026-11-08",
+     "year": 2026,
+     "owners": null,
+     "status": null
+    },
+    {
+     "number": 138,
      "title": "DPCX",
      "name": "Mystic Run Cloak & Dagger ARX TRP DPCX",
      "earned": "2026-12-12",
@@ -23250,7 +23268,7 @@
     },
     {
      "cwa_no": "3183",
-     "call_name": "Cato-P",
+     "call_name": "Cato - P",
      "registered_name": "CH O'Neill's Catching Fire at Swiftcreek",
      "owner_raw": "Parisi / Borland",
      "grade": "D",
@@ -29661,7 +29679,7 @@
     },
     {
      "cwa_no": "2866",
-     "call_name": "Portia-B",
+     "call_name": "Portia - B",
      "registered_name": "Milescross Dreamy Dusky Wing TRP PR",
      "owner_raw": "Borstel",
      "grade": "D",
@@ -29879,7 +29897,7 @@
     },
     {
      "cwa_no": "3220",
-     "call_name": "Raven L",
+     "call_name": "Raven - L",
      "registered_name": "Deerpath Dark Horse PR2 TRP",
      "owner_raw": "Levine",
      "grade": "B",
@@ -29918,7 +29936,7 @@
     },
     {
      "cwa_no": "3563",
-     "call_name": "Raven S",
+     "call_name": "Raven - S",
      "registered_name": "Miss Ragan of Wyndsor PR",
      "owner_raw": "Szabo",
      "grade": "B",
@@ -30716,7 +30734,7 @@
     },
     {
      "cwa_no": "3372",
-     "call_name": "Ryder-R",
+     "call_name": "Ryder - R",
      "registered_name": "Dioro Rosmor Enjoy The Ride TRP ARX PR4",
      "owner_raw": "Rosko",
      "grade": "A",
@@ -32469,12 +32487,12 @@
     {
      "cwa_no": "3704",
      "call_name": "The Fonz",
-     "registered_name": "All'aria Stormhold Mountain Air TRP DPC ARX PRX",
+     "registered_name": "All'aria Stormhold Mountain Air TRP ARX DPCX PRX",
      "owner_raw": "Becze / Mitchell / Baratta",
      "grade": "B",
      "avg": 10.33333333,
      "dpc_points": null,
-     "dpc_status": "DPC",
+     "dpc_status": "DPCX",
      "hc": 4.0,
      "arx_points": null,
      "arx_status": "ARX",
@@ -32625,12 +32643,12 @@
     {
      "cwa_no": "3649",
      "call_name": "Tissy",
-     "registered_name": "Daisy's Thistle Fling TRP DPC ARX PRX",
+     "registered_name": "Daisy's Thistle Fling TRP ARX DPCX PRX",
      "owner_raw": "Thomas",
      "grade": "B",
      "avg": 10.33333333,
      "dpc_points": null,
-     "dpc_status": "DPC",
+     "dpc_status": "DPCX",
      "hc": 1.0,
      "arx_points": null,
      "arx_status": "ARX",
