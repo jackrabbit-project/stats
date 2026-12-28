@@ -39,9 +39,8 @@
        counted on the day it names. It is kept by hand: when a year is over
        its full totals take the place of so_far.
 
-       Two kinds of figure are not a whole count, and are drawn dashed with
-       open dots so they are never read as one: the year so far, and AOK9's
-       years known for sprint and oval only. */
+       The year so far is not a whole count, and is drawn dashed to an open
+       dot so it is never read as one. */
     pageFeed('participation.html', 'participation', 'data/participation.json', render);
 
     function render(feed) {
@@ -64,13 +63,10 @@
         fcat: { name: 'AKC Fast CAT', short: 'Fast CAT', body: 'Fast CAT' },
         akc: { name: 'AKC lure coursing', short: 'AKC lure coursing', body: 'AKC' },
         asfa: { name: 'ASFA lure coursing', short: 'ASFA lure coursing', body: 'ASFA' },
-        aok9: { name: 'AOK9, all programs', short: 'AOK9', body: 'AOK9' },
+        aok9: { name: 'AOK9', short: 'AOK9', body: 'AOK9' },
       };
       const FCAT_FIRST = rows.find((r) => r.fcat != null).year;
-      // AOK9 is all its programs together from the first year its calendar is
-      // at hand; before that only its sprint and oval meets can be counted.
       const AOK9_FIRST = feed.events.find((r) => r.aok9 != null).year;
-      const AOK9_WHOLE = Math.min(...Object.keys(feed.aok9_source.calendars).map(Number));
       // What is counted, and two ways into each: everything, where the change
       // since a year is what compares (Fast CAT dwarfs the others), and
       // without Fast CAT, where the totals themselves can be compared.
@@ -85,8 +81,8 @@
         events: {
           label: 'Events held', units: 'events', had: 'held', rows: upToNow(feed.events, 'events'),
           views: {
-            all: { label: 'All four', series: ['fcat', 'aok9', 'asfa', 'akc'], as: 'change', from: { change: 2019, total: FCAT_FIRST } },
-            few: { label: 'Without Fast CAT', series: ['akc', 'asfa', 'aok9'], as: 'total', from: { change: FIRST, total: FIRST } },
+            all: { label: 'All four', series: ['fcat', 'aok9', 'asfa', 'akc'], as: 'change', from: { change: AOK9_FIRST, total: FCAT_FIRST } },
+            few: { label: 'Without Fast CAT', series: ['akc', 'asfa', 'aok9'], as: 'total', from: { change: AOK9_FIRST, total: FIRST } },
           },
         },
       };
@@ -99,16 +95,11 @@
       const counting = () => COUNTS[state.count];
       const view = () => counting().views[state.show];
       const fromYear = () => view().from[view().as];
-      // The years a line has a figure for, and the first that is a whole count:
-      // a change is only ever measured from a whole one.
+      // The years a line has a figure for. A change can only be measured from
+      // a year every line has; totals can join in as they start.
       const begins = (id) => counting().rows.find((r) => r[id] != null).year;
       const finish = (id) => counting().rows.filter((r) => r[id] != null).pop().year;
-      const whole = (id) => (id === 'aok9' ? AOK9_WHOLE : begins(id));
-      const loose = (id, year) => unfinished(year) || year < whole(id);
-      // Where a line starts on the chart as it stands.
-      const opens = (id) => Math.max(fromYear(), view().as === 'change' ? whole(id) : begins(id));
-      // Every line but AOK9's, which joins when it can, starts together.
-      const earliest = (as) => (as === 'change' ? Math.max(...view().series.filter((id) => id !== 'aok9').map(begins)) : FIRST);
+      const earliest = (as) => (as === 'change' ? Math.max(...view().series.map(begins)) : FIRST);
       const setFrom = (year) => Object.keys(MEASURES).forEach((as) => { if (year >= earliest(as)) view().from[as] = year; });
 
       // The address carries the choices, so a shared link opens the same chart.
@@ -119,9 +110,9 @@
       // While a line glides between two years, its figures are those of the
       // nearer one: only numbers that were counted are ever shown.
       const reached = () => Math.round(state.year);
-      // Change is measured from the chosen year, or from a line's own first
-      // whole year where that comes later.
-      const base = (id) => Math.max(fromYear(), whole(id));
+      // A line starts at the chosen year, or at its own first year where that
+      // comes later, and its change is measured from there.
+      const base = (id) => Math.max(fromYear(), begins(id));
       const change = (id, year) => at(year)[id] / at(base(id))[id] - 1;
       const pct = (v) => {
         const p = Math.abs(v * 100);
@@ -143,7 +134,7 @@
           <div class="tbl-wrap"><table class="tbl">
             <thead><tr><th scope="col">Year</th>${cols.map(([, label]) => `<th scope="col" class="num">${label}</th>`).join('')}</tr></thead>
             <tbody>${[...list].reverse().map((r) => `
-              <tr><td class="font-semibold whitespace-nowrap">${r.year}${unfinished(r.year) ? ' so far' : ''}</td>${cols.map(([id]) => `<td class="num">${n(r[id])}${id === 'aok9' && r[id] != null && r.year < AOK9_WHOLE ? '*' : ''}</td>`).join('')}</tr>`).join('')}
+              <tr><td class="font-semibold whitespace-nowrap">${r.year}${unfinished(r.year) ? ' so far' : ''}</td>${cols.map(([id]) => `<td class="num">${n(r[id])}</td>`).join('')}</tr>`).join('')}
             </tbody>
           </table></div>
         </div>`;
@@ -195,13 +186,12 @@
           <h2 class="card-title">${icon('list')}Every year</h2>
           <div class="grid lg:grid-cols-2 gap-x-10 gap-y-6">
             ${table('Entries', rows, [['asfa', 'ASFA lure coursing'], ['akc', 'AKC lure coursing'], ['fcat', 'AKC Fast CAT']])}
-            ${table('Events held', COUNTS.events.rows, [['asfa', 'ASFA lure coursing'], ['akc', 'AKC lure coursing'], ['fcat', 'AKC Fast CAT'], ['aok9', 'AOK9, all programs']])}
+            ${table('Events held', COUNTS.events.rows, [['asfa', 'ASFA lure coursing'], ['akc', 'AKC lure coursing'], ['fcat', 'AKC Fast CAT'], ['aok9', 'AOK9']])}
           </div>
           <p class="text-xs text-asfa-text/70 mt-3">
             ${NOW ? `${NOW.year} so far: ASFA ${through('asfa')}, AKC lure coursing ${through('akc')}, Fast CAT ${through('fcat')}
             (AKC gives its entries only in the yearly book), AOK9 ${through('aok9')}.` : ''}
-            * AOK9 sprint and oval only, ${AOK9_FIRST} to ${AOK9_WHOLE - 1}; its lure coursing in those years is not known. AOK9 publishes no yearly
-            entries. Fast CAT's first year in AKC's books is ${FCAT_FIRST}. Many events were canceled in 2020.</p>
+            AOK9 publishes no yearly entries. Fast CAT's first year in AKC's books is ${FCAT_FIRST}. Many events were canceled in 2020.</p>
         </section>
 
         <section class="card" id="about">
@@ -215,13 +205,10 @@
             <li><strong>AKC lure coursing</strong> is AKC's lure coursing trials. Its lure coursing tests are not included.</li>
             <li><strong>AKC Fast CAT</strong> is a lure sport, not lure coursing: a timed 100-yard dash, open to every breed and to mixed breeds.
               AKC's Coursing Ability Test (CAT) is a separate event and is not included.</li>
-            <li><strong>AOK9</strong> is all its programs together: sprint racing, oval racing and lure coursing. ${listed(Object.entries(calendars).map(([year, c]) =>
-              `${year}${unfinished(Number(year)) ? ' so far' : ''} is the ${n(c.sprint + c.oval + c.lure_coursing)} meets and trials on AOK9's calendar (${c.sprint} sprint, ${c.oval} oval, ${c.lure_coursing} lure coursing)`))},
-              leaving out those marked canceled, not run or without entries. Of these, ${listed(Object.entries(calendars).map(([year, c]) => `${c.no_number} in ${year}`))} had
-              no meet number when read, so they may not all have been held.</li>
-            <li><strong>AOK9 from ${AOK9_FIRST} to ${AOK9_WHOLE - 1}</strong> is sprint and oval only, by the highest meet number in its two grading guides, and may
-              read slightly low. Those years are drawn apart and never joined to the full count, so the step up in ${AOK9_WHOLE} is not
-              mistaken for growth.</li>
+            <li><strong>AOK9</strong> is its sprint racing, oval racing and lure coursing together. ${listed(Object.entries(calendars).map(([year, c]) =>
+              `${year}${unfinished(Number(year)) ? ' so far' : ''} is the ${n(c.sprint + c.oval + c.lure_coursing)} meets and trials on its calendar (${c.sprint} sprint, ${c.oval} oval, ${c.lure_coursing} lure coursing)`))},
+              leaving out those marked canceled, not run or without entries. ${AOK9_FIRST} to ${Math.min(...Object.keys(calendars).map(Number)) - 1} are the meets numbered in its sprint and oval
+              grading guides.</li>
             <li>When AKC restated a year's entries in its next book, by at most 66, the later figure is used.</li>
             <li>ASFA's report counts entries by region and again by breed, and the two differ slightly in four of these
               years, most in 2024 (6,825 by region, 6,725 by breed). The by-region totals are used here.</li>
@@ -263,7 +250,7 @@
         const value = (id, year) => (v.as === 'change' ? change(id, year) * 100 : at(year)[id]);
         const span = [];
         for (let y = start; y <= LAST; y += 1) span.push(y);
-        const counted = (id) => span.filter((y) => y >= opens(id) && y <= finish(id));
+        const counted = (id) => span.filter((y) => y >= base(id) && y <= finish(id));
         const all = ids.flatMap((id) => counted(id).map((y) => value(id, y)));
         const W = Math.max(280, plot.clientWidth);
         const wide = W >= 600;
@@ -318,12 +305,8 @@
           const here = Math.floor(state.year + 1e-6);
           const told = reached();
           const tipsAt = ids.map((id) => {
-            if (here < opens(id)) return null; // a line that starts later
-            // A line stops at its last figure, and steps, not glides, from a
-            // count of some programs to a count of them all.
-            let where = Math.min(state.year, finish(id));
-            const on = Math.floor(where + 1e-6);
-            if (on + 1 === whole(id)) where = Math.round(where);
+            if (here < base(id)) return null; // a line that starts later
+            const where = Math.min(state.year, finish(id)); // or stops sooner
             const from = Math.floor(where + 1e-6);
             const past = where - from;
             const now = value(id, from);
@@ -334,23 +317,18 @@
             [lines[i], looseLines[i], marks[i], dots[i], ends[i]].forEach((el) => el.classList.toggle('hidden', !tipsAt[i]));
             if (!tipsAt[i]) return;
             const { px, py, where } = tipsAt[i];
-            // The line through these years, then on to its moving end if that
-            // lies beyond them and before the stop.
-            const path = (a, b, stop) => {
-              let d = '';
-              for (let yr = a; yr <= Math.min(b, where + 1e-6); yr += 1) d += `${d ? 'L' : 'M'}${x(yr).toFixed(1)},${y(value(id, yr)).toFixed(1)}`;
-              return d && where <= stop ? `${d}L${px.toFixed(1)},${py.toFixed(1)}` : d;
-            };
-            lines[i].setAttribute('d', path(Math.max(opens(id), whole(id)), Math.min(FULL, finish(id)), FULL));
-            looseLines[i].setAttribute('d', path(opens(id), whole(id) - 1, whole(id) - 1)
-              + (where > FULL + 1e-6 ? path(FULL, FULL, LAST) : ''));
+            const to = `L${px.toFixed(1)},${py.toFixed(1)}`;
+            const spot = (yr) => `${x(yr).toFixed(1)},${y(value(id, yr)).toFixed(1)}`;
+            const passed = counted(id).filter((yr) => yr <= Math.min(FULL, where + 1e-6));
+            lines[i].setAttribute('d', `M${passed.map(spot).join('L')}${where <= FULL ? to : ''}`);
+            looseLines[i].setAttribute('d', where > FULL + 1e-6 ? `M${spot(FULL)}${to}` : '');
             dots[i].setAttribute('cx', px);
             dots[i].setAttribute('cy', py);
-            dots[i].classList.toggle('trend-open', loose(id, Math.min(told, finish(id))));
+            dots[i].classList.toggle('trend-open', unfinished(Math.min(told, finish(id))));
             // A dot on each year already passed: those are the figures.
             if (marked !== here) {
               marks[i].innerHTML = counted(id).filter((yr) => yr <= here).map((yr) =>
-                `<circle${loose(id, yr) ? ' class="trend-open"' : ''} cx="${x(yr).toFixed(1)}" cy="${y(value(id, yr)).toFixed(1)}" r="${perYear < 24 ? 2 : 3}"/>`).join('');
+                `<circle${unfinished(yr) ? ' class="trend-open"' : ''} cx="${x(yr).toFixed(1)}" cy="${y(value(id, yr)).toFixed(1)}" r="${perYear < 24 ? 2 : 3}"/>`).join('');
             }
           });
           marked = here;
@@ -384,8 +362,8 @@
           cross.setAttribute('x1', x(yr));
           cross.setAttribute('x2', x(yr));
           cross.classList.remove('hidden');
-          const beside = (id) => (unfinished(yr) ? ` (${through(id)})` : loose(id, yr) ? ' (sprint and oval)' : yr > base(id) ? ` (${pct(change(id, yr))})` : '');
-          tip.innerHTML = `<strong>${yr}${unfinished(yr) ? ' so far' : ''}</strong>${ids.filter((id) => yr >= opens(id)).map((id) => `<span class="trend-key trend-${id}">${SERIES[id].short}:
+          const beside = (id) => (unfinished(yr) ? ` (${through(id)})` : yr > base(id) ? ` (${pct(change(id, yr))})` : '');
+          tip.innerHTML = `<strong>${yr}${unfinished(yr) ? ' so far' : ''}</strong>${ids.filter((id) => yr >= base(id)).map((id) => `<span class="trend-key trend-${id}">${SERIES[id].short}:
             ${at(yr)[id] == null ? 'not published yet' : `${n(at(yr)[id])}${beside(id)}`}</span>`).join('')}`;
           tip.classList.remove('hidden');
           const tipW = tip.offsetWidth;
@@ -411,7 +389,7 @@
         told = key;
         const row = at(year);
         const start = year === first;
-        const running = v.series.filter((id) => row[id] != null && year >= opens(id));
+        const running = v.series.filter((id) => row[id] != null);
         const ranked = [...running].sort((a, b) => row[b] - row[a]);
         // What the others did: together where they share a starting year, and
         // on its own for a line that joined later.
@@ -446,13 +424,12 @@
           <p class="font-mono text-[11px] uppercase tracking-widest text-asfa-muted">${unfinished(year) ? 'So far this year' : start ? 'Starting year' : `Compared with ${first}`}</p>
           <p class="font-display text-3xl font-semibold tabular-nums mt-0.5">${year}</p>
           <dl class="mt-2">${v.series.map((id) => {
-            const drawn = row[id] != null && year >= opens(id);
-            const delta = drawn && year >= base(id) ? pct(change(id, year)) : '';
-            const [big, small] = !drawn ? ['—', year > finish(id) ? 'entries not published yet' : `starts in ${opens(id)}`]
-              : unfinished(year) ? (v.as === 'change' ? [delta, `${base(id) > first ? `Since ${base(id)}: ` : ''}${n(row[id])} ${units} ${through(id)}`] : [n(row[id]), through(id)])
-                : loose(id, year) ? [n(row[id]), 'sprint and oval only']
-                  : v.as === 'change' ? [delta, `${n(row[id])} ${units}`]
-                    : [n(row[id]), year === base(id) ? units : `${delta} since ${base(id)}`];
+            const opening = year === base(id);
+            const delta = row[id] == null ? '' : pct(change(id, year));
+            const [big, small] = row[id] == null ? ['—', year > finish(id) ? 'entries not published yet' : `starts in ${begins(id)}`]
+              : unfinished(year) ? (v.as === 'change' ? [delta, `${n(row[id])} ${units} ${through(id)}`] : [n(row[id]), through(id)])
+                : v.as === 'change' ? [delta, `${n(row[id])} ${units}`]
+                  : [n(row[id]), opening ? units : `${delta} since ${base(id)}`];
             return `
             <div class="trend-row trend-${id}">
               <dt><span class="trend-key trend-${id} font-semibold">${SERIES[id].name}</span>
@@ -462,7 +439,7 @@
           }).join('')}</dl>
           <p class="font-display text-xl font-semibold mt-4 leading-snug">${headline}</p>
           <p class="text-sm text-asfa-text/80 mt-1">${detail}</p>`;
-        const spoken = running.map((id) => `${SERIES[id].name} ${n(row[id])} ${units}${unfinished(year) ? ` ${through(id)}` : loose(id, year) ? ', sprint and oval only' : year === base(id) ? '' : `, ${moved(change(id, year))} since ${base(id)}`}`).join('; ');
+        const spoken = running.map((id) => `${SERIES[id].name} ${n(row[id])} ${units}${unfinished(year) ? ` ${through(id)}` : year === base(id) ? '' : `, ${moved(change(id, year))} since ${base(id)}`}`).join('; ');
         slider.setAttribute('aria-valuetext', `${year}${unfinished(year) ? ' so far' : ''}: ${spoken}`);
         plot.setAttribute('aria-label', `Line chart, ${first} to ${year}${unfinished(year) ? ' so far' : ''}. ${spoken}. The tables below have every year.`);
         document.getElementById('year-out').textContent = year;
@@ -498,9 +475,6 @@
             ? `Fast CAT is so much larger that the others sit near the bottom; choose % change, or ${counting().views.few.label}, to see them move.` : '',
           v.series.includes('fcat') && FCAT_FIRST > first ? `Fast CAT's first year was ${FCAT_FIRST}.` : '',
           NOW ? `The dashed step to ${NOW.year} is the year so far, not a full year.` : '',
-          v.series.includes('aok9') && first < AOK9_WHOLE
-            ? (v.as === 'change' ? `AOK9 starts at 0% in ${AOK9_WHOLE}, the first year all its programs can be counted.`
-              : `AOK9 is all its programs from ${AOK9_WHOLE}; the dashed piece before that is sprint and oval only.`) : '',
           first === 2020 ? 'Many events were canceled in 2020, so change measured from it looks larger than it was.' : '',
           v.as === 'change' && v.series.includes('fcat') && first === FCAT_FIRST ? `${FCAT_FIRST} was Fast CAT's first year, so its rise from there is steep.` : '',
         ].filter(Boolean).join(' ');

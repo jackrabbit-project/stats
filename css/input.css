@@ -1479,8 +1479,7 @@ button[data-section] { min-height: 32px; }
 .trend-loose { stroke-dasharray: 2 6; }
 .trend-marks { fill: rgb(var(--series)); }
 .trend-dot { fill: rgb(var(--series)); stroke: rgb(var(--surface)); stroke-width: 2; }
-/* An open dot is a figure that is not a whole count: the year so far, or
-   some of a body's programs. */
+/* An open dot is the year so far, not a whole count. */
 .trend-marks .trend-open, .trend-dot.trend-open { fill: rgb(var(--surface)); stroke: rgb(var(--series)); stroke-width: 2; }
 .trend-end { fill: rgb(var(--ink)); font-weight: 600; paint-order: stroke; stroke: rgb(var(--surface)); stroke-width: 4px; stroke-linejoin: round; }
 .chart-grid .trend-zero { stroke: rgb(var(--ink-muted)); }
