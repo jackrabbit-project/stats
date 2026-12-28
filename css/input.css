@@ -1476,8 +1476,12 @@ button[data-section] { min-height: 32px; }
 .trend-aok9 { --series: var(--trend-aok9); }
 .trend svg { display: block; overflow: visible; font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
 .trend-line { fill: none; stroke: rgb(var(--series)); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend-loose { stroke-dasharray: 2 6; }
 .trend-marks { fill: rgb(var(--series)); }
 .trend-dot { fill: rgb(var(--series)); stroke: rgb(var(--surface)); stroke-width: 2; }
+/* An open dot is a figure that is not a whole count: the year so far, or
+   some of a body's programs. */
+.trend-marks .trend-open, .trend-dot.trend-open { fill: rgb(var(--surface)); stroke: rgb(var(--series)); stroke-width: 2; }
 .trend-end { fill: rgb(var(--ink)); font-weight: 600; paint-order: stroke; stroke: rgb(var(--surface)); stroke-width: 4px; stroke-linejoin: round; }
 .chart-grid .trend-zero { stroke: rgb(var(--ink-muted)); }
 .trend-note line { stroke: rgb(var(--ink-muted)); stroke-width: 1; stroke-dasharray: 3 4; }

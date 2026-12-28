@@ -1700,8 +1700,8 @@ function footerSource(sectionKey, feed) {
     return `
         <p>
           Yearly totals reproduced from ASFA's Records Committee report and the American Kennel Club's
-          Annual Statistics${feed ? `, through ${feed.years[feed.years.length - 1].year}` : ''}; AOK9 meets counted from
-          the meet numbers in its grading guides. Each body's own records are authoritative wherever they
+          Annual Statistics${feed ? `, through ${feed.years[feed.years.length - 1].year}` : ''}; AOK9 counted from its
+          calendars and grading guides${feed && feed.so_far ? `; ${feed.so_far.year} so far from ASFA's trial results and AKC's Event Search` : ''}. Each body's own records are authoritative wherever they
           disagree with this page.
         </p>`;
   }

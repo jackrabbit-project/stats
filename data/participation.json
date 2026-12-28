@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "years": [
   {"year": 2010, "asfa": 12614, "akc": 10081, "fcat": null},
   {"year": 2011, "asfa": 11412, "akc": 10756, "fcat": null},
@@ -34,8 +34,18 @@
   {"year": 2022, "asfa": 168, "akc": 188, "fcat": 2398, "aok9": 101},
   {"year": 2023, "asfa": 174, "akc": 205, "fcat": 3000, "aok9": 85},
   {"year": 2024, "asfa": 199, "akc": 220, "fcat": 3511, "aok9": 107},
-  {"year": 2025, "asfa": 190, "akc": 208, "fcat": 3747, "aok9": 133}
+  {"year": 2025, "asfa": 190, "akc": 208, "fcat": 3747, "aok9": 146}
  ],
+ "so_far": {
+  "year": 2026,
+  "entries": {"asfa": 5971, "akc": 6456, "fcat": null},
+  "events": {"asfa": 181, "akc": 201, "fcat": 3857, "aok9": 152},
+  "asfa": {"through": "2026-12-06", "trials": 181, "entries": 5971, "url": "https://www.asfa.org/trial/index0111.html"},
+  "akc": {"through": "2026-12-27", "trials": 201, "results_pending": 5, "dogs": 6456, "trial_entries": 6623, "url": "https://webapps.akc.org/event-search/#/results"},
+  "fcat": {"through": "2026-12-27", "events": 3857, "url": "https://webapps.akc.org/event-search/#/results"},
+  "aok9": {"through": "2026-12-27", "sprint": 117, "oval": 24, "lure_coursing": 11, "no_number": 10},
+  "same_count": {"year": 2025, "asfa_trials": 189, "asfa_entries": 6756, "akc_trials": 207, "akc_dogs": 7385, "fcat_events": 3745}
+ },
  "asfa_source": {
   "title": "ASFA Records Committee Report & Statistics 2005–2025",
   "to": "2026 Annual Convention of Delegates",
@@ -48,22 +58,22 @@
   "trials": {"2010": 303, "2011": 280, "2012": 266, "2013": 268, "2014": 273, "2015": 275, "2016": 271, "2017": 253, "2018": 226, "2019": 197, "2020": 107, "2021": 180, "2022": 168, "2023": 174, "2024": 199, "2025": 190}
  },
  "aok9_source": {
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "guides": [
    {
     "sport": "sprint",
     "title": "AOK9 Sprint Grading Guide",
     "url": "https://docs.google.com/spreadsheets/d/1fsoX7xh3Inj9Bgsvzs6GGQp36KSHp7Wwfp_hsBBj7sQ/edit?usp=sharing",
-    "highest_meet_number": {"2022": 80, "2023": 68, "2024": 88, "2025": 110}
+    "highest_meet_number": {"2022": 80, "2023": 68, "2024": 88}
    },
    {
     "sport": "oval",
     "title": "AOK9 Oval Grading Guide",
     "url": "https://docs.google.com/spreadsheets/d/1RzVbnMnqTMSwE68Hk0Hym1zxmbcr31xh/edit?usp=sharing",
-    "highest_meet_number": {"2022": 21, "2023": 17, "2024": 19, "2025": 23}
+    "highest_meet_number": {"2022": 21, "2023": 17, "2024": 19}
    }
   ],
-  "calendar_2025": {"sprint": 110, "oval": 23, "lure_coursing": 6}
+  "calendars": {"2025": {"sprint": 116, "oval": 24, "lure_coursing": 6, "no_number": 6}}
  },
  "akc_books": [
   {

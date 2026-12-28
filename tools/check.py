@@ -1258,14 +1258,19 @@ def check_participation(check: Checker) -> None:
                 check.expect(int(year) in (book["book"], book["book"] - 1),
                              f"participation: AKC's {book['book']} book cannot give {year}'s events")
                 held[series, int(year)] = value
+    # AOK9: all its programs from the years its calendar is at hand; before
+    # that its sprint and oval guides' highest meet numbers.
     guides = {guide["sport"]: guide["highest_meet_number"] for guide in feed["aok9_source"]["guides"]}
+    calendars = feed["aok9_source"]["calendars"]
     check.expect(set(guides) == {"sprint", "oval"} and set(guides["sprint"]) == set(guides["oval"]),
                  "participation: AOK9's sprint and oval guides do not cover the same years")
-    for sport, numbers in guides.items():
-        check.expect(numbers.get("2025") == feed["aok9_source"]["calendar_2025"][sport],
-                     f"participation: AOK9's {sport} guide and its 2025 calendar differ")
+    check.expect(max(map(int, guides["sprint"])) + 1 == min(map(int, calendars)),
+                 "participation: AOK9's calendars do not take over where its guides stop")
+    for numbers in guides.values():
         for year, value in numbers.items():
             held["aok9", int(year)] = held.get(("aok9", int(year)), 0) + value
+    for year, counted in calendars.items():
+        held["aok9", int(year)] = counted["sprint"] + counted["oval"] + counted["lure_coursing"]
     for row in events:
         year = row["year"]
         check.expect(row["asfa"] == asfa["trials"].get(str(year)), f"participation: ASFA trials {year} differ from its report")
@@ -1275,6 +1280,32 @@ def check_participation(check: Checker) -> None:
     for series in ("asfa", "akc", "fcat", "aok9"):
         shown = [row[series] is not None for row in events]
         check.expect(shown[-1] and shown == sorted(shown), f"participation: {series} events have a gap after their first year")
+
+    # The year still running: its figures are the ones its sources give, each
+    # through a day in that year, and it never stands beside its own full year.
+    now = feed.get("so_far")
+    if now:
+        check.expect(now["year"] == years[-1] + 1, "participation: the year so far does not follow the last full year")
+        for series in ("asfa", "akc", "fcat", "aok9"):
+            check.expect(now[series]["through"][:4] == str(now["year"]) and now[series]["through"] <= feed["checked"],
+                         f"participation: {series} so far runs through {now[series]['through']}")
+        check.expect(now["entries"] == {"asfa": now["asfa"]["entries"], "akc": now["akc"]["dogs"], "fcat": None},
+                     "participation: entries so far differ from their sources")
+        check.expect(now["events"] == {"asfa": now["asfa"]["trials"], "akc": now["akc"]["trials"], "fcat": now["fcat"]["events"],
+                                       "aok9": now["aok9"]["sprint"] + now["aok9"]["oval"] + now["aok9"]["lure_coursing"]},
+                     "participation: events so far differ from their sources")
+        check.expect(now["akc"]["dogs"] <= now["akc"]["trial_entries"], "participation: more AKC dogs competed than were entered")
+        # Counting the last full year the same way must land within 2% of
+        # what the body published, or the two are not the same measure.
+        same, last_entries, last_events = now["same_count"], rows[-1], events[-1]
+        check.expect(same["year"] == years[-1], "participation: the like-for-like count is not of the last full year")
+        for name, value, published in (("ASFA trials", same["asfa_trials"], last_events["asfa"]),
+                                       ("ASFA entries", same["asfa_entries"], last_entries["asfa"]),
+                                       ("AKC trials", same["akc_trials"], last_events["akc"]),
+                                       ("AKC dogs", same["akc_dogs"], last_entries["akc"]),
+                                       ("Fast CAT events", same["fcat_events"], last_events["fcat"])):
+            check.expect(abs(value - published) <= 0.02 * published,
+                         f"participation: {name} counted the way {now['year']} is come to {value}, published {published}")
 
 
 def check_akc(check: Checker) -> None:
