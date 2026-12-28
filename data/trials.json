@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "as_of": "2026-12-06",
-  "generated": "2026-12-24",
+  "generated": "2026-12-28",
   "source_url": "https://www.asfa.org/trial/index0111.html",
   "months": [
     "2026-01",
@@ -2601,7 +2601,7 @@
         "Greyhound": 1,
         "Pharaoh Hound": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R2",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R22",
       "club": "Iowa Coursing Association",
       "club_slug": "iowa-coursing-association",
       "region": 5,
@@ -3147,7 +3147,7 @@
       "by_breed": {
         "Irish Wolfhound": 9
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R21",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R41",
       "club": "Irish Wolfhound Club of America",
       "club_slug": "irish-wolfhound-club-of-america",
       "region": 6,
@@ -3177,7 +3177,7 @@
         "Pharaoh Hound": 1,
         "Saluki": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R22",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R42",
       "club": "Ibizan Hound Club of the United States",
       "club_slug": "ibizan-hound-club-of-the-united-states",
       "region": 5,
@@ -3206,7 +3206,7 @@
         "LCI Sighthound Mix": 1,
         "Saluki": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R23",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R43",
       "club": "Central Coast Association of Sighthounds",
       "club_slug": "central-coast-association-of-sighthounds",
       "region": 10,
@@ -3228,7 +3228,7 @@
       "by_breed": {
         "Ibizan Hound": 12
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R24",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R44",
       "club": "Ibizan Hound Club of the United States",
       "club_slug": "ibizan-hound-club-of-the-united-states",
       "region": 5,
@@ -3259,7 +3259,7 @@
         "Silken Windhound": 2,
         "Rhodesian Ridgeback": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R25",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R45",
       "club": "Northern Azawakh Association",
       "club_slug": "northern-azawakh-association",
       "region": 9,
@@ -3290,7 +3290,7 @@
         "Afghan Hound": 1,
         "Rhodesian Ridgeback": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R26",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R46",
       "club": "Northern Azawakh Association",
       "club_slug": "northern-azawakh-association",
       "region": 9,
@@ -3319,7 +3319,7 @@
         "Saluki": 2,
         "Greyhound": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R27",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R47",
       "club": "Western Washington Whippet Association",
       "club_slug": "western-washington-whippet-association",
       "region": 1,
@@ -3344,7 +3344,7 @@
         "LCI Large": 4,
         "LCI Small": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R28",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R",
       "club": "California Coursing Association",
       "club_slug": "california-coursing-association",
       "region": 10,
@@ -3369,7 +3369,7 @@
         "LCI Large": 4,
         "LCI Sighthound Mix": 1
       },
-      "results_url": "https://www.asfa.org/trial/index0526.html#R29",
+      "results_url": "https://www.asfa.org/trial/index0526.html#R2",
       "club": "California Coursing Association",
       "club_slug": "california-coursing-association",
       "region": 10,
@@ -5991,8 +5991,7 @@
         "Rhodesian Ridgeback": 2,
         "Irish Wolfhound": 1
       },
-      "results_url": "https://www.asfa.org/trial/index1026.html#R28",
-      "results_block": 2,
+      "results_url": "https://www.asfa.org/trial/index1026.html#R30",
       "club": "Nebraska Coursing Association",
       "club_slug": "nebraska-coursing-association",
       "region": 5,
@@ -6020,8 +6019,7 @@
         "Borzoi": 2,
         "LCI Sighthound Mix": 2
       },
-      "results_url": "https://www.asfa.org/trial/index1026.html#R28",
-      "results_block": 3,
+      "results_url": "https://www.asfa.org/trial/index1026.html#R31",
       "club": "Southern Idaho Sighthound Field Association",
       "club_slug": "southern-idaho-sighthound-field-association",
       "region": 1,
@@ -6639,8 +6637,7 @@
         "LCI Sighthound Mix": 1,
         "LCI Small": 1
       },
-      "results_url": "https://www.asfa.org/trial/index1226.html#R2",
-      "results_block": 2,
+      "results_url": "https://www.asfa.org/trial/index1226.html#R2:~:text=43rd%20Annual%20Allegheny%20Derby,-BASENJI%20Judge%3A%20Don%20White",
       "club": "Tri-State Sighthound Club",
       "club_slug": "tri-state-sighthound-club",
       "region": 8,

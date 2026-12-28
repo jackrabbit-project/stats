@@ -41,6 +41,7 @@ import unicodedata
 from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -226,8 +227,8 @@ def split_ref(ref: str) -> tuple[str, int]:
     return name, int(nth) if nth else 1
 
 
-def detail_blocks(html: str) -> list[tuple[str, str]]:
-    """Each trial's detail block as (reference, flattened text).
+def block_starts(html: str) -> list[tuple[int, str]]:
+    """Where each trial's detail block starts on a page, and its reference.
 
     Anchor names repeat in two ways. A stray duplicate "R1" often sits a few
     characters after a real anchor, or at the end of a block, with no
@@ -254,11 +255,69 @@ def detail_blocks(html: str) -> list[tuple[str, str]]:
                     and _heads_a_trial(_flat(html[anchors[-1][0]:start]))):
                 repeats += 1
                 anchors.append((start, f"{name}/{repeats}"))
+    return anchors
+
+
+def detail_blocks(html: str) -> list[tuple[str, str]]:
+    """Each trial's detail block as (reference, flattened text)."""
+    anchors = block_starts(html)
     blocks = []
     for i, (start, ref) in enumerate(anchors):
         end = anchors[i + 1][0] if i + 1 < len(anchors) else len(html)
         blocks.append((ref, _flat(html[start:end])))
     return blocks
+
+
+def link_targets(html: str) -> dict[str, int]:
+    """Where a browser goes for each "#label" on a page: to the first element
+    with that id, and only when there is none to the first <a name>.
+
+    ASFA's anchors carry both, and they can disagree: on the May 2026 page
+    the eighth trial is name="R8" id="R28" and the twenty-eighth is
+    name="R28" id="R", so "#R28" opens the eighth trial.
+    """
+    live = re.sub(r"<!--.*?-->|<script\b.*?</script>", lambda m: " " * len(m.group(0)), html, flags=re.S | re.I)
+    ids: dict[str, int] = {}
+    names: dict[str, int] = {}
+    for tag in re.finditer(r"<([a-z][a-z0-9]*)\b([^>]*)>", live, re.I):
+        for kind, label in re.findall(r'(?<![\w-])(id|name)\s*=\s*"([^"]+)"', tag.group(2), re.I):
+            if kind.lower() == "id":
+                ids.setdefault(label, tag.start())
+            elif tag.group(1).lower() == "a":
+                names.setdefault(label, tag.start())
+    return {**names, **ids}
+
+
+def block_link(html: str, start: int, ref: str, targets: dict[str, int]) -> str:
+    """The "#..." that opens a page at the detail block starting at `start`.
+
+    The block's own name when a browser lands there, else any other label
+    that does. Where ASFA gave two blocks the very same labels (December
+    2026: both trials are name="R2" id="R2"), a text link finds the last
+    line of the block's heading by the stake that follows it. Failing all
+    of that, nothing: the link opens the page at its list of trials, never
+    at another trial's results.
+    """
+    def reaches(label: str) -> bool:
+        at = targets.get(label)
+        return (at is not None and abs(at - start) < 1500
+                and not _flat(html[min(at, start):max(at, start)]))
+
+    own = f"R{split_ref(ref)[0]}"
+    label = own if reaches(own) else next(
+        (other for other in sorted(targets, key=targets.get) if reaches(other)), None)
+    if label:
+        return f"#{quote(label)}"
+
+    cells = [m.start() for m in re.finditer(r"<td\b", html[start:start + 3000], re.I)]
+    close = html.find("</td>", start)
+    if close > 0 and cells:
+        lines = [line for line in map(_flat, re.split(r"<br\s*/?>", html[start:close], flags=re.I)) if line]
+        stake = _flat(html[start + cells[0]:html.find("</td>", start + cells[0])])
+        if lines and stake and _flat(html).count(f"{lines[-1]} {stake}") == 1:
+            words = [quote(text, safe="").replace("-", "%2D") for text in (lines[-1], stake)]
+            return f"#{own}:~:text={words[0]},-{words[1]}"
+    return ""
 
 
 def _club_words(name: str) -> str:
@@ -569,6 +628,8 @@ def main() -> int:
         programs = parse_program_entries(html)
         sections = parse_section_entries(html)
         headers = parse_detail_headers(html)
+        targets = link_targets(html)
+        starts = {ref: start for start, ref in block_starts(html)}
         # A summary table that lists none of this month's trials while every
         # results block is this month's belongs to another page: the blocks
         # say which trials this page holds.
@@ -632,16 +693,14 @@ def main() -> int:
                 raise TrialParseError(
                     f"{season}-{month:02d}: {row['club_raw']} stakes sum to "
                     f"{sum(row['by_breed'].values())}, programs to {ran}")
-            # Straight to the trial's own results on ASFA's page, by its
-            # detail anchor (the right one even where ASFA's index link is not).
-            # Where ASFA gave several blocks one anchor name, a link can only
-            # reach the first of them; results_block says which this trial is.
-            name, nth = split_ref(ref)
-            row["results_url"] = f"{url}#R{name}"
-            if nth > 1:
-                print(f"  {season}-{month:02d}: {row['club_raw']} {row['date']}: ASFA's page names "
-                      f"more than one block R{name}; this trial is block {nth} of that name")
-                row["results_block"] = nth
+            # Straight to the trial's own results on ASFA's page, by a label
+            # that opens there (even where ASFA's own index link does not).
+            link = block_link(html, starts[ref], ref, targets)
+            row["results_url"] = url + link
+            if link != f"#R{split_ref(ref)[0]}":
+                print(f"  {season}-{month:02d}: {row['club_raw']} {row['date']}: "
+                      f"'#R{split_ref(ref)[0]}' opens another trial on ASFA's page; "
+                      f"linking to {link or 'the top of the page'}")
         trials.extend(month_rows)
 
     trials.sort(key=lambda t: (t["date"], t["club_raw"]))

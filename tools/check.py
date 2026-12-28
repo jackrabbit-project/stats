@@ -19,7 +19,9 @@ import json
 import re
 import sys
 from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 from season import OPEN
 
@@ -605,6 +607,52 @@ def copied_trial_blocks(raw_dir: Path, months: list[str]) -> dict[str, set[int]]
     return copies
 
 
+class PageLabels(HTMLParser):
+    """Where "#label" links land on a page, by a browser's rule: the first
+    element with that id, else the first <a name>. A text link
+    ("#label:~:text=words,-following words") lands on the words instead."""
+
+    def __init__(self, html: str) -> None:
+        super().__init__(convert_charrefs=True)
+        self.words: list[str] = []
+        self.ids: dict[str, int] = {}
+        self.names: dict[str, int] = {}
+        self.unread = False
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        self.unread = tag in ("script", "style")
+        found = dict(attrs)
+        if found.get("id"):
+            self.ids.setdefault(found["id"], len(self.words))
+        if tag == "a" and found.get("name"):
+            self.names.setdefault(found["name"], len(self.words))
+
+    def handle_endtag(self, tag):
+        self.unread = False
+
+    def handle_data(self, data):
+        if not self.unread:
+            self.words.extend(data.split())
+
+    def lands(self, fragment: str) -> str | None:
+        """The text a reader sees from where the link lands."""
+        label, _, directive = fragment.partition(":~:text=")
+        if directive:
+            words, _, following = directive.partition(",-")
+            wanted = f"{unquote(words)} {unquote(following)}".split()
+            hits = [i for i in range(len(self.words)) if self.words[i:i + len(wanted)] == wanted]
+            if len(hits) != 1:
+                return None
+            # The words close the heading; the trial's date opens it.
+            start = next((i for i in range(hits[0], max(hits[0] - 40, 0), -1)
+                          if re.fullmatch(r"[A-Z][a-z]{2}", self.words[i])
+                          and re.fullmatch(r"\d{2},", self.words[i + 1])), None)
+        else:
+            start = self.ids.get(unquote(label), self.names.get(unquote(label)))
+        return None if start is None else " ".join(self.words[start:start + 60])
+
+
 def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
     """The trials page's figures: each trial's link to its own results, its
     entries by stake, and the season by month, state, stake and club, all
@@ -615,58 +663,46 @@ def check_trial_breakdowns(check: Checker, trials: dict, raw_dir: Path) -> None:
 
     rows = trials["trials"]
 
-    # Each trial links to its own detail block, and that block's heading
-    # carries the trial's date and Entry figure.
-    month_pages: dict[str, str] = {}
+    # Each trial's link opens at its own results: what a reader sees where a
+    # browser lands is headed with the trial's date and Entry figure.
+    month_pages: dict[str, PageLabels] = {}
+    unlinked = 0
     for row in rows:
         month = row["date"][:7]
-        match = re.fullmatch(
-            r"https://www\.asfa\.org/trial/index(\d\d)(\d\d)\.html#R(\d+)", row.get("results_url", ""))
-        check.expect(
-            match is not None and match.group(1) == month[5:7] and match.group(2) == month[2:4],
-            f"{row['date']} {row['club_raw']}: results link {row.get('results_url')!r}")
-        if not match:
-            continue
+        url, _, fragment = row.get("results_url", "").partition("#")
+        named = f"{row['date']} {row['club_raw']}"
+        check.expect(url == f"https://www.asfa.org/trial/index{month[5:7]}{month[2:4]}.html",
+                     f"{named}: results link {row.get('results_url')!r}")
         if month not in month_pages:
             page = raw_dir / f"{month}.html"
-            month_pages[month] = page.read_bytes().decode("cp1252", errors="replace") if page.exists() else ""
-        html = month_pages[month]
-        heading_after = lambda found: re.sub(
-            r"\s+", " ", re.sub(r"<[^>]+>", " ", html[found.end():found.end() + 1500]))
-        named = list(re.finditer(rf'<a\s+name="R{match.group(3)}"', html))
-        anchor = named[0] if named else None
-        # ASFA sometimes gives several results blocks one anchor name
-        # (October 2026: three named R28). A link reaches only the first;
-        # results_block says which block of that name is this trial's, and
-        # is there only where the page really repeats the name.
-        nth = row.get("results_block")
-        if nth is not None:
-            headed = [found for found in named if "Entry:" in heading_after(found)]
-            check.expect(isinstance(nth, int) and 2 <= nth <= len(headed),
-                         f"{row['date']} {row['club_raw']}: results_block {nth!r}, but the archived "
-                         f"page has {len(headed)} headed blocks named R{match.group(3)}")
-            anchor = headed[nth - 1] if isinstance(nth, int) and 2 <= nth <= len(headed) else None
-        check.expect(anchor is not None, f"{row['results_url']}: no such anchor on the archived page")
-        if anchor:
-            heading = heading_after(anchor)
-            when = date.fromisoformat(row["date"]).strftime("%b %d, %Y")
-            entry = re.search(r"Entry:\s*(\d+)", heading)
-            # A trial whose flights outnumber ASFA's printed Entry counts the
-            # hounds listed and keeps the printed figure as entry_printed.
-            printed = row.get("entry_printed", row["entries"])
+            month_pages[month] = PageLabels(
+                page.read_bytes().decode("cp1252", errors="replace") if page.exists() else "")
+        if not fragment:
+            # No label on ASFA's page reaches this trial; the link opens the
+            # month's page at its list of trials.
+            unlinked += 1
+            continue
+        heading = month_pages[month].lands(fragment)
+        when = date.fromisoformat(row["date"]).strftime("%b %d, %Y")
+        entry = re.search(r"Entry:\s*(\d+)", heading or "")
+        # A trial whose flights outnumber ASFA's printed Entry counts the
+        # hounds listed and keeps the printed figure as entry_printed.
+        printed = row.get("entry_printed", row["entries"])
+        dated = re.search(r"[A-Z][a-z]{2} \d{2}, \d{4}", heading or "")
+        check.expect(
+            dated is not None and dated.group(0) == when and entry is not None and int(entry.group(1)) == printed,
+            f"{named}: '#{fragment}' opens at {(heading or 'nothing')[:90]!r}, not {when} with Entry {printed}")
+        if "entry_printed" in row:
             check.expect(
-                when in heading and entry is not None and int(entry.group(1)) == printed,
-                f"{row['results_url']}: the block's heading is not {when} with Entry {printed}")
-            if "entry_printed" in row:
-                check.expect(
-                    row["entries"] > row["entry_printed"] and row["by_program"]["absent"] == 0,
-                    f"{row['date']} {row['club_raw']}: entries {row['entries']} kept over printed "
-                    f"{row['entry_printed']} without more hounds in the flights")
+                row["entries"] > row["entry_printed"] and row["by_program"]["absent"] == 0,
+                f"{named}: entries {row['entries']} kept over printed "
+                f"{row['entry_printed']} without more hounds in the flights")
+    if unlinked:
+        print(f"  {unlinked} trial link(s) open the month's page, not the trial: ASFA's page has no label for them")
 
-    # No two trials claim the same results block.
-    blocks = Counter((row.get("results_url"), row.get("results_block", 1)) for row in rows)
-    for (link, nth), count in blocks.items():
-        check.expect(count == 1, f"{count} trials claim block {nth} at {link}")
+    # No two trials open at the same results.
+    for link, count in Counter(row["results_url"] for row in rows if "#" in row["results_url"]).items():
+        check.expect(count == 1, f"{count} trials link to {link}")
 
     # Each trial's stakes add up to its program split.
     for row in rows:
