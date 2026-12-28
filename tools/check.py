@@ -461,6 +461,7 @@ def main() -> int:
     check_places(check)
     check_same_clubs(check)
     check_nationals(check)
+    check_participation(check)
     check_titles(check)
     for org in RACING:
         if org not in skip:
@@ -1202,6 +1203,49 @@ def check_nationals(check: Checker) -> None:
             check.expect(events[number]["club"] == club and events[number]["scope"] == f"{breed} specialty"
                          and left["akc"].get(number, {}).get("breeds", 0) is None,
                          f"nationals: AKC {number} is {events[number]['club']} ({events[number]['scope']}), not {club}'s {breed} specialty left out")
+
+
+def check_participation(check: Checker) -> None:
+    """data/participation.json is kept by hand, once a year. The figures the
+    page draws must be the ones read from the reports it names: ASFA's total,
+    and for AKC the newest book that covers the year."""
+    path = ROOT / "data" / "participation.json"
+    if not path.exists():
+        check.expect(False, "data/participation.json missing")
+        return
+    feed = json.loads(path.read_text(encoding="utf-8"))
+    rows = feed["years"]
+    years = [row["year"] for row in rows]
+    check.expect(years == list(range(years[0], years[0] + len(years))),
+                 "participation: the years are not one unbroken run")
+    asfa = feed["asfa_source"]
+    check.expect(asfa["url"].startswith("https://www.asfa.org/"), "participation: ASFA's report is not on asfa.org")
+    check.expect(sorted(map(int, asfa["entries"])) == years, "participation: ASFA's report does not cover every year shown")
+    books = feed["akc_books"]
+    check.expect([b["book"] for b in books] == sorted({b["book"] for b in books}),
+                 "participation: AKC's books are repeated or out of order")
+    newest: dict[tuple[str, int], int] = {}
+    for book in books:
+        check.expect(re.match(r"https://(www|images)\.akc\.org/.+\.pdf$", book["url"]) is not None,
+                     f"participation: AKC's {book['book']} book is not a PDF on akc.org")
+        for field, series in (("lure_coursing_trials", "akc"), ("fast_cat", "fcat")):
+            for year, value in book[field].items():
+                check.expect(int(year) in (book["book"], book["book"] - 1),
+                             f"participation: AKC's {book['book']} book cannot give {year}")
+                newest[series, int(year)] = value
+    for row in rows:
+        year = row["year"]
+        check.expect(row["asfa"] == asfa["entries"].get(str(year)),
+                     f"participation: ASFA {year} shows {row['asfa']}, its report {asfa['entries'].get(str(year))}")
+        for series in ("akc", "fcat"):
+            check.expect(row[series] == newest.get((series, year)),
+                         f"participation: {series} {year} shows {row[series]}, AKC's newest book {newest.get((series, year))}")
+        check.expect(row["asfa"] and row["akc"], f"participation: {year} lacks a lure coursing figure")
+        lci = asfa["lci_entries"].get(str(year))
+        check.expect(lci is None or 0 < lci < row["asfa"], f"participation: ASFA {year} LCI entries are not part of the total")
+    first = next((row["year"] for row in rows if row["fcat"]), None)
+    check.expect(first is not None and all(row["fcat"] for row in rows if row["year"] >= first),
+                 "participation: Fast CAT has a gap after its first year")
 
 
 def check_akc(check: Checker) -> None:

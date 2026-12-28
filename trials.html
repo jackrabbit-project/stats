@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme.js?v=20260823"></script>
-  <link rel="stylesheet" href="css/app.css?v=20261227c">
+  <link rel="stylesheet" href="css/app.css?v=20261227d">
   <link rel="icon" href="assets/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
@@ -30,7 +30,7 @@
   <main id="main" class="flex-1 max-w-6xl mx-auto w-full px-4 py-6 space-y-6"></main>
   <footer id="site-footer" class="bg-asfa-navy text-white py-8"></footer>
 
-  <script src="js/app.js?v=20261227f"></script>
+  <script src="js/app.js?v=20261227g"></script>
   <script>
     /* Every ASFA trial of the season with the entries it drew, laid out the
        way the AKC page lays out AKC's events: by month, state, stake and
@@ -114,7 +114,10 @@
               ${external(feed.source_url, 'monthly trial results')}. Each trial links to its own results there.
             </p>
           </div>
-          <a href="akc.html" class="btn shrink-0 whitespace-nowrap text-asfa-akc" title="The AKC counterpart">AKC lure coursing by the numbers →</a>
+          <div class="flex flex-col items-start gap-2 shrink-0">
+            <a href="akc.html" class="btn shrink-0 whitespace-nowrap text-asfa-akc" title="The AKC counterpart">AKC lure coursing by the numbers →</a>
+            <a href="participation.html" class="btn whitespace-nowrap" title="ASFA, AKC and Fast CAT entries by year">Participation over the years →</a>
+          </div>
         </div>
 
         <nav aria-label="On this page" class="no-print flex flex-wrap items-center gap-1">

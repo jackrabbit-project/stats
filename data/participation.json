@@ -1,0 +1,117 @@
+{
+ "checked": "2026-12-27",
+ "years": [
+  {"year": 2010, "asfa": 12614, "akc": 10081, "fcat": null},
+  {"year": 2011, "asfa": 11412, "akc": 10756, "fcat": null},
+  {"year": 2012, "asfa": 10595, "akc": 10122, "fcat": null},
+  {"year": 2013, "asfa": 9645, "akc": 9296, "fcat": null},
+  {"year": 2014, "asfa": 9484, "akc": 9564, "fcat": null},
+  {"year": 2015, "asfa": 9235, "akc": 8264, "fcat": null},
+  {"year": 2016, "asfa": 8967, "akc": 8768, "fcat": 6117},
+  {"year": 2017, "asfa": 8368, "akc": 8170, "fcat": 19366},
+  {"year": 2018, "asfa": 7167, "akc": 8740, "fcat": 41254},
+  {"year": 2019, "asfa": 6161, "akc": 8342, "fcat": 69089},
+  {"year": 2020, "asfa": 3869, "akc": 5201, "fcat": 74259},
+  {"year": 2021, "asfa": 6104, "akc": 7259, "fcat": 157154},
+  {"year": 2022, "asfa": 5882, "akc": 7060, "fcat": 204015},
+  {"year": 2023, "asfa": 6512, "akc": 7834, "fcat": 253638},
+  {"year": 2024, "asfa": 6825, "akc": 8191, "fcat": 279571},
+  {"year": 2025, "asfa": 6832, "akc": 7409, "fcat": 286833}
+ ],
+ "asfa_source": {
+  "title": "ASFA Records Committee Report & Statistics 2005–2025",
+  "to": "2026 Annual Convention of Delegates",
+  "url": "https://www.asfa.org/acod/2026/Attachment%20A--2026%20ACoD%20Records%20Report.pdf",
+  "table": "Number of Trials, Club & Entries Held Each Year by Region",
+  "page": 7,
+  "entries": {"2010": 12614, "2011": 11412, "2012": 10595, "2013": 9645, "2014": 9484, "2015": 9235, "2016": 8967, "2017": 8368, "2018": 7167, "2019": 6161, "2020": 3869, "2021": 6104, "2022": 5882, "2023": 6512, "2024": 6825, "2025": 6832},
+  "lci_entries": {"2019": 336, "2020": 409, "2021": 568, "2022": 750, "2023": 900, "2024": 878, "2025": 1141},
+  "lci_page": 8
+ },
+ "akc_books": [
+  {
+   "book": 2011,
+   "url": "https://images.akc.org/pdf/events/2011AnnualStatistics.pdf",
+   "page": 153,
+   "lure_coursing_trials": {"2010": 10081, "2011": 10756},
+   "fast_cat": {}
+  },
+  {
+   "book": 2013,
+   "url": "https://images.akc.org/pdf/events/2013AnnualStatistics.pdf",
+   "page": 271,
+   "lure_coursing_trials": {"2012": 10122, "2013": 9296},
+   "fast_cat": {}
+  },
+  {
+   "book": 2014,
+   "url": "https://images.akc.org/pdf/events/2014AnnualStatistics.pdf",
+   "page": 303,
+   "lure_coursing_trials": {"2013": 9296, "2014": 9564},
+   "fast_cat": {}
+  },
+  {
+   "book": 2015,
+   "url": "https://images.akc.org/pdf/events/2015_AnnualStatistics.pdf",
+   "page": 304,
+   "lure_coursing_trials": {"2014": 9564, "2015": 8264},
+   "fast_cat": {}
+  },
+  {
+   "book": 2017,
+   "url": "https://images.akc.org/pdf/events/2017_AnnualStatistics.pdf",
+   "page": 342,
+   "lure_coursing_trials": {"2016": 8768, "2017": 8169},
+   "fast_cat": {"2016": 6117, "2017": 19366}
+  },
+  {
+   "book": 2018,
+   "url": "https://www.akc.org/wp-content/uploads/2022/05/2018-AnnualStats.pdf",
+   "page": 389,
+   "lure_coursing_trials": {"2017": 8170, "2018": 8740},
+   "fast_cat": {"2017": 19366, "2018": 41188}
+  },
+  {
+   "book": 2019,
+   "url": "https://www.akc.org/wp-content/uploads/2018/02/2019-Annual-Stats.pdf",
+   "page": 411,
+   "lure_coursing_trials": {"2018": 8740, "2019": 8342},
+   "fast_cat": {"2018": 41254, "2019": 69089}
+  },
+  {
+   "book": 2021,
+   "url": "https://www.akc.org/wp-content/uploads/2022/08/2021-Annual-Stats.pdf",
+   "page": 464,
+   "lure_coursing_trials": {"2020": 5201, "2021": 7259},
+   "fast_cat": {"2020": 74259, "2021": 157154}
+  },
+  {
+   "book": 2022,
+   "url": "https://www.akc.org/wp-content/uploads/2023/08/2022-Annual-Stats.pdf",
+   "page": 432,
+   "lure_coursing_trials": {"2021": 7259, "2022": 7060},
+   "fast_cat": {"2021": 157154, "2022": 204014}
+  },
+  {
+   "book": 2023,
+   "url": "https://www.akc.org/wp-content/uploads/2024/07/2023-Annual-Stats.pdf",
+   "page": 466,
+   "lure_coursing_trials": {"2022": 7060, "2023": 7834},
+   "fast_cat": {"2022": 204015, "2023": 253638}
+  },
+  {
+   "book": 2024,
+   "url": "https://www.akc.org/wp-content/uploads/2025/05/2024-Annual-Stats.pdf",
+   "page": 511,
+   "lure_coursing_trials": {"2023": 7834, "2024": 8191},
+   "fast_cat": {"2023": 253638, "2024": 279571}
+  },
+  {
+   "book": 2025,
+   "url": "https://www.akc.org/wp-content/uploads/2026/08/2025-Annual-Stats.pdf",
+   "page": 519,
+   "lure_coursing_trials": {"2024": 8191, "2025": 7409},
+   "fast_cat": {"2024": 279571, "2025": 286833}
+  }
+ ]
+}

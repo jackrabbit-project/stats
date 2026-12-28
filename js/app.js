@@ -122,6 +122,8 @@ function loadRacing(org) {
 const ICONS = {
   chevronUp: ["M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"], // caret-up
   chevronDown: ["M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"], // caret-down
+  play: ["M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"], // play-fill
+  pause: ["M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"], // pause-fill
   arrowUp: ["M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"], // arrow-up
   arrowDown: ["M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"], // arrow-down
   minus: ["M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"], // minus
@@ -1415,10 +1417,21 @@ const SECTIONS = {
     color: 'text-asfa-text', line: 'border-asfa-text',
     disclaimer: 'nlcc.html#about', about: 'nlcc.html#about',
   },
+  // Entries by year across ASFA and AKC lure coursing and Fast CAT: one page
+  // with the hub's nav, outside the program menu, reached from the ASFA
+  // trials and AKC pages. It covers many years, so its tagline names none.
+  participation: {
+    home: 'participation.html', nav: NAV_HUB,
+    program: 'Participation', years: true,
+    color: 'text-asfa-text', line: 'border-asfa-text',
+    disclaimer: 'participation.html#about', about: 'participation.html#about',
+    menu: false,
+  },
 };
 const PAGE_SECTIONS = {
   'index.html': 'hub', 'lgra.html': 'lgra', 'aok9.html': 'aok9', 'notra.html': 'notra', 'akc.html': 'akc',
   'wra.html': 'wra', 'notra-whippets.html': 'notra-whippets', 'cwa.html': 'cwa', 'nlcc.html': 'nlcc',
+  'participation.html': 'participation',
 };
 
 function sectionOf(current) {
@@ -1683,6 +1696,14 @@ function footerSource(sectionKey, feed) {
         <p>Event entry counts compiled from the American Kennel Club's public Event Search.
           AKC's event pages are authoritative wherever they disagree with this one.</p>`;
   }
+  if (sectionKey === 'participation') {
+    return `
+        <p>
+          Yearly entries reproduced from ASFA's Records Committee report and the American Kennel
+          Club's Annual Statistics${feed ? `, through ${feed.years[feed.years.length - 1].year}` : ''}.
+          Each body's own report is authoritative wherever it disagrees with this page.
+        </p>`;
+  }
   if (sectionKey === 'nlcc') {
     return `
         <p>
@@ -1823,7 +1844,7 @@ function renderChrome(feed, current, sectionKey = sectionOf(current)) {
               <a href="index.html" class="font-display font-semibold text-xl leading-tight text-asfa-text whitespace-nowrap">Gazehound Stats</a>
               <span class="relative">
                 <button type="button" id="program-menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="program-menu"
-                        class="max-w-full font-mono text-[11px] font-semibold uppercase tracking-widest ${section.color} whitespace-nowrap inline-flex items-center gap-1 hover:underline"><span class="truncate">${section.program}${section.beta ? ' · beta' : ''}<span class="tagline-year tagline-year-${sectionKey}"> · ${seasonOf(feed)}</span></span>${icon('chevronDown')}</button>
+                        class="max-w-full font-mono text-[11px] font-semibold uppercase tracking-widest ${section.color} whitespace-nowrap inline-flex items-center gap-1 hover:underline"><span class="truncate">${section.program}${section.beta ? ' · beta' : ''}${section.years ? '' : `<span class="tagline-year tagline-year-${sectionKey}"> · ${seasonOf(feed)}</span>`}</span>${icon('chevronDown')}</button>
                 <div id="program-menu" role="menu" aria-label="Switch program" class="hidden absolute left-0 top-full mt-1.5 z-30 min-w-[15rem] bg-asfa-surface border border-asfa-border shadow-sm py-1">
                   ${Object.entries(SECTIONS).filter(([, s]) => s.menu !== false).map(([key, s]) => {
                     const here = key === sectionKey || Boolean(s.group && s.group === section.group);
@@ -1885,15 +1906,17 @@ function renderChrome(feed, current, sectionKey = sectionOf(current)) {
             `<a href="${org}.html#about" class="underline hover:text-asfa-wellink">${name}</a>`).join('\n          ')}
           <a href="cwa.html#about" class="underline hover:text-asfa-wellink">CWA</a>`
       : `<a href="${aboutHref}" class="underline hover:text-asfa-wellink">How these numbers are built</a>`;
+    // Pages that reproduce AKC's figures say whose marks its names are.
+    const namesAkc = sectionKey === 'akc' || sectionKey === 'participation';
     footer.innerHTML = `
       <div class="max-w-4xl mx-auto px-4 text-sm text-asfa-wellink/85 space-y-4">${footerLinks()}${footerSource(sectionKey, feed)}
         <p class="text-xs text-asfa-wellink/65">
           <span class="font-semibold text-asfa-wellink/85">Unofficial fan site</span> — not an ASFA, LGRA, AOK9, NOTRA, WRA${
-            sectionKey === 'akc' ? ', CWA or AKC' : sectionKey === 'nlcc' ? ', CWA or NLCC' : ' or CWA'} publication.
+            namesAkc ? ', CWA or AKC' : sectionKey === 'nlcc' ? ', CWA or NLCC' : ' or CWA'} publication.
           Not affiliated with, endorsed by, or sponsored by the American Sighthound Field
           Association, the Large Gazehound Racing Association, Racing and Coursing
           Enthusiasts (R.A.C.E.), which runs the AOK9 program, the National Oval Track
-          Racing Association, the Whippet Racing Association, ${sectionKey === 'akc' ? 'the Continental Whippet Alliance, or the American Kennel Club. "AKC" and "American Kennel Club" are marks of the American Kennel Club, used here only to identify the source of the event listings.'
+          Racing Association, the Whippet Racing Association, ${namesAkc ? 'the Continental Whippet Alliance, or the American Kennel Club. "AKC" and "American Kennel Club" are marks of the American Kennel Club, used here only to identify the source of the event listings.'
             : sectionKey === 'nlcc' ? 'the Continental Whippet Alliance, or the National Lure Coursing Club.' : 'or the Continental Whippet Alliance.'}
           ${sectionKey === 'hub' ? '' : `<a href="${section.disclaimer}" class="underline hover:text-asfa-wellink whitespace-nowrap">Full disclaimer</a>`}
         </p>

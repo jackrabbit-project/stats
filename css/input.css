@@ -59,6 +59,9 @@
     --rust: 164 74 47;         /* accents, active, focus ring  #A44A2F */
     --rust-hi: 122 52 34;      /* rust hover                   #7A3422 */
     --chart-line: 164 74 47;   /* the points chart on a hound's page, ASFA rust */
+    --trend-asfa: 164 74 47;   /* the participation chart's three lines: ASFA  #A44A2F, */
+    --trend-akc: 31 79 176;    /* AKC lure coursing  #1F4FB0 */
+    --trend-fcat: 47 158 143;  /* and Fast CAT  #2F9E8F, told apart in every colour vision */
     --slate: 61 90 128;        /* the LGRA program colour      #3D5A80 */
     --amber: 143 98 16;        /* the NOTRA program colour     #8F6210 */
     --akc: 0 53 148;           /* the AKC page, AKC's own blue  #003594 */
@@ -91,6 +94,9 @@
       --rust: 206 134 99;       /* #CE8663 */
       --rust-hi: 224 164 137;   /* #E0A489 */
       --chart-line: 196 122 87; /* #C47A57, a step under the rust: inside the chart lightness band */
+      --trend-asfa: 196 122 87; /* #C47A57 */
+      --trend-akc: 91 134 224;  /* #5B86E0 */
+      --trend-fcat: 53 176 157; /* #35B09D */
       --slate: 138 168 205;     /* #8AA8CD */
       --amber: 217 179 92;      /* #D9B35C */
       --akc: 143 176 242;       /* #8FB0F2 */
@@ -119,6 +125,9 @@
     --rust: 206 134 99;       /* #CE8663 */
     --rust-hi: 224 164 137;   /* #E0A489 */
     --chart-line: 196 122 87; /* #C47A57 */
+    --trend-asfa: 196 122 87; /* #C47A57 */
+    --trend-akc: 91 134 224;  /* #5B86E0 */
+    --trend-fcat: 53 176 157; /* #35B09D */
     --slate: 138 168 205;     /* #8AA8CD */
     --amber: 217 179 92;      /* #D9B35C */
     --akc: 143 176 242;       /* #8FB0F2 */
@@ -1453,3 +1462,114 @@ button[data-section] { min-height: 32px; }
 .chart-tip strong { color: rgb(var(--ink)); }
 .chart-tip span { color: rgb(var(--ink-muted)); font-size: 0.75rem; }
 .chart-tip.hidden { display: none; }
+
+/* The participation chart ----------------------------------------------------- */
+
+/* Three lines that draw forward by year, with a panel that counts along. The
+   .trend-<id> class gives a line, its dots, its key and its figure one colour. */
+.trend-asfa { --series: var(--trend-asfa); }
+.trend-akc { --series: var(--trend-akc); }
+.trend-fcat { --series: var(--trend-fcat); }
+.trend svg { display: block; overflow: visible; font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+.trend-line { fill: none; stroke: rgb(var(--series)); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend-marks { fill: rgb(var(--series)); }
+.trend-dot { fill: rgb(var(--series)); stroke: rgb(var(--surface)); stroke-width: 2; }
+.trend-end { fill: rgb(var(--ink)); font-weight: 600; paint-order: stroke; stroke: rgb(var(--surface)); stroke-width: 4px; stroke-linejoin: round; }
+.chart-grid .trend-zero { stroke: rgb(var(--ink-muted)); }
+.trend-note line { stroke: rgb(var(--ink-muted)); stroke-width: 1; stroke-dasharray: 3 4; }
+.trend-note text { fill: rgb(var(--ink-muted)); }
+.trend-note { transition: opacity 0.25s ease; }
+.trend-later { opacity: 0; }
+.trend .chart-tip span { display: block; }
+
+.trend-key {
+  display: inline-block;
+}
+
+.trend-key::before {
+  content: '';
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(var(--series));
+}
+
+.trend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgb(var(--line));
+}
+
+.trend-row dt { font-size: 0.875rem; }
+
+.trend-figure {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: rgb(var(--series));
+}
+
+/* The panel's words change length as the years go by; on a wide screen it
+   sits in its own column, on a phone it holds room so the page stays put. */
+.trend-panel { min-height: 20rem; }
+
+/* Two or more choices in one frame, the chosen one filled. */
+.seg {
+  display: inline-flex;
+  border: 1px solid rgb(var(--line-strong));
+}
+
+.seg button {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  color: rgb(var(--ink-muted));
+  white-space: nowrap;
+}
+
+.seg button + button { border-left: 1px solid rgb(var(--line-strong)); }
+.seg button:hover { color: rgb(var(--ink)); }
+.seg button[aria-pressed='true'] { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+
+.trend-range {
+  --fill: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trend-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, rgb(var(--ink)) var(--fill), rgb(var(--line-strong)) var(--fill));
+}
+
+.trend-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(var(--line-strong)); }
+.trend-range::-moz-range-progress { height: 4px; border-radius: 2px; background: rgb(var(--ink)); }
+
+.trend-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--surface));
+  background: rgb(var(--ink));
+}
+
+.trend-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--surface));
+  background: rgb(var(--ink));
+}
