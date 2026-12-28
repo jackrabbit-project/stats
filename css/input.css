@@ -59,9 +59,10 @@
     --rust: 164 74 47;         /* accents, active, focus ring  #A44A2F */
     --rust-hi: 122 52 34;      /* rust hover                   #7A3422 */
     --chart-line: 164 74 47;   /* the points chart on a hound's page, ASFA rust */
-    --trend-asfa: 164 74 47;   /* the participation chart's three lines: ASFA  #A44A2F, */
+    --trend-asfa: 164 74 47;   /* the participation chart's four lines: ASFA  #A44A2F, */
     --trend-akc: 31 79 176;    /* AKC lure coursing  #1F4FB0 */
-    --trend-fcat: 47 158 143;  /* and Fast CAT  #2F9E8F, told apart in every colour vision */
+    --trend-fcat: 185 134 18;  /* Fast CAT  #B98612 */
+    --trend-aok9: 42 154 120;  /* and AOK9  #2A9A78, told apart in every colour vision */
     --slate: 61 90 128;        /* the LGRA program colour      #3D5A80 */
     --amber: 143 98 16;        /* the NOTRA program colour     #8F6210 */
     --akc: 0 53 148;           /* the AKC page, AKC's own blue  #003594 */
@@ -94,9 +95,10 @@
       --rust: 206 134 99;       /* #CE8663 */
       --rust-hi: 224 164 137;   /* #E0A489 */
       --chart-line: 196 122 87; /* #C47A57, a step under the rust: inside the chart lightness band */
-      --trend-asfa: 196 122 87; /* #C47A57 */
+      --trend-asfa: 192 95 60;  /* #C05F3C, a step under the rust so the gold stands clear of it */
       --trend-akc: 91 134 224;  /* #5B86E0 */
-      --trend-fcat: 53 176 157; /* #35B09D */
+      --trend-fcat: 189 153 28; /* #BD991C */
+      --trend-aok9: 53 176 157; /* #35B09D */
       --slate: 138 168 205;     /* #8AA8CD */
       --amber: 217 179 92;      /* #D9B35C */
       --akc: 143 176 242;       /* #8FB0F2 */
@@ -125,9 +127,10 @@
     --rust: 206 134 99;       /* #CE8663 */
     --rust-hi: 224 164 137;   /* #E0A489 */
     --chart-line: 196 122 87; /* #C47A57 */
-    --trend-asfa: 196 122 87; /* #C47A57 */
+    --trend-asfa: 192 95 60;  /* #C05F3C, a step under the rust so the gold stands clear of it */
     --trend-akc: 91 134 224;  /* #5B86E0 */
-    --trend-fcat: 53 176 157; /* #35B09D */
+    --trend-fcat: 189 153 28; /* #BD991C */
+    --trend-aok9: 53 176 157; /* #35B09D */
     --slate: 138 168 205;     /* #8AA8CD */
     --amber: 217 179 92;      /* #D9B35C */
     --akc: 143 176 242;       /* #8FB0F2 */
@@ -1470,6 +1473,7 @@ button[data-section] { min-height: 32px; }
 .trend-asfa { --series: var(--trend-asfa); }
 .trend-akc { --series: var(--trend-akc); }
 .trend-fcat { --series: var(--trend-fcat); }
+.trend-aok9 { --series: var(--trend-aok9); }
 .trend svg { display: block; overflow: visible; font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
 .trend-line { fill: none; stroke: rgb(var(--series)); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .trend-marks { fill: rgb(var(--series)); }

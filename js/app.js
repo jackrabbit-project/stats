@@ -1417,7 +1417,7 @@ const SECTIONS = {
     color: 'text-asfa-text', line: 'border-asfa-text',
     disclaimer: 'nlcc.html#about', about: 'nlcc.html#about',
   },
-  // Entries by year across ASFA and AKC lure coursing and Fast CAT: one page
+  // Entries and events by year across ASFA, AKC, Fast CAT and AOK9: one page
   // with the hub's nav, outside the program menu, reached from the ASFA
   // trials and AKC pages. It covers many years, so its tagline names none.
   participation: {
@@ -1699,9 +1699,10 @@ function footerSource(sectionKey, feed) {
   if (sectionKey === 'participation') {
     return `
         <p>
-          Yearly entries reproduced from ASFA's Records Committee report and the American Kennel
-          Club's Annual Statistics${feed ? `, through ${feed.years[feed.years.length - 1].year}` : ''}.
-          Each body's own report is authoritative wherever it disagrees with this page.
+          Yearly totals reproduced from ASFA's Records Committee report and the American Kennel Club's
+          Annual Statistics${feed ? `, through ${feed.years[feed.years.length - 1].year}` : ''}; AOK9 meets counted from
+          the meet numbers in its grading guides. Each body's own records are authoritative wherever they
+          disagree with this page.
         </p>`;
   }
   if (sectionKey === 'nlcc') {

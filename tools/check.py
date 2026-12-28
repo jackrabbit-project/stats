@@ -1247,6 +1247,35 @@ def check_participation(check: Checker) -> None:
     check.expect(first is not None and all(row["fcat"] for row in rows if row["year"] >= first),
                  "participation: Fast CAT has a gap after its first year")
 
+    # Events held, from the same reports; AOK9's are its sprint and oval meet
+    # numbers, the highest each year in each guide, added together.
+    events = feed["events"]
+    check.expect([row["year"] for row in events] == years, "participation: events do not cover the years entries do")
+    held: dict[tuple[str, int], int] = {}
+    for book in books:
+        for field, series in (("lure_coursing_trials_held", "akc"), ("fast_cat_events", "fcat")):
+            for year, value in book[field].items():
+                check.expect(int(year) in (book["book"], book["book"] - 1),
+                             f"participation: AKC's {book['book']} book cannot give {year}'s events")
+                held[series, int(year)] = value
+    guides = {guide["sport"]: guide["highest_meet_number"] for guide in feed["aok9_source"]["guides"]}
+    check.expect(set(guides) == {"sprint", "oval"} and set(guides["sprint"]) == set(guides["oval"]),
+                 "participation: AOK9's sprint and oval guides do not cover the same years")
+    for sport, numbers in guides.items():
+        check.expect(numbers.get("2025") == feed["aok9_source"]["calendar_2025"][sport],
+                     f"participation: AOK9's {sport} guide and its 2025 calendar differ")
+        for year, value in numbers.items():
+            held["aok9", int(year)] = held.get(("aok9", int(year)), 0) + value
+    for row in events:
+        year = row["year"]
+        check.expect(row["asfa"] == asfa["trials"].get(str(year)), f"participation: ASFA trials {year} differ from its report")
+        for series in ("akc", "fcat", "aok9"):
+            check.expect(row[series] == held.get((series, year)),
+                         f"participation: {series} {year} shows {row[series]} events, its source {held.get((series, year))}")
+    for series in ("asfa", "akc", "fcat", "aok9"):
+        shown = [row[series] is not None for row in events]
+        check.expect(shown[-1] and shown == sorted(shown), f"participation: {series} events have a gap after their first year")
+
 
 def check_akc(check: Checker) -> None:
     """Verify data/akc.json against the committed AKC collection it names:
