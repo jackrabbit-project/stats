@@ -5,8 +5,8 @@
  "season": 2026,
  "standings_kind": "Year-End",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
- "sha256": "9f1600f203181bc0f30252a7895e4bcfdbca32a4846a06949d900b0883a3bea0",
- "fetched": "2026-12-28",
+ "sha256": "551c35e9ed3acc08c5567972a249f0d9d8ddaa5dccaefc86b31206148e5b4ba1",
+ "fetched": "2026-12-31",
  "standings": {
   "high_combined": {
    "label": "2026 High Combined Final Standings (62 Race Meets)",
@@ -22438,7 +22438,7 @@
       ]
      ],
      "pr_points": 191.0,
-     "year_last_run": 2025,
+     "year_last_run": 2026,
      "never_raced": false,
      "completed_meets": 30
     },
