@@ -55,7 +55,8 @@ from season import notice, open_season
 from racing import (
     recent_titles,
     DATA, RacingParseError, build_movement, build_owners, compact_registry,
-    derive_identity, fetch_bytes, load_snapshots, rank_by, redate_if_label_stale,
+    derive_identity, fetch_bytes, load_snapshots, newest_snapshot, rank_by,
+    redate_if_label_stale, settle_season,
     sha256, slug, today, write_json, write_snapshot_if_changed,
 )
 
@@ -767,6 +768,34 @@ def build(snapshots: list[dict], meets_run: dict | None = None) -> tuple[dict, d
 
 # -------------------------------------------------------------------- main
 
+def keep_meet_dates(snapshot_dir: Path, snapshot: dict) -> dict:
+    """WRA's meet list turns to the new year on January 1 (64 meets of 2026
+    one day, none the next) while its reports still count the old one. A
+    season's meets already on file stay when the list no longer shows any."""
+    season = str(snapshot["season"])
+    listed = [day for day in snapshot["meet_dates"] if day.startswith(season)]
+    previous = newest_snapshot(snapshot_dir)
+    if not listed and previous is not None:
+        kept = json.loads(previous.read_text(encoding="utf-8"))
+        if kept["season"] == snapshot["season"] and kept["meet_dates"]:
+            listed = kept["meet_dates"]
+            print(f"WRA's meet list shows no meets of {season}; keeping the {len(listed)} on file.")
+    return {**snapshot, "meet_dates": listed}
+
+
+def date_snapshot(snapshot_dir: Path, snapshot: dict, seen: str) -> dict:
+    """The guide's season and date. The season is the one WRA prints over its
+    points ("N Pts 2026"), never the year a change was first seen: a guide
+    revised in January under that heading still holds 2026's points, and
+    filing it under 2027 would keep the last results of 2026 off the pages.
+    Should the heading turn before the points start over, settle_season keeps
+    it with the old year (WRA's reports date no meet, so only points tell)."""
+    snapshot = settle_season(snapshot_dir, snapshot, lambda _: set())
+    snapshot = keep_meet_dates(snapshot_dir, snapshot)
+    season = snapshot["season"]
+    return {**redate_if_label_stale(snapshot_dir, snapshot, seen), "season": season}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -787,7 +816,7 @@ def main() -> int:
                 files = fetch_all()
                 fetched = today()
             snapshot = parse_all(files)
-            snapshot = redate_if_label_stale(SNAPSHOT_DIR, snapshot, today())
+            snapshot = date_snapshot(SNAPSHOT_DIR, snapshot, today())
             write_snapshot_if_changed(SNAPSHOT_DIR, snapshot, force=args.force)
             ran = parse_meets_run(files["meets_run.html"].decode("utf-8", "replace"))
             # The page keeps only each dog's last meet, so the first meet of a
