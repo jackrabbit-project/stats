@@ -5,8 +5,8 @@
  "season": 2026,
  "standings_kind": "Year-End",
  "source_url": "https://www.continentalwhippetalliance.com/2026-toptens",
- "sha256": "551c35e9ed3acc08c5567972a249f0d9d8ddaa5dccaefc86b31206148e5b4ba1",
- "fetched": "2026-12-31",
+ "sha256": "bf32d1ff866252cf8a68597c7acfc618ac337d9b4fadb88b1d48390d39dbc2de",
+ "fetched": "2027-01-02",
  "standings": {
   "high_combined": {
    "label": "2026 High Combined Final Standings (62 Race Meets)",
@@ -138,7 +138,7 @@
      "place": 9,
      "points": 2.0,
      "call_name": "The Fonz",
-     "registered_name": "All'aria Stormhold Mountain Air TRP DPC ARX PRX",
+     "registered_name": "All'aria Stormhold Mountain Air TRP ARX DPCX PRX",
      "owners": "Becze / Mitchell / Baratta"
     },
     {
@@ -205,7 +205,7 @@
      "owners": "Honaker / Crain / Booth / Cohen"
     }
    ],
-   "chart_url": "https://datawrapper.dwcdn.net/l06zO/18/"
+   "chart_url": "https://datawrapper.dwcdn.net/l06zO/19/"
   },
   "racing": {
    "label": "2026 Racing Final Standings (62 Race Meets)",
@@ -257,7 +257,7 @@
      "owners": "Fredericks / McNamer / Morgan"
     },
     {
-     "place": 7,
+     "place": 6,
      "points": 16.0,
      "call_name": "RenneR",
      "registered_name": "Hildidan's Fierce Mamba Magic of RenneR ARX TRP DPCX PRX HCX NARX2",
@@ -292,21 +292,21 @@
      "owners": "Couch / Otero"
     },
     {
-     "place": 12,
+     "place": 11,
      "points": 10.0,
      "call_name": "Remus",
      "registered_name": "Wheatland Remus of Van Oorschot ARX TRP NARX PR3",
      "owners": "Otero / Klaassenvanoorschot"
     },
     {
-     "place": 13,
+     "place": 11,
      "points": 10.0,
      "call_name": "River - K",
      "registered_name": "Wirtu's As Time Goes By ARX TRP DPCX HC PR2",
      "owners": "Kelly"
     },
     {
-     "place": 14,
+     "place": 11,
      "points": 10.0,
      "call_name": "Tristan",
      "registered_name": "North Star Thunderstruck ARX TRP HC PRX SRA",
@@ -334,28 +334,35 @@
      "owners": "Miller"
     },
     {
-     "place": 18,
+     "place": 17,
      "points": 6.0,
      "call_name": "Link",
      "registered_name": "Saesi Borealis Rittymmen at Cash Creek ARX TRP HCX SRA PRX",
      "owners": "Armstrong"
     },
     {
-     "place": 19,
+     "place": 17,
      "points": 6.0,
      "call_name": "Lucy",
      "registered_name": "Sailaway Into The Night PR",
      "owners": "Leinbach"
     },
     {
-     "place": 20,
+     "place": 17,
      "points": 6.0,
      "call_name": "Rosie",
      "registered_name": "Lucky Penny's Riveting Rosie At North Star ARX SRA TRP PRX",
      "owners": "McHugh"
+    },
+    {
+     "place": 17,
+     "points": 6.0,
+     "call_name": "Ullr",
+     "registered_name": "Spur's Ullr the Northern Hunter ARX TRP PRX NARX3",
+     "owners": "Spurbeck"
     }
    ],
-   "chart_url": "https://datawrapper.dwcdn.net/q52Ij/15/"
+   "chart_url": "https://datawrapper.dwcdn.net/q52Ij/16/"
   }
  },
  "all_time": {
